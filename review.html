@@ -26,7 +26,7 @@
 <label class="checkline"><input type="checkbox" id="checked" required>I verified this set and counted each action only once.</label>
 <p id="error" role="alert"></p><div class="controls"><button class="primary" id="record">Save set</button><button type="button" id="resetEntry">New set</button></div>
 </form></div>
-<section class="panel"><div class="row"><h2>3 &nbsp; Review sets</h2><button id="analyze" class="primary">Analyze</button></div><div id="sets"></div><details><summary>Import verified set totals from Codex or a spreadsheet</summary><p>Paste tab-separated numeric rows. Leave unknown groups blank. No player or opponent names are required. The game number links each row to the selected draw.</p><code style="display:block;overflow:auto;white-space:pre" id="schema"></code><textarea style="width:100%;margin:12px 0" rows="4" id="paste" aria-label="Tab separated set data"></textarea><button id="import">Review imported totals</button><p id="importStatus" role="status"></p></details></section>
+<section class="panel"><div class="row"><h2>3 &nbsp; Review sets</h2><button id="analyze" class="primary">Analyze</button></div><div id="sets"></div><details><summary>Import verified set totals from Codex or a spreadsheet</summary><p>Paste tab-separated numeric rows. Leave unknown groups blank. No player or opponent names are required. The game number links each row to the selected draw.</p><code style="display:block;overflow:auto;white-space:pre" id="schema"></code><textarea style="width:100%;margin:12px 0" rows="4" id="paste" aria-label="Tab separated set data"></textarea><button id="import">Review imported totals</button><p id="importStatus" style="white-space:pre-line" role="status"></p><button hidden class="primary" id="acceptRows">Confirm verified sets</button></details></section>
 <section id="report" class="panel" hidden></section>
 </main><script>
 const season=[{"event": ["2026-12-20", 1, "HF Showcase KCK December Classic", "Select", "Homefield Showcase Center", "Kansas City, KS", "https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695", "9250 State Ave, Kansas City, KS 66112"], "matches": [{"day": "2026-12-20", "name": "KS Networks G13-6", "code": "G13KNVBC6HA", "label": "Match 2 / 8:50 AM", "max": 3}, {"day": "2026-12-20", "name": "Empire VBC G13-1", "code": "G13EMPVB1HA", "label": "Match 4", "max": 3}, {"day": "2026-12-20", "name": "Neon Aces G13-1", "code": "G13NEACE1HA", "label": "Match 6", "max": 3}], "court": "Pool C / Court D1", "rotation": [["8:00 AM", "Ref", "Neon Aces vs Empire"], ["8:50 AM", "Play", "KS Networks G13-6"], ["Match 3", "Off", "KS Networks vs Neon Aces"], ["Match 4", "Play", "Empire VBC G13-1"], ["Match 5", "Ref", "Empire vs KS Networks"], ["Match 6", "Play", "Neon Aces G13-1"]]}, {"event": ["2027-01-03", 1, "Block Party", "Select", "New Century Fieldhouse", "Gardner, KS", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740"], "matches": []}, {"event": ["2027-01-10", 1, "HF Showcase KCK January Classic", "Premier", "Homefield Showcase Center", "Kansas City, KS", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=838", "9250 State Ave, Kansas City, KS 66112"], "matches": []}, {"event": ["2027-01-16", 3, "MLK", "Club", "Multiple venues", "Kansas City metro", "https://hoavb.org/asics-mlk-tournament/"], "matches": []}, {"event": ["2027-01-24", 1, "Crown Town Showdown", "Premier", "Sports Pavilion Lawrence", "Lawrence, KS", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=928"], "matches": []}, {"event": ["2027-01-30", 1, "Kingdom Classic", "Select", "Hale Arena", "Kansas City, MO", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=1848"], "matches": []}, {"event": ["2027-02-06", 2, "Crown Town Clash", "Club", "AdventHealth Sports Park at Bluhawk", "Overland Park, KS", "https://hypenationvb.com/events/crown-town-clash/"], "matches": []}, {"event": ["2027-02-13", 3, "ASICS Presidents Day", "Club", "Multiple venues", "Omaha, NE", "https://www.asicspresidentsday.com/"], "matches": []}, {"event": ["2027-02-27", 2, "Heart Challenge", "Premier", "Venue pending", "Kansas City / Lawrence", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=260"], "matches": []}, {"event": ["2027-03-13", 2, "Select Regionals", "Select", "Venue pending", "Kansas City / Lawrence", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=275"], "matches": []}, {"event": ["2027-04-02", 3, "Lone Star WK1", "American", "Oklahoma City Convention Center", "Oklahoma City, OK", "https://usavolleyball.org/event/2027-lone-star-junior-girls-national-qualifier/"], "matches": []}, {"event": ["2027-04-16", 3, "ShowMe WK2", "American", "Multiple venues", "Kansas City metro", "https://showmenq.org/wp/"], "matches": []}, {"event": ["2027-06-05", 3, "Girls Junior Club Championship", "Club", "Anaheim Convention Center", "Anaheim, CA", "https://usavolleyball.org/event/2027-usa-volleyball-girls-junior-club-cham/"], "matches": []}]
@@ -94,7 +94,7 @@ function newSet(game=1,set=1){
 function loadSet(i){let r=rows[i];newSet(r.game,r.set);edit=key(r);for(let k of [...fields,'opp'])$(k).value=r[k]??'';for(let j of [0,1])$('source'+j).value=r.sources?.[j]||'';$('record').textContent='Save changes';$('entry').scrollIntoView()}
 function dropSet(i){if(confirm('Remove this set from the report?')){rows.splice(i,1);dirty=true;showRows();newSet()}}
 function init(){
- $('tournament').value=selected;$('clubs').innerHTML=event().matches.map(m=>'<option value="'+esc(m.name)+'"></option>').join('');$('paste').value='';$('msg').textContent='';$('importStatus').textContent='';renderFiles();newSet();showRows()
+ $('tournament').value=selected;$('clubs').innerHTML=event().matches.map(m=>'<option value="'+esc(m.name)+'"></option>').join('');$('paste').value='';$('acceptRows').hidden=true;$('msg').textContent='';$('importStatus').textContent='';renderFiles();newSet();showRows()
 }
 function resetData(){rows=[];docs=[];idx=-1;dirty=false;$('report').replaceChildren();init()}
 function validFile(x){return typeof x?.name==='string'&&typeof x.id==='string'&&typeof x.data==='string'&&/^data:(image\/(jpeg|png|webp|heic|heif)|application\/pdf);base64,/.test(x.data)&&!/[\s"'<>]/.test(x.data)}
@@ -127,15 +127,22 @@ $('entry').onsubmit=ev=>{
  }catch(e){$('error').textContent=e.message}
 }
 $('resetEntry').onclick=()=>newSet()
+$('paste').oninput=()=>{$('acceptRows').hidden=true;$('importStatus').textContent=''}
 $('import').onclick=()=>{try{
+ $('acceptRows').hidden=true
  let lines=$('paste').value.split(/\r?\n/).filter(l=>l.trim());if(lines[0]===fields.join('\t'))lines.shift()
  let incoming=lines.map(l=>{let v=l.split('\t');if(v.length!==14||v.some(x=>!/^\d*$/.test(x)))throw Error('Use exactly 14 tab-separated columns, numbers or blanks only.')
  return validate({...Object.fromEntries(fields.map((k,i)=>[k,v[i]===''?null:Number(v[i])])),opp:op(+v[0])||'Game '+v[0],sources:[]})})
  if(!incoming.length)throw Error('Paste the verified rows first.')
  let next=rows.concat(incoming)
  if(new Set(next.map(key)).size!==next.length)throw Error('Duplicate game and set. No changes made.')
- if(!confirm(incoming.map(r=>'Game '+r.game+' / Set '+r.set+' · '+r.us+'–'+r.them).join('\n')+'\nHave you checked all totals against the sheets?'))return
- rows=next;dirty=true;showRows();$('paste').value='';$('importStatus').textContent=incoming.length+' sets imported.'
+ $('importStatus').textContent=incoming.map(r=>'Game '+r.game+' / Set '+r.set+' · '+r.us+'–'+r.them).join('\n')+'\nCheck every count against the original sheets before confirming.'
+ $('acceptRows').hidden=false
+ $('acceptRows').onclick=()=>{
+ let updated=rows.concat(incoming)
+ if(new Set(updated.map(key)).size!==updated.length){$('importStatus').textContent='Duplicate set. Check the game numbers.';return}
+ rows=updated;dirty=true;showRows();$('paste').value='';$('acceptRows').hidden=true;$('importStatus').textContent=incoming.length+' sets imported.'
+ }
  }catch(e){$('importStatus').textContent=e.message}}
 $('save').onclick=()=>{saveText(JSON.stringify({format:'13A-review-1',selected,rows,docs}),'-PRIVATE.json');dirty=false;$('msg').textContent='Private download requested. Check your Downloads before closing. Unsubmitted form values are excluded.'}
 $('open').onclick=()=>$('archive').click()
