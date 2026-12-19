@@ -1,0 +1,215 @@
+[
+  {
+    "event": [
+      "2026-12-20",
+      1,
+      "HF Showcase KCK December Classic",
+      "Select",
+      "Homefield Showcase Center",
+      "Kansas City, KS",
+      "https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695",
+      "9250 State Ave, Kansas City, KS 66112"
+    ],
+    "matches": [
+      {
+        "day": "2026-12-20",
+        "name": "KS Networks G13-6",
+        "code": "G13KNVBC6HA",
+        "label": "Match 2 / 8:50 AM",
+        "max": 3
+      },
+      {
+        "day": "2026-12-20",
+        "name": "Empire VBC G13-1",
+        "code": "G13EMPVB1HA",
+        "label": "Match 4",
+        "max": 3
+      },
+      {
+        "day": "2026-12-20",
+        "name": "Neon Aces G13-1",
+        "code": "G13NEACE1HA",
+        "label": "Match 6",
+        "max": 3
+      }
+    ],
+    "court": "Pool C / Court D1",
+    "rotation": [
+      [
+        "8:00 AM",
+        "Ref",
+        "Neon Aces vs Empire"
+      ],
+      [
+        "8:50 AM",
+        "Play",
+        "KS Networks G13-6"
+      ],
+      [
+        "Match 3",
+        "Off",
+        "KS Networks vs Neon Aces"
+      ],
+      [
+        "Match 4",
+        "Play",
+        "Empire VBC G13-1"
+      ],
+      [
+        "Match 5",
+        "Ref",
+        "Empire vs KS Networks"
+      ],
+      [
+        "Match 6",
+        "Play",
+        "Neon Aces G13-1"
+      ]
+    ]
+  },
+  {
+    "event": [
+      "2027-01-03",
+      1,
+      "Block Party",
+      "Select",
+      "New Century Fieldhouse",
+      "Gardner, KS",
+      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-01-10",
+      1,
+      "HF Showcase KCK January Classic",
+      "Premier",
+      "Homefield Showcase Center",
+      "Kansas City, KS",
+      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=838",
+      "9250 State Ave, Kansas City, KS 66112"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-01-16",
+      3,
+      "MLK",
+      "Club",
+      "Multiple venues",
+      "Kansas City metro",
+      "https://hoavb.org/asics-mlk-tournament/"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-01-24",
+      1,
+      "Crown Town Showdown",
+      "Premier",
+      "Sports Pavilion Lawrence",
+      "Lawrence, KS",
+      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=928"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-01-30",
+      1,
+      "Kingdom Classic",
+      "Select",
+      "Hale Arena",
+      "Kansas City, MO",
+      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=1848"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-02-06",
+      2,
+      "Crown Town Clash",
+      "Club",
+      "AdventHealth Sports Park at Bluhawk",
+      "Overland Park, KS",
+      "https://hypenationvb.com/events/crown-town-clash/"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-02-13",
+      3,
+      "ASICS Presidents Day",
+      "Club",
+      "Multiple venues",
+      "Omaha, NE",
+      "https://www.asicspresidentsday.com/"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-02-27",
+      2,
+      "Heart Challenge",
+      "Premier",
+      "Venue pending",
+      "Kansas City / Lawrence",
+      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=260"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-03-13",
+      2,
+      "Select Regionals",
+      "Select",
+      "Venue pending",
+      "Kansas City / Lawrence",
+      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=275"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-04-02",
+      3,
+      "Lone Star WK1",
+      "American",
+      "Oklahoma City Convention Center",
+      "Oklahoma City, OK",
+      "https://usavolleyball.org/event/2027-lone-star-junior-girls-national-qualifier/"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-04-16",
+      3,
+      "ShowMe WK2",
+      "American",
+      "Multiple venues",
+      "Kansas City metro",
+      "https://showmenq.org/wp/"
+    ],
+    "matches": []
+  },
+  {
+    "event": [
+      "2027-06-05",
+      3,
+      "Girls Junior Club Championship",
+      "Club",
+      "Anaheim Convention Center",
+      "Anaheim, CA",
+      "https://usavolleyball.org/event/2027-usa-volleyball-girls-junior-club-cham/"
+    ],
+    "matches": []
+  }
+]
