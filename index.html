@@ -122,7 +122,7 @@ function linksPage(){
  ['TM2Sign','https://tm2sign.com/app/events','Find upcoming events and published draws','FolderClosed']])+'</div></div></div>'
 }
 function updates(cls='btn'){return link('Team page',teamURL,'ExternalLink',cls)+link('Check GroupMe updates',groupChat,'ExternalLink',cls)}
-function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','./review.html?v=15#'+i,'ChartNoAxesColumn',cls)}
+function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','./review.html?v=16#'+i,'ChartNoAxesColumn',cls)}
 function detail(){
  let i=eid,e=events[i]
  main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head"><div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+'<div class="tabs">'+['Matches','Files',...(admin?['Admin']:[])].map(t=>'<button class="'+(tab===t?'on':'')+'" onclick="go(\'Tournaments\','+i+',\''+t+'\')">'+t+'</button>').join('')+'</div><div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>'
