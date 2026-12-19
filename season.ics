@@ -207,4 +207,15 @@ URL:https://usavolleyball.org/event/2027-usa-volleyball-girls-junior-club-c
  ham/
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-13@dynasty.local
+DTSTAMP:20261219T173500Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:13 Adidas • Live Like Mike Intra-club tournament
+LOCATION:Dynasty VB Club · 7120 Gibbs Road\, Kansas City\, KS 66106
+URL:https://hnfdevs.github.io/13adidas/#Tournaments/13/Matches
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

@@ -211,5 +211,73 @@
       "https://usavolleyball.org/event/2027-usa-volleyball-girls-junior-club-cham/"
     ],
     "matches": []
+  },
+  {
+    "event": [
+      "2026-12-05",
+      1,
+      "Live Like Mike Intra-club tournament",
+      "Intra-club",
+      "Dynasty VB Club",
+      "Kansas City, KS",
+      "https://www.dynastyvb.com/page/show/2759372-our-facility",
+      "7120 Gibbs Road, Kansas City, KS 66106"
+    ],
+    "matches": [
+      {
+        "day": "2026-12-05",
+        "name": "14 Blue",
+        "code": "",
+        "label": "Game 1",
+        "max": 2,
+        "result": "Lost",
+        "sets": [
+          "15–25",
+          "12–25"
+        ]
+      },
+      {
+        "day": "2026-12-05",
+        "name": "14 Adidas-Tanya",
+        "code": "",
+        "label": "Game 2",
+        "max": 2,
+        "result": "Lost",
+        "sets": [
+          "16–25",
+          "14–25"
+        ]
+      },
+      {
+        "day": "2026-12-05",
+        "name": "12 Black",
+        "code": "",
+        "label": "Game 3",
+        "max": 2,
+        "result": "Lost",
+        "sets": [
+          "Set 1 pending",
+          "18–25"
+        ]
+      }
+    ],
+    "court": "Intra-club results",
+    "rotation": [
+      [
+        "Game 1",
+        "Lost",
+        "14 Blue"
+      ],
+      [
+        "Game 2",
+        "Lost",
+        "14 Adidas-Tanya"
+      ],
+      [
+        "Game 3",
+        "Lost",
+        "12 Black"
+      ]
+    ]
   }
 ]
