@@ -1,0 +1,210 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//13 Adidas//Family Tournament Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:13 Adidas Tom | 2026-27
+X-WR-CALDESC:Team tournament dates and venues. Check the official draw for 
+ match times.
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:dynasty-13tom-27-0@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:13 Adidas • HF Showcase KCK December Classic
+LOCATION:Homefield Showcase Center · 9250 State Ave\, Kansas City\, KS 661
+ 12
+DESCRIPTION:13 Adidas Tom | 13 Select\nPool C • Court D1. Ref at 8:00 AM.
+  First match around 8:50 AM.\nOfficial event page: https://hoaonline.org/T
+ RN/sch/TR3_TRNschView.C.php?dtlno=695\nTeam folder: https://hnfdevs.github
+ .io/13adidas/#Tournaments/0/Matches
+URL:https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-1@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:13 Adidas • Block Party
+LOCATION:New Century Fieldhouse\, Gardner\, KS
+DESCRIPTION:13 Adidas Tom | 13 Select\nOfficial event page: https://hoaonli
+ ne.org/TRN/TR3_TRNcnf.C.php?dtlno=740\nTeam folder: https://hnfdevs.github
+ .io/13adidas/#Tournaments/1/Matches
+URL:https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-2@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:13 Adidas • HF Showcase KCK January Classic
+LOCATION:Homefield Showcase Center · 9250 State Ave\, Kansas City\, KS 661
+ 12
+DESCRIPTION:13 Adidas Tom | 13 Premier\nOfficial event page: https://hoaonl
+ ine.org/TRN/TR3_TRNcnf.C.php?dtlno=838\nTeam folder: https://hnfdevs.githu
+ b.io/13adidas/#Tournaments/2/Matches
+URL:https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=838
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-3@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270119
+SUMMARY:13 Adidas • MLK
+LOCATION:Multiple venues\, Kansas City metro
+DESCRIPTION:13 Adidas Tom | 13 Club\nOfficial event page: https://hoavb.org
+ /asics-mlk-tournament/\nTeam folder: https://hnfdevs.github.io/13adidas/#T
+ ournaments/3/Matches
+URL:https://hoavb.org/asics-mlk-tournament/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-4@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:13 Adidas • Crown Town Showdown
+LOCATION:Sports Pavilion Lawrence\, Lawrence\, KS
+DESCRIPTION:13 Adidas Tom | 13 Premier\nOfficial event page: https://hoaonl
+ ine.org/TRN/TR3_TRNcnf.C.php?dtlno=928\nTeam folder: https://hnfdevs.githu
+ b.io/13adidas/#Tournaments/4/Matches
+URL:https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=928
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-5@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:13 Adidas • Kingdom Classic
+LOCATION:Hale Arena\, Kansas City\, MO
+DESCRIPTION:13 Adidas Tom | 13 Select\nOfficial event page: https://hoaonli
+ ne.org/TRN/TR3_TRNcnf.C.php?dtlno=1848\nTeam folder: https://hnfdevs.githu
+ b.io/13adidas/#Tournaments/5/Matches
+URL:https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=1848
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-6@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270208
+SUMMARY:13 Adidas • Crown Town Clash
+LOCATION:AdventHealth Sports Park at Bluhawk\, Overland Park\, KS
+DESCRIPTION:13 Adidas Tom | 13 Club\nOfficial event page: https://hypenatio
+ nvb.com/events/crown-town-clash/\nTeam folder: https://hnfdevs.github.io/1
+ 3adidas/#Tournaments/6/Matches
+URL:https://hypenationvb.com/events/crown-town-clash/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-7@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270216
+SUMMARY:13 Adidas • ASICS Presidents Day
+LOCATION:Multiple venues\, Omaha\, NE
+DESCRIPTION:13 Adidas Tom | 13 Club\nOfficial event page: https://www.asics
+ presidentsday.com/\nTeam folder: https://hnfdevs.github.io/13adidas/#Tourn
+ aments/7/Matches
+URL:https://www.asicspresidentsday.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-8@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:13 Adidas • Heart Challenge
+LOCATION:Venue pending\, Kansas City / Lawrence
+DESCRIPTION:13 Adidas Tom | 13 Premier\nOfficial event page: https://hoaonl
+ ine.org/TRN/TR3_TRNcnf.C.php?dtlno=260\nTeam folder: https://hnfdevs.githu
+ b.io/13adidas/#Tournaments/8/Matches
+URL:https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=260
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-9@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270315
+SUMMARY:13 Adidas • Select Regionals
+LOCATION:Venue pending\, Kansas City / Lawrence
+DESCRIPTION:13 Adidas Tom | 13 Select\nOfficial event page: https://hoaonli
+ ne.org/TRN/TR3_TRNcnf.C.php?dtlno=275\nTeam folder: https://hnfdevs.github
+ .io/13adidas/#Tournaments/9/Matches
+URL:https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=275
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-10@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
+SUMMARY:13 Adidas • Lone Star WK1
+LOCATION:Oklahoma City Convention Center\, Oklahoma City\, OK
+DESCRIPTION:13 Adidas Tom | 13 American\nOfficial event page: https://usavo
+ lleyball.org/event/2027-lone-star-junior-girls-national-qualifier/\nTeam f
+ older: https://hnfdevs.github.io/13adidas/#Tournaments/10/Matches
+URL:https://usavolleyball.org/event/2027-lone-star-junior-girls-national-qu
+ alifier/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-11@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+SUMMARY:13 Adidas • ShowMe WK2
+LOCATION:Multiple venues\, Kansas City metro
+DESCRIPTION:13 Adidas Tom | 13 American\nOfficial event page: https://showm
+ enq.org/wp/\nTeam folder: https://hnfdevs.github.io/13adidas/#Tournaments/
+ 11/Matches
+URL:https://showmenq.org/wp/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dynasty-13tom-27-12@dynasty.local
+DTSTAMP:20261219T165138Z
+LAST-MODIFIED:20261219T165138Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270608
+SUMMARY:13 Adidas • Girls Junior Club Championship
+LOCATION:Anaheim Convention Center\, Anaheim\, CA
+DESCRIPTION:13 Adidas Tom | 13 Club\nOfficial event page: https://usavolley
+ ball.org/event/2027-usa-volleyball-girls-junior-club-cham/\nTeam folder: h
+ ttps://hnfdevs.github.io/13adidas/#Tournaments/12/Matches
+URL:https://usavolleyball.org/event/2027-usa-volleyball-girls-junior-club-c
+ ham/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

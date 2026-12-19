@@ -19,6 +19,8 @@
 .tourBtn{padding:8px 10px}
 @media(max-width:550px){#guide{padding:15px 17px 18px}#guide p{font-size:15px}#guide .btn{min-height:42px}.tourBtn{padding:6px 8px}header .wrap>.flex{gap:6px}header .btn{min-width:34px;padding:7px}header .btn svg{width:15px}header .brand b{font-size:17px}}
 @media(max-width:390px){header .btn svg:not(.icon svg){display:none}header .logo{width:29px}header .brand b{font-size:15px}.dots{gap:3px}#guide .btn{padding:7px 10px}}
+.calOptions{display:flex;gap:8px;flex-wrap:wrap}.calOptions .btn{flex:1;white-space:nowrap;min-height:46px}.calLink{padding:14px;background:#f0f4fa;border-radius:10px}.calLink label{margin:0 0 7px}.calLink input{width:100%;font-size:16px}.calManual{margin:16px 0;font-size:14px}.calManual summary{cursor:pointer;color:#194c8a;font-weight:600}.calOnce{border-top:1px solid #d6dfe9;padding-top:14px}.calOnce small{display:block;margin-bottom:10px}.calLink span:not(:empty){display:block;font-size:14px;margin-top:6px;color:#11604c}dialog p.calHelp{font-size:14px}
+@media(max-width:490px){.calOptions{flex-direction:column}dialog{padding:18px}.calOptions .btn{width:100%}.calLink input{width:calc(100% - 100px);flex:1}}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -123,7 +125,7 @@ function render(){
  if(eid>=0){detail();return}
  let n=findNext(),hero=n<0?12:n,e=events[hero]
  if(view==='Home'||view==='Tournaments'){
- main.innerHTML=(view==='Home'?'<section class="hero"><div class="eyebrow">'+(n<0?'Season finale':e[0]<=today()?'Game day':'Up next')+' &nbsp; / &nbsp; 13 Adidas Tom</div><h1>'+esc(e[2])+'</h1><div class="meta"><span>'+icon('CalendarDays')+date(hero)+'</span><span>'+icon('MapPin')+esc(e[4])+'</span></div><div class="flex">'+btn('View tournament','go(\'Tournaments\','+hero+')','ArrowUpRight','gold')+directions(hero,'btn ghost')+'</div></section>':'<div class="page"></div>')+'<div class="layout"><section><div class="flex between wrapIt"><h2>Tournament folders <span class="cnt">13</span></h2>'+btn('Add to calendar','calendar(-1)','CalendarPlus')+'</div><div class="tools"><div class="search">'+icon('Search')+'<input type="search" placeholder="Search tournaments or venues" aria-label="Search tournaments" value="'+esc(query)+'" oninput="query=this.value;rows()"></div><select aria-label="Filter tournaments" onchange="filter=this.value;rows()">'+['All dates','Upcoming','Completed','Select','Premier','Club','American'].map(x=>'<option '+(x===filter?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div id="rows" class="list"></div></section><aside>'+rotation(hero)+quick(hero)+summary()+'</aside></div>';rows()
+ main.innerHTML=(view==='Home'?'<section class="hero"><div class="eyebrow">'+(n<0?'Season finale':e[0]<=today()?'Game day':'Up next')+' &nbsp; / &nbsp; 13 Adidas Tom</div><h1>'+esc(e[2])+'</h1><div class="meta"><span>'+icon('CalendarDays')+date(hero)+'</span><span>'+icon('MapPin')+esc(e[4])+'</span></div><div class="flex">'+btn('View tournament','go(\'Tournaments\','+hero+')','ArrowUpRight','gold')+directions(hero,'btn ghost')+'</div></section>':'<div class="page"></div>')+'<div class="layout"><section><div class="flex between wrapIt"><h2>Tournament folders <span class="cnt">13</span></h2>'+btn('Sync calendar','calendar(-1)','CalendarPlus')+'</div><div class="tools"><div class="search">'+icon('Search')+'<input type="search" placeholder="Search tournaments or venues" aria-label="Search tournaments" value="'+esc(query)+'" oninput="query=this.value;rows()"></div><select aria-label="Filter tournaments" onchange="filter=this.value;rows()">'+['All dates','Upcoming','Completed','Select','Premier','Club','American'].map(x=>'<option '+(x===filter?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div id="rows" class="list"></div></section><aside>'+rotation(hero)+quick(hero)+summary()+'</aside></div>';rows()
  }else if(view==='Forms')forms();else if(view==='Photos')main.innerHTML='<div class="page">'+gallery(-1)+'</div>';else results()
 }
 function directions(i,cls='btn'){let e=events[i];return /pending|Multiple/.test(e[4])?link('Event info',e[6],'ExternalLink',cls):link('Directions','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e[7]||e[4]+', '+e[5]),'Navigation',cls)}
@@ -138,7 +140,7 @@ function rotation(i){
  let a=i===0?[['8:00 AM','Ref','Neon Aces vs Empire'],['8:50 AM','Play',base(0)[0].name],['Match 3','Off','KS Networks vs Neon Aces'],['Match 4','Play',base(0)[1].name],['Match 5','Ref','Empire vs KS Networks'],['Match 6','Play',base(0)[2].name]]:games(i).map((r,j)=>[r.label||'Match '+(j+1),'Play',r.name])
  return '<section class="card"><div class="court"><div class="flex between"><h3>'+(i===0?'Pool C · Court D1':'Match schedule')+'</h3>'+icon('Volleyball')+'</div><p>'+date(i)+' &nbsp; / &nbsp; 13 '+events[i][3]+'</p></div>'+a.map(([time,duty,name])=>'<div class="line"><div class="grow"><b>'+esc(time)+'</b><small>'+esc(name)+'</small></div><span class="pill '+(duty==='Ref'?'badge':duty==='Play'?'green':'')+'">'+duty+'</span></div>').join('')+(!a.length?'<p class="muted sp">Match assignments pending. Check the organizer for updates.</p>':'')+'<div class="sp" style="margin-bottom:0">'+link('Official event page',events[i][6],'ExternalLink','link')+'</div></section>'
 }
-function quick(i){return '<div class="card"><h3>Quick access</h3>'+[['Score sheet','sheet('+i+')','FileDown'],...(familyCopy?[]:[['Upload photos','upload('+i+',\'photo\')','Camera']]),['Season calendar','calendar(-1)','CalendarDays']].map(([n,a,s])=>'<button class="line" style="width:100%;text-align:left" onclick="'+a+'">'+icon(s)+'<span class="grow">'+n+'</span>'+icon('ChevronRight')+'</button>').join('')+'</div>'}
+function quick(i){return '<div class="card"><h3>Quick access</h3>'+[['Score sheet','sheet('+i+')','FileDown'],...(familyCopy?[]:[['Upload photos','upload('+i+',\'photo\')','Camera']]),['Sync calendar','calendar(-1)','CalendarDays']].map(([n,a,s])=>'<button class="line" style="width:100%;text-align:left" onclick="'+a+'">'+icon(s)+'<span class="grow">'+n+'</span>'+icon('ChevronRight')+'</button>').join('')+'</div>'}
 function summary(){
  let played=games(-1).filter(g=>g.result)
  return '<div class="card"><h3>Season record</h3><div class="stats">'+['Won','Lost','Tie'].map(x=>'<div><div class="score">'+played.filter(g=>g.result===x).length+'</div><small>'+x+'</small></div>').join('')+'</div><small>'+played.length+' recorded matches</small></div>'
@@ -159,7 +161,28 @@ function download(blob,name){let a=document.createElement('a');a.href=URL.create
 function dataBlob(s){return new Blob([Uint8Array.from(atob(s.split(',')[1]),c=>c.charCodeAt(0))],{type:s.slice(5,s.indexOf(';'))})}
 function sheet(i){download(dataBlob(sheets[i]),events[i][2]+'_'+events[i][0]+'_Dynasty 13 Adidas Tom.pdf')}
 async function getFile(id){let f=await hydrate(byId(id));download(dataBlob(f.data),f.name)}
-function calendar(id){
+const seasonFeed='https://hnfdevs.github.io/13adidas/season.ics'
+function calendar(id=-1){
+ const single=id>=0
+ const google='https://calendar.google.com/calendar/render?cid='+encodeURIComponent(seasonFeed)
+ const apple=seasonFeed.replace('https:','webcal:')
+ let choices='<p>Subscribe once for all 13 tournaments. Your calendar checks for schedule changes automatically. Updates can take time to appear.</p>'+
+ '<div class="calOptions"><a class="btn gold" href="'+apple+'">'+icon('CalendarPlus')+'Apple Calendar</a>'+
+ link('Google Calendar',google,'CalendarPlus')+'</div>'+
+ '<p class="calHelp">Confirm <b>Subscribe</b> in Apple Calendar or <b>Add</b> in Google Calendar. Google may require a computer.</p>'+
+ '<div class="calLink"><label for="calURL">Season subscription link</label><div class="flex"><input id="calURL" readonly value="'+seasonFeed+'" onclick="this.select()">'+btn('Copy','copyFeed()','Copy')+'</div><span id="copied" role="status"></span></div>'+
+ '<details class="calManual"><summary>Need help connecting?</summary><p><b>Google</b> · On a computer, open Google Calendar. Next to Other calendars, choose + → From URL. Paste the link above and select Add calendar.</p><p><b>iPhone or iPad</b> · In Calendar, tap Calendars → Add Calendar → Add Subscription Calendar. Paste the link, then confirm.</p><p>Already imported dates? Check for duplicates before subscribing. Use only one subscription per account.</p></details>'+
+ '<div class="calOnce"><b>One-time download</b><small>These copies won’t update.</small><div class="flex wrapIt">'+(single?btn('This tournament','downloadCalendar('+id+')','Download'):'')+btn('All 13 dates','downloadCalendar(-1)','Download')+'</div></div>'
+ dialog('Sync calendar',choices)
+ modal.scrollTop=0
+}
+async function copyFeed(){
+ const c=$('calURL');let ok=false
+ try{await navigator.clipboard.writeText(seasonFeed);ok=true}catch{c.focus();c.select();try{ok=document.execCommand('copy')}catch{}}
+ $('copied').textContent=ok?'Subscription link copied.':'Select the link and copy it manually.'
+}
+
+function downloadCalendar(id){
  const clean=s=>s.replace(/([,;])/g,'\\$1')
  let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dynasty//13 Adidas Tom//EN','CALSCALE:GREGORIAN']
  events.forEach((e,i)=>{if(id!==-1&&id!==i)return;lines.push('BEGIN:VEVENT','UID:dynasty-13tom-27-'+i+'@dynasty.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;VALUE=DATE:'+e[0].replaceAll('-',''),'DTEND;VALUE=DATE:'+plus(i,e[1]).replaceAll('-',''),'SUMMARY:'+clean('Dynasty 13 • '+e[2]),'LOCATION:'+clean(e[7]||e[4]+', '+e[5]),'DESCRIPTION:'+clean(i===0?'Court D1. Officiate 8 AM. Play 8:50 AM.':'Check official link for final courts and times.'),'URL:'+e[6],'END:VEVENT')})
@@ -239,7 +262,7 @@ const tourKey='13adidas.first-tour.2026-27',guide=$('guide'),halo=$('halo')
 let step=0,original,focusArea,tourEvent
 const tourSteps=[
  ['Home','.hero','Welcome to 13 Adidas','Start here for the next tournament. Choose <b>View tournament</b> for match details. Use <b>Directions</b> when the venue is confirmed.','CalendarDays'],
- ['Tournaments','.layout > section','Find a tournament','Search by tournament or venue, or filter by division. Open a folder for that event. <b>Add to calendar</b> downloads all 13 dates.','FolderClosed'],
+ ['Tournaments','.layout > section','Find a tournament','Search by tournament or venue, or filter by division. Open a folder for that event. Choose <b>Sync calendar</b> to follow all 13 dates in Apple or Google Calendar.','FolderClosed'],
  ['Tournaments','aside .card','Check when we work and play','Look for <b>Ref</b> before the first game. That’s when our team officiates. <b>Play</b> is our match and <b>Off</b> is a break. Check the official event link for changes.','Volleyball'],
  ['Forms','.card','Get a score sheet','Each tournament has a fillable PDF. Choose <b>Download</b> to save it to your phone or print it. You can also find it inside the tournament folder.','FileDown'],
  ['Home','header','Share with another family','Use <b>Share</b> to copy the page link or show a QR code. <b>Results</b> shows posted scores. Photos stay private. Choose <b>Tour</b> anytime to see these tips again.','Share2']
