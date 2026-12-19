@@ -116,8 +116,8 @@ function readGrid(canvas){
    }
    if(digit===5||digit===6){
     let hole=0
-    for(let j=Math.floor(t+(u-t)*.52);j<t+(u-t)*.88;j++)if(runs(a,e,i=>dark(i,j)).length>=2)hole++
-    digit=hole>=(u-t)*.14?6:5
+    for(let j=Math.floor(t+(u-t)*.58);j<t+(u-t)*.76;j++)if(runs(a,e,i=>dark(i,j)).length>=2)hole++
+    digit=hole>=Math.ceil((u-t)*.11)?6:5
    }
    str+=min<=56?digit:'?'
   }
