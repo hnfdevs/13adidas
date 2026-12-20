@@ -16,7 +16,12 @@
         "name": "KS Networks G13-6",
         "code": "G13KNVBC6HA",
         "label": "Match 2 / 8:50 AM",
-        "max": 3
+        "max": 3,
+        "result": "Tie",
+        "sets": [
+          "23-25",
+          "25-19"
+        ]
       },
       {
         "day": "2026-12-20",
