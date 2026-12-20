@@ -28,7 +28,12 @@
         "name": "Empire VBC G13-1",
         "code": "G13EMPVB1HA",
         "label": "Match 4",
-        "max": 3
+        "max": 3,
+        "result": "Won",
+        "sets": [
+          "25-23",
+          "25-18"
+        ]
       },
       {
         "day": "2026-12-20",
