@@ -66,7 +66,25 @@
         "code": "G13TMDYN5HA",
         "label": "Gold R2 G2",
         "court": "Court A2",
-        "max": 3
+        "max": 3,
+        "result": "Won",
+        "sets": [
+          "25-20",
+          "25-22"
+        ]
+      },
+      {
+        "day": "2026-12-20",
+        "name": "Galaxy G13-2",
+        "code": "G13GALAX2HA",
+        "label": "Gold R3 G1",
+        "court": "Court A1",
+        "max": 3,
+        "result": "Lost",
+        "sets": [
+          "18-25",
+          "21-25"
+        ]
       }
     ],
     "court": "Pool C / Court D1",
@@ -110,10 +128,15 @@
         "Gold R2 G2",
         "Play",
         "Dynasty G13-5 / Court A2"
+      ],
+      [
+        "Gold R3 G1",
+        "Play",
+        "Galaxy G13-2 / Court A1"
       ]
     ],
     "bracket": "https://hoaonline.org/TRN/TR4_TRNbracket.C.php?dtlno=695",
-    "sequence": 3
+    "sequence": 4
   },
   {
     "event": [
