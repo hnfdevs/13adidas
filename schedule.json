@@ -40,6 +40,19 @@
         "name": "Neon Aces G13-1",
         "code": "G13NEACE1HA",
         "label": "Match 6",
+        "max": 3,
+        "result": "Tie",
+        "sets": [
+          "25-23",
+          "19-25"
+        ]
+      },
+      {
+        "day": "2026-12-20",
+        "name": "Mustangs VBC G13-1",
+        "code": "G13MSVBC1HA",
+        "label": "Gold R1 G5",
+        "court": "Court A2",
         "max": 3
       }
     ],
@@ -74,8 +87,15 @@
         "Match 6",
         "Play",
         "Neon Aces G13-1"
+      ],
+      [
+        "Gold R1 G5",
+        "Play",
+        "Mustangs VBC G13-1 / Court A2"
       ]
-    ]
+    ],
+    "bracket": "https://hoaonline.org/TRN/TR4_TRNbracket.C.php?dtlno=695",
+    "sequence": 2
   },
   {
     "event": [
