@@ -3,15 +3,15 @@ VERSION:2.0
 PRODID:-//13 Adidas//Family Tournament Calendar//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:13 Adidas Tom | 2026-27
-X-WR-CALDESC:Team tournament dates and venues. Check the official draw for 
- match times.
+X-WR-CALDESC:Team tournament dates and venues. Check the official draw for
+  match times.
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:dynasty-13tom-27-0@dynasty.local
-DTSTAMP:20261220T193011Z
-LAST-MODIFIED:20261220T193011Z
-SEQUENCE:2
+DTSTAMP:20261220T204919Z
+LAST-MODIFIED:20261220T204919Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:13 Adidas • HF Showcase KCK December Classic
@@ -20,9 +20,9 @@ LOCATION:Homefield Showcase Center · 9250 State Ave\, Kansas City\, KS 661
 DESCRIPTION:13 Adidas Tom | 13 Select\nPool C • Court D1. Ref at 8:00 AM.
   First match around 8:50 AM.\nOfficial event page: https://hoaonline.org/T
  RN/sch/TR3_TRNschView.C.php?dtlno=695\nTeam folder: https://hnfdevs.github
- .io/13adidas/#Tournaments/0/Matches\nGold playoff: R1 G5 vs Mustangs VBC G
- 13-1 on Court A2. Start time pending.\nOfficial playoff bracket: https://h
- oaonline.org/TRN/TR4_TRNbracket.C.php?dtlno=695
+ .io/13adidas/#Tournaments/0/Matches\nGold playoff: R2 G2 vs Dynasty G13-5
+  on Court A2. Start time pending.\nOfficial playoff bracket: https://hoaon
+ line.org/TRN/TR4_TRNbracket.C.php?dtlno=695
 URL:https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695
 TRANSP:TRANSPARENT
 END:VEVENT

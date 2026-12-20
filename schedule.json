@@ -53,6 +53,19 @@
         "code": "G13MSVBC1HA",
         "label": "Gold R1 G5",
         "court": "Court A2",
+        "max": 3,
+        "result": "Won",
+        "sets": [
+          "25-18",
+          "25-11"
+        ]
+      },
+      {
+        "day": "2026-12-20",
+        "name": "Dynasty G13-5",
+        "code": "G13TMDYN5HA",
+        "label": "Gold R2 G2",
+        "court": "Court A2",
         "max": 3
       }
     ],
@@ -92,10 +105,15 @@
         "Gold R1 G5",
         "Play",
         "Mustangs VBC G13-1 / Court A2"
+      ],
+      [
+        "Gold R2 G2",
+        "Play",
+        "Dynasty G13-5 / Court A2"
       ]
     ],
     "bracket": "https://hoaonline.org/TRN/TR4_TRNbracket.C.php?dtlno=695",
-    "sequence": 2
+    "sequence": 3
   },
   {
     "event": [
