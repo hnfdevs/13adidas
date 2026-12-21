@@ -45,6 +45,14 @@
 .statActions{margin-top:15px;flex-wrap:wrap}
 #statViewer button:disabled{opacity:.4}
 @media(max-width:450px){#statViewer .btn{padding:9px;font-size:13px}#pageNumber{font-size:13px}}
+#modal:has(#scoreView){width:min(960px,96vw);padding:18px}
+#scoreView{margin:12px 0;overflow:auto;max-height:57dvh;border:1px solid #ccd6e0;background:#eef3f8}
+#scoreView canvas{display:block;width:100%;height:auto;cursor:zoom-in}
+#scoreView.zoom canvas{width:1500px;cursor:zoom-out}
+#scoreView[aria-busy=true]{padding:32px;text-align:center}
+#calPreview{max-height:47dvh;overflow:auto;margin:12px 0}
+#calPreview small{display:block;margin:4px 0}
+@media(max-width:500px){#modal:has(#scoreView){padding:13px}#modal:has(#scoreView) h2{font-size:18px}}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -174,12 +182,36 @@ function matchList(i){
 }
 function results(){main.innerHTML='<div class="page layout"><section><h2>Season results</h2>'+byDate((e,i)=>games(i).some(g=>g.result)?'<h3 class="sp">'+esc(e[2])+'</h3>'+matchList(i):'').join('')+(!games(-1).some(g=>g.result)?'<div class="card sp"><p>Results will appear here after the first match is recorded.</p></div>':'')+'</section><aside>'+summary()+'</aside></div>'}
 function forms(){main.innerHTML='<div class="page"><div class="flex between wrapIt"><h2>Forms & documents</h2>'+(admin?btn('Add PDF','upload(-1,\'pdf\')','Upload'):'')+'</div><div class="sp">'+byDate((e,i)=>documents(i)).join('')+'</div></div>'}
-function documents(i){return '<section class="card" data-folder="'+i+'"><div class="flex between"><h3>'+esc(events[i][2])+'</h3>'+(admin?btn('PDF','upload('+i+',\'pdf\')','Plus'):'')+'</div><div class="line">'+icon('FileText')+'<div class="grow">Fillable score sheet<small>'+date(i)+' · PDF</small></div>'+btn('Download','sheet('+i+')','Download')+'</div>'+'<div class="line">'+icon('ChartNoAxesColumn')+'<div class="grow">Attacking, serve &amp; pass, points &amp; side-outs<small>Write-in sheets · PDF</small></div>'+btn('Stats sheet','statsMenu('+i+')','Download')+'</div><div class="line">'+icon('ChartNoAxesColumn')+'<div class="grow">Post-tournament review<small>Import files · Save a private report</small></div>'+reviewLink(i)+'</div></section>'}
-function fileRows(i,k){return files(i,k).map(r=>'<div class="line"><div class="grow">'+esc(r.name)+'</div>'+btn('Download',"getFile('"+r.id+"')",'Download')+(admin?btn('Delete',"remove('"+r.id+"')",'','danger'):'')+'</div>').join('')}
+function documents(i){return '<section class="card" data-folder="'+i+'"><div class="flex between"><h3>'+esc(events[i][2])+'</h3>'+(admin?btn('PDF','upload('+i+',\'pdf\')','Plus'):'')+'</div><div class="line">'+icon('FileText')+'<div class="grow">Fillable score sheet<small>'+date(i)+' · PDF</small></div>'+btn('Preview','sheet('+i+')','FileText')+'</div>'+'<div class="line">'+icon('ChartNoAxesColumn')+'<div class="grow">Attacking, serve &amp; pass, points &amp; side-outs<small>Write-in sheets · PDF</small></div>'+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn')+'</div><div class="line">'+icon('ChartNoAxesColumn')+'<div class="grow">Post-tournament review<small>Import files · Save a private report</small></div>'+reviewLink(i)+'</div></section>'}
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function dataBlob(s){return new Blob([Uint8Array.from(atob(s.split(',')[1]),c=>c.charCodeAt(0))],{type:s.slice(5,s.indexOf(';'))})}
-function sheet(i){download(dataBlob(sheets[i]),events[i][2]+'_'+events[i][0]+'_Dynasty 13 Adidas Tom.pdf')}
-async function getFile(id){let f=await hydrate(byId(id));download(dataBlob(f.data),f.name)}
+async function sheet(i){
+ const pdf=dataBlob(sheets[i]),name=events[i][2]+'_'+events[i][0]+'_Dynasty 13 Adidas Tom.pdf'
+ dialog('Fillable score sheet','<p>'+esc(events[i][2])+' · '+date(i)+'</p><div id="scoreView" aria-busy="true">Loading preview…</div><small>Download the PDF to fill in scores.</small><div class="statActions flex between wrapIt"><button class="btn" id="scoreZoom" disabled>Zoom in</button><button class="btn gold" id="scoreSave">'+icon('Download')+'Download PDF</button></div>')
+ const view=$('scoreView'),zoom=$('scoreZoom')
+ $('scoreSave').onclick=()=>download(pdf,name)
+ zoom.onclick=()=>{zoom.textContent=view.classList.toggle('zoom')?'Fit width':'Zoom in';view.scrollLeft=view.scrollTop=0}
+ modal.scrollTop=0
+ let task
+ try{
+  const lib=await import('./pdf-engine.js')
+  lib.GlobalWorkerOptions.workerSrc=new URL('./pdf-worker.js',location.href).href
+  task=lib.getDocument({data:new Uint8Array(await pdf.arrayBuffer()),isEvalSupported:false,useWasm:false})
+  const doc=await task.promise
+  for(let n=1;n<=doc.numPages;n++){
+   if(!view.isConnected||!modal.open)return
+   const page=await doc.getPage(n),viewport=page.getViewport({scale:2.4})
+   const canvas=document.createElement('canvas')
+   canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height)
+   canvas.setAttribute('role','img');canvas.setAttribute('aria-label',events[i][2]+' score sheet, page '+n)
+   await page.render({canvasContext:canvas.getContext('2d'),viewport,annotationMode:lib.AnnotationMode.ENABLE}).promise
+   if(n===1)view.replaceChildren()
+   canvas.onclick=zoom.onclick;view.append(canvas)
+  }
+  zoom.disabled=false
+ }catch{view.textContent='Preview unavailable. Reload to try again or download the fillable PDF.'}
+ finally{view.setAttribute('aria-busy','false');await task?.destroy()}
+}
 const seasonFeed='https://hnfdevs.github.io/13adidas/season.ics'
 function calendar(id=-1){
  const single=id>=0
@@ -191,7 +223,7 @@ function calendar(id=-1){
  '<p class="calHelp">Confirm <b>Subscribe</b> in Apple Calendar or <b>Add</b> in Google Calendar. Google may require a computer.</p>'+
  '<div class="calLink"><label for="calURL">Season subscription link</label><div class="flex"><input id="calURL" readonly value="'+seasonFeed+'" onclick="this.select()">'+btn('Copy','copyFeed()','Copy')+'</div><span id="copied" role="status"></span></div>'+
  '<details class="calManual"><summary>Need help connecting?</summary><p><b>Google</b> · On a computer, open Google Calendar. Next to Other calendars, choose + → From URL. Paste the link above and select Add calendar.</p><p><b>iPhone or iPad</b> · In Calendar, tap Calendars → Add Calendar → Add Subscription Calendar. Paste the link, then confirm.</p><p>Already imported dates? Check for duplicates before subscribing. Use only one subscription per account.</p></details>'+
- '<div class="calOnce"><b>One-time download</b><small>These copies won’t update.</small><div class="flex wrapIt">'+(single?btn('This tournament','downloadCalendar('+id+')','Download'):'')+btn('All 14 dates','downloadCalendar(-1)','Download')+'</div></div>'
+ '<div class="calOnce"><b>Preview calendar files</b><small>These copies won’t update.</small><div class="flex wrapIt">'+(single?btn('This tournament','previewCalendar('+id+','+id+')','CalendarDays'):'')+btn('All 14 dates','previewCalendar(-1,'+id+')','CalendarDays')+'</div></div>'
  dialog('Sync calendar',choices)
  modal.scrollTop=0
 }
@@ -201,6 +233,11 @@ async function copyFeed(){
  $('copied').textContent=ok?'Subscription link copied.':'Select the link and copy it manually.'
 }
 
+function previewCalendar(id,source){
+ const cards=byDate((e,i)=>id>=0&&i!==id?'':'<div class="line"><div class="grow"><b>'+esc(e[2])+'</b><small>'+date(i)+'</small><small>'+esc(e[7]||e[4]+', '+e[5])+'</small></div></div>').join('')
+ dialog('Calendar preview','<div id="calPreview">'+cards+'</div><small>This one-time copy won’t update.</small><div class="statActions flex between wrapIt">'+btn('Back','calendar('+source+')')+btn('Download ICS','downloadCalendar('+id+')','Download','gold')+'</div>')
+ modal.scrollTop=0
+}
 function downloadCalendar(id){
  const clean=s=>s.replace(/([,;])/g,'\\$1')
  let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dynasty//13 Adidas Tom//EN','CALSCALE:GREGORIAN']
@@ -400,7 +437,7 @@ const tourSteps=[
  ['Home','.hero','Welcome to 13 Adidas','Start here for the next tournament. Choose <b>View tournament</b> for match details. Use <b>Check GroupMe updates</b> for last-minute team messages.','CalendarDays'],
  ['Tournaments','.layout > section','Find a tournament','Search by tournament or venue, or filter by division. Open a folder for that event. Choose <b>Sync calendar</b> to follow all 14 dates in Apple or Google Calendar.','FolderClosed'],
  ['Tournaments','aside .card','Check when we work and play','Look for <b>Ref</b> before the first game. That’s when our team officiates. <b>Play</b> is our match and <b>Off</b> is a break. Check the official event link for changes.','Volleyball'],
- ['Forms','.card','Download forms','Use <b>Download</b> for match scores or <b>Stats sheet</b> for attacking, serve &amp; pass or points &amp; side-outs. Choose one copy per match and preview the sheets before downloading. Write in the match details at the court.','FileDown'],
+ ['Forms','.card','Preview forms','Use <b>Preview</b> for the fillable score sheet or <b>Stats sheet</b> for attacking, serve &amp; pass or points &amp; side-outs. Choose one copy per match and preview the sheets before downloading. Write in the match details at the court.','FileDown'],
  ['Forms','.card','Review stats after play','Choose <b>Upload &amp; analyze</b> in the tournament folder. Add completed sheets, check the counts and select <b>Analyze</b>. The stats tour walks you through sorting players and saving your private report.','ChartNoAxesColumn'],
  ['Home','header','Share with another family','Open <b>Links</b> for the official team page, GroupMe and tournament resources. Use <b>Share</b> to copy the link or show a QR code. Replay with <b>Tour</b>.','Share2']
 ]

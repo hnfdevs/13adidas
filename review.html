@@ -36,7 +36,7 @@ main,.bar{max-width:890px}.intro{margin:6px 0}.intro h1{margin:0}.journey{backgr
 <div id="feedback" role="status" hidden><b id="outcome"></b><p id="next"></p><div class="controls"><button id="another" type="button" onclick="$('add').click()">Add completed sheet</button><button id="enterSet" type="button">Enter a set</button></div></div>
 <details id="original" hidden><summary>View original sheets</summary><div id="filelist"></div><div id="viewer"></div><div id="filetools" class="controls"></div></details>
 </section>
-<section class="stage"><h2><span>2</span>Check your stats</h2><p id="contents"></p><div id="packetView" hidden></div><div id="draft" hidden></div><div id="parsed"></div><div id="sets"></div><details><summary>Optional · Rotation and rally counts</summary><p>Enter one row per game, set and rotation. Use one consistent rotation convention across all sets. Copy the worksheet from your spreadsheet as comma-separated or tab-separated values. Leave untracked groups blank and remove unused rows.</p><p>Receive rallies include opponent service errors. Side-outs are receive rallies won. First kills count rallies won on the first attack after receiving. Serve wins include every rally won while serving. Chart transition swings, kills and errors separately from first attacks.</p><button id="rotDownload">Download rotation CSV</button><label>Game, set, rotation, receive rallies, side-outs, first kills, serve rallies, serve wins, transition swings, kills, errors<textarea id="rotText" placeholder="Paste completed worksheet here"></textarea></label><div class="controls"><button id="rotApply">Use these counts</button><button id="rotClear">Clear rotation counts</button></div><p id="rotNote" role="status"></p></details>
+<section class="stage"><h2><span>2</span>Check your stats</h2><p id="contents"></p><div id="packetView" hidden></div><div id="draft" hidden></div><div id="parsed"></div><div id="sets"></div><details><summary>Optional · Rotation and rally counts</summary><p>Enter one row per game, set and rotation. Use one consistent rotation convention across all sets. Copy the worksheet from your spreadsheet as comma-separated or tab-separated values. Leave untracked groups blank and remove unused rows.</p><p>Receive rallies include opponent service errors. Side-outs are receive rallies won. First kills count rallies won on the first attack after receiving. Serve wins include every rally won while serving. Chart transition swings, kills and errors separately from first attacks.</p><button id="rotDownload">Preview rotation CSV</button><label>Game, set, rotation, receive rallies, side-outs, first kills, serve rallies, serve wins, transition swings, kills, errors<textarea id="rotText" placeholder="Paste completed worksheet here"></textarea></label><div class="controls"><button id="rotApply">Use these counts</button><button id="rotClear">Clear rotation counts</button></div><p id="rotNote" role="status"></p></details>
 <details id="manual"><summary>Add or edit a set manually</summary><form id="entry"><p>Use one row per set. Enter only counts tracked separately for that set. Attach each match sheet once. Leave set counts blank for any totals tracked across the whole match, including rotations.</p>
 <div class="group two"><label>Game<input id="game" type="number" min="1" max="99" value="1" required></label><label>Set<input id="set" type="number" min="1" max="5" value="1" required></label></div>
 <label>Opponent<input id="opp" maxlength="65" required placeholder="Team name only" list="clubs"></label><datalist id="clubs"></datalist>
@@ -48,8 +48,8 @@ main,.bar{max-width:890px}.intro{margin:6px 0}.intro h1{margin:0}.journey{backgr
 <section class="stage reportStage"><h2><span>3</span>Analyze and save</h2><p id="folderTitle"></p>
 <p id="analysisHint" role="status"></p><button id="analyze" class="primary" aria-describedby="analysisHint">Analyze</button>
 <section id="report" hidden></section>
-<div class="controls files"><button id="zip">Save folder</button><button id="chooseDir">Choose auto-save folder</button><button id="save">Save JSON</button><button id="clear" class="danger">Clear</button></div>
-<p id="storage" role="status">Use Save folder to download a ZIP, or choose a private folder for automatic saves. Files are unencrypted.</p>
+<div class="controls files"><button id="zip">Preview folder</button><button id="chooseDir">Choose auto-save folder</button><button id="save">Preview JSON</button><button id="clear" class="danger">Clear</button></div>
+<p id="storage" role="status">Use Preview folder to download a ZIP, or choose a private folder for automatic saves. Files are unencrypted.</p>
 <a class="hubReturn noprint" href="https://hnfdevs.github.io/13adidas/" target="_blank" rel="noopener noreferrer" aria-label="Back to Team Hub (opens in a new tab)" title="Open Team Hub in a new tab"><span aria-hidden="true">←</span> Back to Team Hub <span aria-hidden="true">↗</span></a></section></div></main><script>
 const season=[{"event": ["2026-12-20", 1, "HF Showcase KCK December Classic", "Select", "Homefield Showcase Center", "Kansas City, KS", "https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695", "9250 State Ave, Kansas City, KS 66112"], "matches": [{"day": "2026-12-20", "name": "KS Networks G13-6", "code": "G13KNVBC6HA", "label": "Match 2 / 8:50 AM", "max": 3, "result": "Tie", "sets": ["23-25", "25-19"]}, {"day": "2026-12-20", "name": "Empire VBC G13-1", "code": "G13EMPVB1HA", "label": "Match 4", "max": 3, "result": "Won", "sets": ["25-23", "25-18"]}, {"day": "2026-12-20", "name": "Neon Aces G13-1", "code": "G13NEACE1HA", "label": "Match 6", "max": 3, "result": "Tie", "sets": ["25-23", "19-25"]}, {"day": "2026-12-20", "name": "Mustangs VBC G13-1", "code": "G13MSVBC1HA", "label": "Gold R1 G5", "court": "Court A2", "max": 3, "result": "Won", "sets": ["25-18", "25-11"]}, {"day": "2026-12-20", "name": "Dynasty G13-5", "code": "G13TMDYN5HA", "label": "Gold R2 G2", "court": "Court A2", "max": 3, "result": "Won", "sets": ["25-20", "25-22"]}, {"day": "2026-12-20", "name": "Galaxy G13-2", "code": "G13GALAX2HA", "label": "Gold R3 G1", "court": "Court A1", "max": 3, "result": "Lost", "sets": ["18-25", "21-25"]}], "court": "Pool C / Court D1", "rotation": [["8:00 AM", "Ref", "Neon Aces vs Empire"], ["8:50 AM", "Play", "KS Networks G13-6"], ["Match 3", "Off", "KS Networks vs Neon Aces"], ["Match 4", "Play", "Empire VBC G13-1"], ["Match 5", "Ref", "Empire vs KS Networks"], ["Match 6", "Play", "Neon Aces G13-1"], ["Gold R1 G5", "Play", "Mustangs VBC G13-1 / Court A2"], ["Gold R2 G2", "Play", "Dynasty G13-5 / Court A2"], ["Gold R3 G1", "Play", "Galaxy G13-2 / Court A1"]], "bracket": "https://hoaonline.org/TRN/TR4_TRNbracket.C.php?dtlno=695", "sequence": 4, "place": 2}, {"event": ["2027-01-03", 1, "Block Party", "Select", "New Century Fieldhouse", "Gardner, KS", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740"], "matches": []}, {"event": ["2027-01-10", 1, "HF Showcase KCK January Classic", "Premier", "Homefield Showcase Center", "Kansas City, KS", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=838", "9250 State Ave, Kansas City, KS 66112"], "matches": []}, {"event": ["2027-01-16", 3, "MLK", "Club", "Multiple venues", "Kansas City metro", "https://hoavb.org/asics-mlk-tournament/"], "matches": []}, {"event": ["2027-01-24", 1, "Crown Town Showdown", "Premier", "Sports Pavilion Lawrence", "Lawrence, KS", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=928"], "matches": []}, {"event": ["2027-01-30", 1, "Kingdom Classic", "Select", "Hale Arena", "Kansas City, MO", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=1848"], "matches": []}, {"event": ["2027-02-06", 2, "Crown Town Clash", "Club", "AdventHealth Sports Park at Bluhawk", "Overland Park, KS", "https://hypenationvb.com/events/crown-town-clash/"], "matches": []}, {"event": ["2027-02-13", 3, "ASICS Presidents Day", "Club", "Multiple venues", "Omaha, NE", "https://www.asicspresidentsday.com/"], "matches": []}, {"event": ["2027-02-27", 2, "Heart Challenge", "Premier", "Venue pending", "Kansas City / Lawrence", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=260"], "matches": []}, {"event": ["2027-03-13", 2, "Select Regionals", "Select", "Venue pending", "Kansas City / Lawrence", "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=275"], "matches": []}, {"event": ["2027-04-02", 3, "Lone Star WK1", "American", "Oklahoma City Convention Center", "Oklahoma City, OK", "https://usavolleyball.org/event/2027-lone-star-junior-girls-national-qualifier/"], "matches": []}, {"event": ["2027-04-16", 3, "ShowMe WK2", "American", "Multiple venues", "Kansas City metro", "https://showmenq.org/wp/"], "matches": []}, {"event": ["2027-06-05", 3, "Girls Junior Club Championship", "Club", "Anaheim Convention Center", "Anaheim, CA", "https://usavolleyball.org/event/2027-usa-volleyball-girls-junior-club-cham/"], "matches": []}, {"event": ["2026-12-05", 1, "Live Like Mike Intra-club tournament", "Intra-club", "Dynasty VB Club", "Kansas City, KS", "https://www.dynastyvb.com/page/show/2759372-our-facility", "7120 Gibbs Road, Kansas City, KS 66106"], "matches": [{"day": "2026-12-05", "name": "14 Blue", "code": "", "label": "Game 1", "max": 2, "result": "Lost", "sets": ["15–25", "12–25"]}, {"day": "2026-12-05", "name": "14 Adidas-Tanya", "code": "", "label": "Game 2", "max": 2, "result": "Lost", "sets": ["16–25", "14–25"]}, {"day": "2026-12-05", "name": "12 Black", "code": "", "label": "Game 3", "max": 2, "result": "Lost", "sets": ["Set 1 pending", "18–25"]}], "court": "Intra-club results", "rotation": [["Game 1", "Lost", "14 Blue"], ["Game 2", "Lost", "14 Adidas-Tanya"], ["Game 3", "Lost", "12 Black"]]}]
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -611,15 +611,63 @@ let rows=[],docs=[],idx=-1,edit='',dirty=false,selected=Number(location.hash.sli
 if(!season[selected])selected=0
 const event=()=>season[selected],key=r=>r.game+'-'+r.set,op=g=>event().matches[g-1]?.name||'',limit=48000000
 const ordered=()=>rows.sort((a,b)=>a.game-b.game||a.set-b.set)
-function download(data,name){let a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-function saveText(str,ext){download(new Blob([str],{type:'text/plain'}),'13Adidas-'+event().event[0]+ext)}
+function saveBlob(data,name){let a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function download(data,name,{listing,after}={}){
+ const box=document.createElement('dialog')
+ box.style.cssText='width:min(720px,94vw);max-height:90dvh;border:none;border-radius:16px;padding:18px;color:#16243c'
+ box.innerHTML='<div class="row"><h2>File preview</h2><button type="button">Close</button></div><p style="overflow-wrap:anywhere"></p><div class="pagePreview" style="max-height:52dvh;overflow:auto;padding:10px"></div><button class="primary">Download</button>'
+ const body=box.querySelector('.pagePreview')
+ box.querySelector('p').textContent=name
+ box.querySelector('button').onclick=()=>box.close()
+ box.querySelector('.primary').onclick=()=>{saveBlob(data,name);box.close();after?.()}
+ let doc,url
+ box.onclose=()=>{if(url)URL.revokeObjectURL(url);doc?.destroy();box.remove()}
+ document.body.append(box);box.showModal()
+ function showText(text){
+  const pre=document.createElement('pre')
+  pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:0'
+  pre.textContent=text;body.replaceChildren(pre)
+ }
+ async function show(){
+  if(listing)return showText('Files in this ZIP\n\n'+listing.join('\n'))
+  if(data.type.startsWith('image/')){
+   const img=new Image();img.alt=name;img.src=url=URL.createObjectURL(data)
+   img.onclick=()=>img.classList.toggle('zoom')
+   img.onerror=()=>showText('Image preview unavailable on this device.')
+   body.append(img);return
+  }
+  if(data.type==='application/pdf'||/\.pdf$/i.test(name)){
+   showText('Loading preview…')
+   doc=await openPDF(new Uint8Array(await data.arrayBuffer()))
+   if(!box.open){await doc.destroy();return}
+   const select=document.createElement('select'),canvas=document.createElement('canvas')
+   select.setAttribute('aria-label','Preview page')
+   for(let i=1;i<=doc.numPages;i++)select.add(new Option('Page '+i+' of '+doc.numPages,i))
+   canvas.style.width='100%';canvas.onclick=()=>canvas.style.width=canvas.style.width==='100%'?'1300px':'100%'
+   body.replaceChildren(select,canvas)
+   async function draw(){
+    select.disabled=true
+    const page=await doc.getPage(+select.value),viewport=page.getViewport({scale:Math.min(2,1800/Math.max(page.view[2],page.view[3]))})
+    canvas.width=viewport.width;canvas.height=viewport.height
+    await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise
+    select.disabled=false
+   }
+   select.onchange=()=>draw().catch(()=>showText('Page preview unavailable.'))
+   return draw()
+  }
+  let text=await data.text()
+  if(name.endsWith('.json'))text=JSON.stringify(JSON.parse(text),(key,value)=>key==='data'&&typeof value==='string'&&value.startsWith('data:')?'[attachment included]':value,2)
+  showText(text)
+ }
+ show().catch(()=>showText('Preview unavailable for this file.'))
+}
 function renderFiles(){
  let d=docs[idx]
  $('filelist').innerHTML=docs.length?'<label>View sheet<select id="document">'+docs.map((x,i)=>'<option value="'+i+'" '+(i===idx?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>':''
  if(d)$('document').onchange=e=>{idx=Number(e.target.value);renderFiles();let item=docs[idx];for(let j of item.roles||roles(item.name)){let sel=$('source'+j);if(!sel.manual)sel.value=item.id}}
- $('viewer').innerHTML=!d?'<p>No sheets added yet.<br>You can also enter totals directly.</p>':d.data.startsWith('data:image/')?'<img alt="Completed stats sheet. Tap to zoom." id="scan">':'<p>PDF attached. Use your device’s PDF viewer to review the packet.</p>'
+ $('viewer').innerHTML=!d?'<p>No sheets added yet.<br>You can also enter totals directly.</p>':d.data.startsWith('data:image/')?'<img alt="Completed stats sheet. Tap to zoom." id="scan">':'<p>Select Preview original to read the PDF.</p>'
  if($('scan')){let img=$('scan');img.onclick=()=>img.classList.toggle('big');img.onerror=()=>$('viewer').innerHTML='<p>Image preview unavailable. Use a JPEG or PNG copy.</p>';img.src=d.data}
- $('filetools').innerHTML=d?'<button id="fileSave">Save original</button><button id="fileDelete" class="danger">Remove sheet</button>':''
+ $('filetools').innerHTML=d?'<button id="fileSave">Preview original</button><button id="fileDelete" class="danger">Remove sheet</button>':''
  if(d){$('fileSave').onclick=()=>download(new Blob([Uint8Array.from(atob(d.data.split(',')[1]),c=>c.charCodeAt(0))],{type:d.data.slice(5,d.data.indexOf(';'))}),d.name)
  $('fileDelete').onclick=()=>{if(!confirm('Remove this sheet from the tab? Saved totals will stay.'))return;if(Object.keys(draft).length){if(!confirm('Removing a sheet also clears unconfirmed readings. Continue?'))return;draft={};renderDraft()}docs.splice(idx,1);idx=docs.length-1;renderFiles();assignSheets();showRows();persist()}}
  for(let j of [0,1,2]){let sel=$('source'+j),v=sel.value;sel.innerHTML='<option value="">No attachment</option>'+docs.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');if(docs.some(x=>x.id===v))sel.value=v}
@@ -742,8 +790,10 @@ function archiveZIP(items){
 function exportFolder(){
  if(Object.keys(draft).length&&!confirm('Unconfirmed image readings will be omitted. Save the original files and verified data only?'))return
  let name=titleDir()
- download(archiveZIP(bundle().map(([f,b])=>[name+'/'+f,b])),name+' - PRIVATE.zip')
+ const items=bundle().map(([f,b])=>[name+'/'+f,b])
+ download(archiveZIP(items),name+' - PRIVATE.zip',{listing:items.map(([f])=>f),after:()=>{
  $('storage').textContent='Download requested. Unzip the folder and open Review.json here to resume. Keep the unencrypted files private.'
+ }})
 }
 async function writeTo(base,path,data){
  let parts=path.split('/'),f=parts.pop()
@@ -755,7 +805,7 @@ let session=crypto.randomUUID().slice(0,8)
 function persist(){
  dirty=true
  if(Object.keys(draft).length){$('storage').textContent='Confirm the image counts to save them. Until then only originals and previously verified data can be saved.';return}
- if(!folder){$('storage').textContent='This review is in this tab only. Use Save folder before closing to keep your work.';return}
+ if(!folder){$('storage').textContent='This review is in this tab only. Use Preview folder before closing to keep your work.';return}
  let id=++revision,root=folder,name=titleDir(),files=bundle(),target=session
  $('storage').textContent='Saving privately…'
  queue=queue.then(async()=>{
@@ -764,10 +814,10 @@ function persist(){
  for(let [f,data] of files.slice(1))await writeTo(sub,f,data)
  await writeTo(sub,...files[0])
  if(id===revision){dirty=false;$('storage').textContent='Saved to '+root.name+' / '+name+' / Review '+target+' · '+new Date().toLocaleTimeString()+'. Earlier reports and originals remain on disk.'}
- }).catch(()=>{if(id===revision){dirty=true;$('storage').textContent='Folder save failed. Use Save folder to download a backup.'}})
+ }).catch(()=>{if(id===revision){dirty=true;$('storage').textContent='Folder save failed. Use Preview folder to download a backup.'}})
 }
 $('chooseDir').hidden=!window.showDirectoryPicker
-$('chooseDir').onclick=async()=>{try{folder=await window.showDirectoryPicker({mode:'readwrite',id:'private-volleyball'});$('storage').textContent='Auto-save enabled in '+folder.name+' for this session.';if(rows.length||docs.length||rotations.length)persist()}catch(e){if(e.name!=='AbortError')$('storage').textContent='Folder access unavailable. Use Save folder instead.'}}
+$('chooseDir').onclick=async()=>{try{folder=await window.showDirectoryPicker({mode:'readwrite',id:'private-volleyball'});$('storage').textContent='Auto-save enabled in '+folder.name+' for this session.';if(rows.length||docs.length||rotations.length)persist()}catch(e){if(e.name!=='AbortError')$('storage').textContent='Folder access unavailable. Use Preview folder instead.'}}
 $('zip').onclick=exportFolder
 function identify(name,text=''){
  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -912,7 +962,7 @@ $('import').onclick=()=>{try{
  rows=updated;dirty=true;showRows();$('paste').value='';$('acceptRows').hidden=true;$('importStatus').textContent=incoming.length+' sets imported.';persist()
  }
  }catch(e){$('importStatus').textContent=e.message}}
-$('save').onclick=()=>{saveText(JSON.stringify(snapshot()),'-PRIVATE.json');dirty=false;$('msg').textContent='Private download requested. Check your Downloads before closing. Unsubmitted form values are excluded.'}
+$('save').onclick=()=>{download(new Blob([JSON.stringify(snapshot())],{type:'application/json'}),'13Adidas-'+event().event[0]+'-PRIVATE.json',{after:()=>{dirty=false;$('msg').textContent='Private download requested. Check your Downloads before closing. Unsubmitted form values are excluded.'}})}
 async function openArchive(f){try{
  if(f.size>85000000)throw Error()
  let v=JSON.parse(await f.text());if(v.format!=='13A-review-1'||!Number.isInteger(v.selected)||!season[v.selected]||!v.docs.every(validFile)||!v.rows.every(r=>validate(r)&&Array.isArray(r.sources))||new Set(v.rows.map(key)).size!==v.rows.length)throw Error()
@@ -939,9 +989,9 @@ function analyze(){
  return
  }
  if(fields.slice(2).some(k=>$(k).value!=='' )&&!confirm('Only saved sets will be included. Continue without the current entry?'))return
- let top='<div class="controls noprint"><button class="primary" id="saveReport">Save report folder</button><button onclick="window.print()">Print / Save PDF</button></div>'+coach(stats,ordered())+notices.map(n=>'<p class="note">'+esc(n)+'</p>').join('')
+ let top='<div class="controls noprint"><button class="primary" id="saveReport">Preview report folder</button><button onclick="window.print()">Print / Save PDF</button></div>'+coach(stats,ordered())+notices.map(n=>'<p class="note">'+esc(n)+'</p>').join('')
  if(stats&&!rows.some(x=>fields.slice(4).some(k=>x[k]!=null))){
- $('report').innerHTML=top+'<div class="noprint"><button id="codex">Download Codex brief</button></div>'
+ $('report').innerHTML=top+'<div class="noprint"><button id="codex">Preview Codex brief</button></div>'
  $('codex').onclick=()=>download(new Blob([packet(rows)+'\nTournament totals only. Do not assign to individual sets. Attack = attempts, kills, errors. Serve = attempts, aces, errors. Pass = receptions, rating sum.\n'+JSON.stringify(Object.fromEntries(Object.entries(stats.parts).map(([k,v])=>[k,v.totals])))]),'Team-review.md')
  return finishReport()}
  if(!rows.length){$('report').innerHTML=top;return finishReport()}
@@ -961,7 +1011,7 @@ function analyze(){
  '<h2>Where results differ</h2><div class="table"><table><thead><tr><th>Group</th><th>W–L</th><th>Points ±</th><th>Attack eff.</th><th>Kill %</th><th>Attack error</th><th>Ace %</th><th>Serve error</th><th>Pass avg.</th><th>2–3 passes</th><th>0 passes</th></tr></thead><tbody>'+table.map(([name,x])=>'<tr>'+[name,x.w+'–'+(x.n-x.w),signed(x.margin),decimal(x.eff),pct(x.kill),pct(x.ae),pct(x.ace),pct(x.se),decimal(x.pass),pct(x.good),pct(x.zero)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
  '<p class="compact">Kills / attacks '+count(a,'kills','a')+' · Aces / serves '+count(a,'aces','s')+' · Receptions '+a.p+'. Efficiency = (kills − errors) / attacks. Rates use total attempts, not averages of set averages.</p>'+
  '<h2>Performance by skill</h2>'+practice+(f.length?f.map(o=>'<article><h3>'+o.title+'</h3><p>'+o.message+(o.thin?' Small sample. Recheck next tournament.':'')+'</p></article>').join(''):'<p>Only scores are available. Track attacks, serves or receptions for skill comparisons.</p>')+
- '<div class="noprint"><h2>Review with Codex</h2><p>Download a brief containing only game and set numbers, scores, team counts and a coaching prompt. Attach it to your own Codex session and ask it to run the brief. It excludes images, filenames, dates, player names and opponent names. Separate Codex usage terms apply.</p><div class="controls"><button class="dark" id="codex">Download Codex brief</button><button onclick="window.print()">Print report / Save PDF</button></div></div>'
+ '<div class="noprint"><h2>Review with Codex</h2><p>Download a brief containing only game and set numbers, scores, team counts and a coaching prompt. Attach it to your own Codex session and ask it to run the brief. It excludes images, filenames, dates, player names and opponent names. Separate Codex usage terms apply.</p><div class="controls"><button class="dark" id="codex">Preview Codex brief</button><button onclick="window.print()">Print report / Save PDF</button></div></div>'
  $('codex').onclick=()=>download(new Blob([packet(rows)+(stats?'\nAggregate team totals only. Do not allocate across sets.\n'+JSON.stringify(Object.fromEntries(Object.entries(stats.parts).map(([k,v])=>[k,v.totals]))):'')],{type:'text/plain'}),'Team-review.md')
 $('report').insertAdjacentHTML('afterbegin',top)
  finishReport()
@@ -969,7 +1019,7 @@ $('report').insertAdjacentHTML('afterbegin',top)
 function finishReport(){
  $('saveReport').onclick=exportFolder
  $('report').hidden=false;$('report').scrollIntoView()
- if(folder)persist();else $('storage').textContent='Report ready. Select Save report folder to keep it with your originals.'
+ if(folder)persist();else $('storage').textContent='Report ready. Select Preview report folder to keep it with your originals.'
 }
 function refreshRot(){
  $('rotText').value=rotations.map(r=>r.join(',')).join('\n')
@@ -993,7 +1043,7 @@ init()
  ['Check the marks','Use <b>Original packet</b> to compare each page with the extracted counts. Tap a scan to enlarge it. Check the jersey numbers, correct faint or crossed-out marks, then select <b>Confirm reviewed counts</b>.','<div class="gTip"><b>When two files disagree</b><br>Compare the flagged rows. Choose <b>Keep summary instead</b> if the typed totals are correct. A matching team total can still hide individual errors.</div>'],
  ['Fill in missing sets','Open <b>Add or edit a set manually</b>. Choose the game and set, enter our score first, then verify and save. Use <b>Edit</b> to correct an existing set.','<div class="gTip"><b>Leave unknown counts blank</b><br>Enter zero only when someone tracked that category. Never divide a tournament total among sets. Rotation counts are optional.</div>'],
  ['Read the coaching report','Select <b>Analyze</b> for team trends and performance observations. A score-only file gives a shorter report. In <b>Player detail</b>, choose a skill and tap a column twice to reverse its order.','<div class="gTip"><b>Try sorting these sample players</b><div id="exampleStats"></div><small>Fictional data. Compare attempts before ranking percentages.</small></div>'],
- ['Save and reopen privately','Select <b>Save report folder</b> after analysis. The ZIP includes the original files, available stats, a report and <b>Review.json</b>. Use <b>Print / Save PDF</b> for a printable copy.','<div class="gTip"><b>Return to a review</b><br>Unzip the folder. Select <b>Review.json</b> in the same file picker. Keep the folder private. It is unencrypted and does not sync to the team site. Save before closing the tab.</div>']
+ ['Save and reopen privately','Select <b>Preview report folder</b> after analysis. The ZIP includes the original files, available stats, a report and <b>Review.json</b>. Use <b>Print / Save PDF</b> for a printable copy.','<div class="gTip"><b>Return to a review</b><br>Unzip the folder. Select <b>Review.json</b> in the same file picker. Keep the folder private. It is unencrypted and does not sync to the team site. Save before closing the tab.</div>']
  ]
  let i=0,previous
  function draw(n){
