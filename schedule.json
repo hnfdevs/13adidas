@@ -137,7 +137,59 @@
     ],
     "bracket": "https://hoaonline.org/TRN/TR4_TRNbracket.C.php?dtlno=695",
     "sequence": 4,
-    "place": 2
+    "place": 2,
+    "entries": [
+      [
+        "G13GZOOM1HA",
+        "Zoom Volleyball Club G13-1"
+      ],
+      [
+        "G13MSVBC1HA",
+        "Mustangs VBC G13-1"
+      ],
+      [
+        "G13GALAX2HA",
+        "Galaxy Volleyball club G13-2"
+      ],
+      [
+        "",
+        "KC Force G13-1"
+      ],
+      [
+        "",
+        "VooDoo Volleyball G13-2"
+      ],
+      [
+        "G13TMDYN5HA",
+        "adidas DYNASTY G13-5"
+      ],
+      [
+        "G13MOJOV3HA",
+        "MOJO Volleyball Academy G13-3"
+      ],
+      [
+        "",
+        "Midwest Ignite VBC G13-1"
+      ],
+      [
+        "G13NEACE1HA",
+        "Neon Aces G13-1"
+      ],
+      [
+        "G13TMDYN4HA",
+        "adidas DYNASTY G13-4"
+      ],
+      [
+        "G13KNVBC6HA",
+        "Ks Networks Volleyball Club G13-6"
+      ],
+      [
+        "G13EMPVB1HA",
+        "Empire VBC G13-1"
+      ]
+    ],
+    "entriesChecked": "2026-12-21",
+    "entrySource": "https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695"
   },
   {
     "event": [
@@ -149,7 +201,43 @@
       "Gardner, KS",
       "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740"
     ],
-    "matches": []
+    "matches": [],
+    "entries": [
+      [
+        "G13GZOOM1HA",
+        "Zoom Volleyball Club G13-1"
+      ],
+      [
+        "G13MWJRS1HA",
+        "Midwest Jrs. G13-1"
+      ],
+      [
+        "G13MWJRS3HA",
+        "Midwest Jrs. G13-3"
+      ],
+      [
+        "G13TMDYN4HA",
+        "adidas DYNASTY G13-4"
+      ],
+      [
+        "G13EMPVB1HA",
+        "Empire VBC G13-1"
+      ],
+      [
+        "G13KRUSH2HA",
+        "Kansas Krush G13-2"
+      ],
+      [
+        "G13KNVBC4HA",
+        "Ks Networks Volleyball Club G13-4"
+      ],
+      [
+        "G13MAVSC1HA",
+        "MAVS KC Select G13-1"
+      ]
+    ],
+    "entriesChecked": "2026-12-21",
+    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740"
   },
   {
     "event": [
@@ -162,7 +250,39 @@
       "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=838",
       "9250 State Ave, Kansas City, KS 66112"
     ],
-    "matches": []
+    "matches": [],
+    "entries": [
+      [
+        "G13PVAKC4HA",
+        "PVA G13-4"
+      ],
+      [
+        "G13MWBLZ1HA",
+        "Midwest Blitz G13-1"
+      ],
+      [
+        "G13SUMMT1HA",
+        "Summit Volleyball Club G13-1"
+      ],
+      [
+        "G13TMDYN4HA",
+        "adidas DYNASTY G13-4"
+      ],
+      [
+        "G13MOJOV1HA",
+        "MOJO Volleyball Academy G13-1"
+      ],
+      [
+        "G13CNVKC1HA",
+        "Club North Volleyball KC G13-1"
+      ],
+      [
+        "G13PVAKC3HA",
+        "PVA G13-3"
+      ]
+    ],
+    "entriesChecked": "2026-12-21",
+    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=838"
   },
   {
     "event": [
@@ -186,7 +306,35 @@
       "Lawrence, KS",
       "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=928"
     ],
-    "matches": []
+    "matches": [],
+    "entries": [
+      [
+        "G13KRISE1HA",
+        "Kansas Rise VBC G13-1"
+      ],
+      [
+        "G13MAVBC3HA",
+        "MAVS KC G13-3"
+      ],
+      [
+        "G13MAVBC4HA",
+        "MAVS KC G13-4"
+      ],
+      [
+        "G13OVCMO1HA",
+        "Optimum Volleyball Club G13-1"
+      ],
+      [
+        "G13TMDYN4HA",
+        "adidas DYNASTY G13-4"
+      ],
+      [
+        "G13POWER4HA",
+        "KC Power G13-4"
+      ]
+    ],
+    "entriesChecked": "2026-12-21",
+    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=928"
   },
   {
     "event": [
@@ -198,7 +346,51 @@
       "Kansas City, MO",
       "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=1848"
     ],
-    "matches": []
+    "matches": [],
+    "entries": [
+      [
+        "G13GALAX2HA",
+        "Galaxy Volleyball club G13-2"
+      ],
+      [
+        "G13SURGE2HA",
+        "KC Surge VBC G13-2"
+      ],
+      [
+        "G13NEKJR1HA",
+        "NEK Storm G13-1"
+      ],
+      [
+        "G13SKCJR1HA",
+        "South KC Juniors G13-1"
+      ],
+      [
+        "G13TONGE1HA",
+        "Tongie Volleyball Club G13-1"
+      ],
+      [
+        "G13MAVSC1HA",
+        "MAVS KC Select G13-1"
+      ],
+      [
+        "G13MAVSC4HA",
+        "MAVS KC Select G13-4"
+      ],
+      [
+        "G13TWIST1HA",
+        "KC Twisters G13-1"
+      ],
+      [
+        "G13MOJOV2HA",
+        "MOJO Volleyball Academy G13-2"
+      ],
+      [
+        "G13TMDYN4HA",
+        "adidas DYNASTY G13-4"
+      ]
+    ],
+    "entriesChecked": "2026-12-21",
+    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=1848"
   },
   {
     "event": [
@@ -234,7 +426,91 @@
       "Kansas City / Lawrence",
       "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=260"
     ],
-    "matches": []
+    "matches": [],
+    "entries": [
+      [
+        "G13POWER4HA",
+        "KC Power G13-4"
+      ],
+      [
+        "G13POWER3HA",
+        "KC Power G13-3"
+      ],
+      [
+        "G13MAVSE3HA",
+        "MAVS 816 G13-3"
+      ],
+      [
+        "G13MAVBC4HA",
+        "MAVS KC G13-4"
+      ],
+      [
+        "G13LANDS1HA",
+        "Lawrence Landsharks G13-1"
+      ],
+      [
+        "G13POWER2HA",
+        "KC Power G13-2"
+      ],
+      [
+        "G13MAMBA1HA",
+        "Manhattan Mamba Volleyball G13-1"
+      ],
+      [
+        "G13PLVBC1GW",
+        "GW.Parkway Lightning G13-1 Adidas"
+      ],
+      [
+        "G13KNVBC1HA",
+        "Ks Networks Volleyball Club G13-1"
+      ],
+      [
+        "G13LAWJR1HA",
+        "Lawrence Juniors G13-1"
+      ],
+      [
+        "G13KRISE1HA",
+        "Kansas Rise VBC G13-1"
+      ],
+      [
+        "G13SWPVB1HA",
+        "SW Pursuit Volleyball G13-1"
+      ],
+      [
+        "G13TMDYN4HA",
+        "adidas DYNASTY G13-4"
+      ],
+      [
+        "G13EVBCS1HA",
+        "Elite Volleyball Clubs G13-1"
+      ],
+      [
+        "G13CLMVP1HA",
+        "Club MVP G13-1"
+      ],
+      [
+        "G13MGOVB2HA",
+        "Missouri Gold Volleyball Club G13-2"
+      ],
+      [
+        "G13PFMVB1HA",
+        "Performance Volleyball G13-1"
+      ],
+      [
+        "G13ECHAO1HA",
+        "Eudora Chaos Volleyball Club G13-1"
+      ],
+      [
+        "G13CNVBC1DE",
+        "DE.Club Net G13-1"
+      ],
+      [
+        "G13CNVBC2DE",
+        "DE.Club Net G13-2"
+      ]
+    ],
+    "entriesChecked": "2026-12-21",
+    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=260"
   },
   {
     "event": [
@@ -246,7 +522,243 @@
       "Kansas City / Lawrence",
       "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=275"
     ],
-    "matches": []
+    "matches": [],
+    "entries": [
+      [
+        "G13ACESV1HA",
+        "Southland Aces VBC G13-1"
+      ],
+      [
+        "G13VAUNL2HA",
+        "Volleyball Academy Unlimited G13-2"
+      ],
+      [
+        "G13HIGHV1HA",
+        "Highlands Performance VB G13-1"
+      ],
+      [
+        "G13PIVBC1HA",
+        "KC Impact Volleyball Club G13-1"
+      ],
+      [
+        "G13LAWJR2HA",
+        "Lawrence Juniors G13-2"
+      ],
+      [
+        "G13DEVTD1HA",
+        "Wichita Legacy G13-1"
+      ],
+      [
+        "G13GZOOM1HA",
+        "Zoom Volleyball Club G13-1"
+      ],
+      [
+        "G13KSPVB1HA",
+        "Kansas Phantoms G13-1"
+      ],
+      [
+        "G13FREED3HA",
+        "Freedom G13-3"
+      ],
+      [
+        "G13MWJRS1HA",
+        "Midwest Jrs. G13-1"
+      ],
+      [
+        "G13VAUNL1HA",
+        "Volleyball Academy Unlimited G13-1"
+      ],
+      [
+        "G13MAVSC1HA",
+        "MAVS KC Select G13-1"
+      ],
+      [
+        "G13MAVSC2HA",
+        "MAVS KC Select G13-2"
+      ],
+      [
+        "G13MAVSC3HA",
+        "MAVS KC Select G13-3"
+      ],
+      [
+        "G13MAVSC4HA",
+        "MAVS KC Select G13-4"
+      ],
+      [
+        "G13NETRE4HA",
+        "417 Juniors G13-4"
+      ],
+      [
+        "G13SURGE2HA",
+        "KC Surge VBC G13-2"
+      ],
+      [
+        "G13KNVBC4HA",
+        "Ks Networks Volleyball Club G13-4"
+      ],
+      [
+        "G13SURGE1HA",
+        "KC Surge VBC G13-1"
+      ],
+      [
+        "G13GALAX1HA",
+        "Galaxy Volleyball club G13-1"
+      ],
+      [
+        "G13NEACE1HA",
+        "Neon Aces G13-1"
+      ],
+      [
+        "G13MPBCM1HA",
+        "Mo Mighty Piranhas G13-1"
+      ],
+      [
+        "G13SKCJR1HA",
+        "South KC Juniors G13-1"
+      ],
+      [
+        "G13MGOVB2HA",
+        "Missouri Gold Volleyball Club G13-2"
+      ],
+      [
+        "G13STLTH2HA",
+        "Sedalia Stealth VBC G13-2"
+      ],
+      [
+        "G13ALPHA1HA",
+        "Alpha Volleyball Academy G13-1"
+      ],
+      [
+        "G13METRO1HA",
+        "Metro Heat Volleyball Club G13-1"
+      ],
+      [
+        "G13KFIRE1HA",
+        "KC Fire Volleyball G13-1"
+      ],
+      [
+        "G13TMDYN4HA",
+        "adidas DYNASTY G13-4"
+      ],
+      [
+        "G13SUMMT2HA",
+        "Summit Volleyball Club G13-2"
+      ],
+      [
+        "G13KCDOM1HA",
+        "KC Dominance G13-1"
+      ],
+      [
+        "G13TMDYN5HA",
+        "adidas DYNASTY G13-5"
+      ],
+      [
+        "G13METRO2HA",
+        "Metro Heat Volleyball Club G13-2"
+      ],
+      [
+        "G13KRISE2HA",
+        "Kansas Rise VBC G13-2"
+      ],
+      [
+        "G13MENTL1HA",
+        "MENTALITY Volleyball Club G13-1"
+      ],
+      [
+        "G13KRISE3HA",
+        "Kansas Rise VBC G13-3"
+      ],
+      [
+        "G13GALAX2HA",
+        "Galaxy Volleyball club G13-2"
+      ],
+      [
+        "G13TNVBA1HA",
+        "True North Volleyball Academy G13-1"
+      ],
+      [
+        "G13SWARM3HA",
+        "Southside Swarm VBC G13-3"
+      ],
+      [
+        "G13CNVKC2HA",
+        "Club North Volleyball KC G13-2"
+      ],
+      [
+        "G13CNVKC3HA",
+        "Club North Volleyball KC G13-3"
+      ],
+      [
+        "G13HTNXA2HA",
+        "Tamales Volleyball Club G13-2"
+      ],
+      [
+        "G13SWARM2HA",
+        "Southside Swarm VBC G13-2"
+      ],
+      [
+        "G13NSTRM1HA",
+        "North Storm VBC G13-1"
+      ],
+      [
+        "G13CNVKC4HA",
+        "Club North Volleyball KC G13-4"
+      ],
+      [
+        "G13HORIZ1HA",
+        "HORIZON VBC G13-1"
+      ],
+      [
+        "G13MOJOV3HA",
+        "MOJO Volleyball Academy G13-3"
+      ],
+      [
+        "G13TFURY1HA",
+        "Topeka Fury Volleyball Club G13-1"
+      ],
+      [
+        "G13MOJOV2HA",
+        "MOJO Volleyball Academy G13-2"
+      ],
+      [
+        "G13PVASL1HA",
+        "PVA Select G13-1"
+      ],
+      [
+        "G13PVASL2HA",
+        "PVA Select G13-2"
+      ],
+      [
+        "G13PVASL3HA",
+        "PVA Select G13-3"
+      ],
+      [
+        "G13CCOMO2HA",
+        "AOVB G13-2"
+      ],
+      [
+        "G13COLEE2HA",
+        "573 Missouri Juniors G13-2"
+      ],
+      [
+        "G13ECLPS2HA",
+        "Eclipse KC Volleyball Club G13-2"
+      ],
+      [
+        "G13MIDEL1HA",
+        "Midwest Elite G13-1"
+      ],
+      [
+        "G13LANDS2HA",
+        "Lawrence Landsharks G13-2"
+      ],
+      [
+        "G13TOSVB1HA",
+        "316VBC G13-1"
+      ]
+    ],
+    "entriesChecked": "2026-12-21",
+    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=275"
   },
   {
     "event": [
