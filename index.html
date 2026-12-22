@@ -363,6 +363,25 @@ const hoaRosters={
  ]
 }
 const scoutSources={G13TMDYN4HA:{roster:teamURL},G13MAVSC1HA:{directory:'https://mavskc.com/club-teams/select/'},G13KNVBC4HA:{club:'https://knvbc.org/Home/'}}
+const blockTeams={
+ G13EMPVB1HA:['Brett Wobker','empirevbc','https://empirevbc.com/about/','In both splits Empire won the opener and lost the second. Compare first-ball side-outs in the same six rotations across sets before changing serve targets.'],
+ G13GZOOM1HA:['Kyla Chaffee','p/Zoom-Volleyball-100058768881135/','','In all four matches Zoom’s point margin fell in set two. Track which rotations allow consecutive points in each set. Scores alone cannot explain the change.'],
+ G13KRUSH2HA:['Teresa Pomatto','p/Kansas-Krush-Volleyball-100065453081007/','','Confirm 13-2. Mark setter location at contact on each rotation. Count middle sets on good passes and high outside sets when the pass pulls the setter off the net.'],
+ G13MAVSC1HA:['Emma Shore','HomeoftheMAVS','','Confirm KC Select, distinct from 816 and Premier. Compare short and deep serves into the same seam. Count how often each leaves all three attack options available.'],
+ G13KNVBC4HA:['Megan Gibson','336387473366843','','Networks 13-6 played Dynasty in December. This is 13-4. With seven listed, check actual substitutions and who covers the seam after each rotation.'],
+ G13MWJRS1HA:['Cassie Stutzman','profile.php?id=100057183471222','https://www.midwestjrs.com/meet-our-teams/13--cassie---natalie','Confirm Cassie and Natalie’s squad. Track left, middle and right attacks on the first ten free balls. Compare with their choices off serve receive.'],
+ G13MWJRS3HA:['Madison McGhee','profile.php?id=100057183471222','https://www.midwestjrs.com/meet-our-teams/13--madison---monica','Confirm Madison and Monica’s squad. On the first ten out-of-system balls, count swings, tips and free balls. Record where the ball lands before shifting defenders.']
+}
+const blockScores={
+ G13EMPVB1HA:[['Neon Aces',25,20,22,25],['Dynasty 13-4',23,25,18,25],['Networks 13-6',25,22,24,26],['KC Force',25,10,25,12]],
+ G13GZOOM1HA:[['KC Force',25,9,25,16],['Galaxy 13-2',21,25,17,25],['Mustangs',18,25,11,25],['Networks 13-6',21,25,18,25]]
+}
+function blockBreakdown(rows){
+ const total=k=>rows.reduce((s,r)=>s+r[k],0)
+ const a=total(1),b=total(2),c=total(3),d=total(4)
+ return '<h3>Points for and against</h3><p>All sets '+(a+c)+'–'+(b+d)+' · '+(100*(a+c)/(a+b+c+d)).toFixed(1)+'% of points won</p><p>Set 1 totals '+a+'–'+b+' · Set 2 totals '+c+'–'+d+'</p>'+rows.map(([opp,x,y,z,v])=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #dae1ea"><span>'+opp+'</span><b>'+x+'–'+y+' / '+z+'–'+v+'</b></div>').join('')+'<p>Against Networks 13-6, Empire split by a combined +1 point and Zoom lost both sets by a combined 11. Both swept KC Force. These two common opponents are a small sample.</p>'
+}
+
 function scoutReport(i,j,match=false){
  const d=draws[i],game=match?allGames(i)[j]:null
  const [raw,name]=match?[game.code,game.name]:d.entries[j],code=raw||({'KC Force G13-1':'G13KCFOR1HA','Midwest Ignite VBC G13-1':'G13MWIGV1HA','VooDoo Volleyball G13-2':'G13VOODO2HA'})[name]||''
@@ -372,10 +391,16 @@ function scoutReport(i,j,match=false){
  const assigned=code&&d.matches.some(m=>m.code===code)
  const status=own?'Our team':assigned?(d.matches.some(m=>m.code===code&&m.result)?'Played':'Scheduled opponent'):d.pool?.members.includes(code||name)?'Pool team':'Division entry'
  let body='<div class="scout"><h3>'+esc(name)+'</h3><p>'+esc(code)+' · '+status+'</p>'
+ const block=blockTeams[code]
+ if(block){
+  body+='<p>Head coach · '+esc(block[0])+'<br>Block Party · Accepted as of Dec 22, 2026</p>'
+  if(block[2])src.club=block[2]
+ }
  if(stats){
   const [place,w,l,t,won,n,close]=stats
   body+='<h3>December Classic · Dec 20, 2026</h3><div class="stats"><div><b>'+place+' / 12</b><small>Place</small></div><div><b>'+w+'–'+l+'–'+t+'</b><small>W–L–T</small></div><div><b>'+won+' / '+n+'</b><small>Sets won</small></div></div><p>'+close+' of '+n+' sets finished within three points.</p>'+link('HOA results','https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=695','ExternalLink','link')
  }else body+='<p>No verified event stats on file yet.</p>'
+ if(blockScores[code])body+=blockBreakdown(blockScores[code])
  if(!own)body+='<h3>Against Dynasty</h3>'+(history||'<p>No recorded meetings this season.</p>')
  const focus={
  G13EMPVB1HA:'Empire split sets with both Neon Aces and KS Networks. Four of eight sets were decided by three points or fewer. Track their first-ball option after 20 and whether it changes on a poor pass.',
@@ -383,14 +408,19 @@ function scoutReport(i,j,match=false){
  G13GALAX2HA:'Galaxy won all ten sets, including 25–18 and 25–21 against Dynasty. Chart side-outs by rotation and identify which serve locations take their setter off the net.',
  G13NEACE1HA:'Three of five matches ended in splits. Against Dynasty they lost the opener and won the second. Watch for serve and blocking adjustments between sets.'
  }[code]
- if(!own)body+='<h3>What to watch</h3><p>'+esc(focus||'In warmups, identify the setters and primary hitters. During the first rotation, chart serve targets, first-ball attacks and who takes the high ball on a broken play.')+'</p>'
- const q=encodeURIComponent(name.replace(/G13-/,'13-')+' volleyball Kansas City 2026')
+ if(!own)body+='<h3>What to watch</h3><p>'+esc(block?.[3]||focus||'In warmups, identify the setters and primary hitters. During the first rotation, chart serve targets, first-ball attacks and who takes the high ball on a broken play.')+'</p>'
+ const q=encodeURIComponent(name.replace(/G13-/,'13-')+' volleyball Kansas City 2026'+(block?' '+block[0]:''))
  if(roster?.[1]){
   const names=roster[1].split('|')
   body+='<h3>HOA roster · '+names.length+'</h3><p>Listed Dec 22, 2026 · Match availability unknown</p><ul class="scoutNames">'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'
  }
- body+='<h3>Sources &amp; video</h3><div class="scoutLinks">'+(src.roster?link('Team roster',src.roster):link('Find roster','https://www.google.com/search?q='+q+'+roster'))+(src.directory?link('Club roster directory',src.directory):src.club?link('Club site',src.club):'')+(src.video?link('Match video',src.video):link('Find video','https://www.youtube.com/results?search_query='+q))+'</div><p>Roster '+(src.roster?'verified':'unverified')+' · Video '+(src.video?'verified':'not verified')+'</p>'
+ if(block)body+='<p>HOA lists roster membership. Jersey numbers, positions and individual statistics remain unverified.</p>'
+ body+='<h3>Sources &amp; video</h3><div class="scoutLinks">'+(src.roster?link('Team roster',src.roster):link('Find roster','https://www.google.com/search?q='+q+'+roster'))+(src.directory?link('Club roster directory',src.directory):src.club?link('Club site',src.club):'')+(block?link('Club Facebook','https://www.facebook.com/'+block[1]):'')+(src.video?link('Match video',src.video):link('Find video','https://www.youtube.com/results?search_query='+q))+'</div><p>Roster '+(src.roster?'verified':'unverified')+' · Video '+(src.video?'verified':'not verified')+'</p>'
  body+='<details><summary>Private scouting notes</summary><p>Saved only in this browser profile on this device. Anyone using this profile can read them. Clearing site data removes them.</p><label>Load roster JSON from device<input id="rosterFile" type="file" accept=".json"></label><form id="scoutForm">'+Object.entries({roster:'Public roster URL',video:'Match video URL',players:'Players · #, F. Last, position, status',film:'Video timestamp · jersey # · action · attempts and outcomes',serve:'Serving and receive patterns',attack:'Attack, blocking and defense',plan:'Rotation notes and game plan'}).map(([k,v])=>'<label>'+v+(k==='video'||k==='roster'?'<input type="url" name="'+k+'" placeholder="https://" pattern="https://.+" />':'<textarea name="'+k+'" rows="3"></textarea>')+'</label>').join('')+'<button class="btn">Save on device</button><p role="status" id="scoutSaved"></p></form><div id="savedLinks" class="scoutLinks"></div></details></div>'
+ if(block&&roster?.[1]){
+  const cards=roster[1].split('|').map(n=>'<details><summary>'+esc(n)+'</summary>'+['Jersey and position','Sets observed and rotation','Serves in / attempts · aces','Positive passes / attempts','Kills / errors / attempts','Film timestamp and context'].map((label,i)=>'<label>'+label+'<input type="text" name="player-'+esc(n)+'-'+i+'"></label>').join('')+'</details>').join('')
+  body=body.replace('<form id="scoutForm">','<form id="scoutForm"><h3>Player chart</h3><p>Use one match per sample. Leave unobserved fields blank. Save below.</p>'+cards)
+ }
  dialog('Scouting report',body)
  const form=$('scoutForm'),key='scouting:2026-27:'+(code||i+'-'+name)
  function refresh(values){
