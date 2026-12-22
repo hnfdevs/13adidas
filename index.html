@@ -83,6 +83,15 @@
 .entries code{color:#455774;font-size:13px}
 .entries small{display:block;color:#6d5100}
 @media(max-width:510px){.entries li{align-items:start;flex-direction:column;gap:4px}}
+.entries li>div{flex:1;min-width:0}
+.entries .scoutBtn{padding:8px 12px;font-size:13px;background:#193961;color:white;border-radius:20px}
+.scoutNames{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:14px;overflow-wrap:anywhere}.scoutNames li{padding:7px;background:#f1f5fa;border-radius:5px}.scout h3{margin:18px 0 6px}
+.scoutLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.scoutLinks .btn{padding:9px 11px;font-size:13px}
+.scout summary{cursor:pointer;font-weight:bold;padding:13px 0;border-top:1px solid #dae1ea}
+.scout label{display:block;margin:12px 0;font-size:14px;font-weight:600}
+.scout textarea,.scout input{display:block;font:normal 16px Arial;width:100%;margin-top:6px;padding:9px;border-radius:8px;border:1px solid #abb9ca}
+@media(max-width:740px){.entries li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.entries li>div{grid-column:1/-1}.entries .scoutBtn{grid-column:2}}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -208,6 +217,211 @@ function linksPage(){
 }
 function updates(cls='btn'){return link('Team page',teamURL,'ExternalLink',cls)+link('Check GroupMe updates',groupChat,'ExternalLink',cls)}
 function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','./review.html?v=21#'+i,'ChartNoAxesColumn',cls)}
+// HOA 695, Girls 13 Select. Place, wins, losses, ties, sets won, sets played, sets within three.
+const classicStats={
+ G13GALAX2HA:[1,5,0,0,10,10,0],G13TMDYN4HA:[2,3,1,2,8,12,4],G13TMDYN5HA:[3,3,1,0,6,8,1],
+ G13NEACE1HA:[3,1,1,3,5,10,3],G13MOJOV3HA:[5,1,2,1,3,8,1],G13MSVBC1HA:[5,2,2,0,4,8,1],
+ G13KNVBC6HA:[7,2,0,3,7,11,5],G13GZOOM1HA:[8,1,3,0,2,8,0],G13MWIGV1HA:[9,0,2,2,3,9,2],
+ G13EMPVB1HA:[10,1,1,2,4,8,4],G13KCFOR1HA:[11,1,4,0,2,11,2],G13VOODO2HA:[12,0,3,1,2,9,1]
+}
+const hoaRosters={
+ "G13GZOOM1HA": [
+  1508,
+  "M. Brooks|H. Carter|K. Farmer|M. Hinton|T. Horan|B. May|K. Mead|L. Mills|D. Patel|K. Robbins"
+ ],
+ "G13KRUSH2HA": [
+  2144,
+  "B. Barnes|A. Bowman|E. Brando|K. Brown|H. Chadwick|R. Flanary|S. Friend|A. McCool|P. Ouellette|D. Willey"
+ ],
+ "G13MAVSC1HA": [
+  865,
+  "M. Cisneros|M. Glapa|E. Hughes|L. Kriegshauser|V. Lavender|H. McCabe|A. Mudge|V. Schick|M. Studebaker|S. White"
+ ],
+ "G13EMPVB1HA": [
+  1008,
+  "J. Bathurst|T. Bottorff|R. Franchuk|M. Marintzer|M. Myers|E. Rippee|A. Williams|R. Wobker"
+ ],
+ "G13MWJRS1HA": [
+  524,
+  "B. Benzel|P. Heinrich|M. Houston|K. Hubbs|M. King|S. Koch|E. Lang|M. Stutzman"
+ ],
+ "G13KNVBC4HA": [
+  486,
+  "A. Ballenger|A. Gibson|H. Miller|H. Nuss|A. Ohlde|I. Raasch|K. Weiland"
+ ],
+ "G13MWJRS3HA": [
+  526,
+  "A. Bahner|K. Gordon|J. Moody|B. Oliphant|S. Ornes|L. Pavkov|J. Sangkhanet|K. Yelton"
+ ],
+ "G13GALAX2HA": [
+  1229,
+  "S. Briseno|M. Jackson|R. Jackson|J. Jackson|E. Johnson|S. Mawson|C. Roux|A. Shaul"
+ ],
+ "G13NEACE1HA": [
+  1308,
+  "A. Contreras|J. Dyer|E. Farris|E. Hahn|S. Howard|A. Mullin|B. Rohr|R. Wasmer"
+ ],
+ "G13MOJOV3HA": [
+  957,
+  "K. Bertoldie|S. Dennison|E. Gearhart|M. Haines-Schirmer|S. Infranca|A. Luster|A. Miller|V. Morrison|L. Price|L. Price"
+ ],
+ "G13MSVBC1HA": [
+  1356,
+  "E. Bundy|L. Burnau|S. Henderson|C. Henke|S. Meschke|M. Moles|L. Moss|A. Mulvihill|J. Pollard|B. Stephens"
+ ],
+ "G13KNVBC6HA": [
+  488,
+  "E. Davis|R. Eisenbarth|K. Guerra|R. Lolley|A. Low|V. Selk|H. Terhune|E. Wudarczyk"
+ ],
+ "G13MWIGV1HA": [
+  1733,
+  "A. Davies|B. Frazier|L. Grandpre|A. Oneisom|B. Rehm|J. Rowland|A. Searcy|B. Turner|M. Vasut|K. Zellmer"
+ ],
+ "G13KCFOR1HA": [
+  1058,
+  "B. Burke|K. Gutierrez|D. Hall|A. Hein|A. Martinez|Z. Metin|E. Nadler|A. Pantoja"
+ ],
+ "G13VOODO2HA": [
+  1466,
+  "S. Ballew|L. Caruso|H. Davis|E. Eckard|H. Elder|L. Gray|L. Otte|E. Serrano|H. Shumway"
+ ],
+ "G13PVAKC4HA": [
+  116,
+  "C. Ashley|Z. Cervantes|E. Dearborn|A. Demel|S. Gatewood|K. Hahn|Q. Harper|A. Klusmeier|M. Kropf|G. Streit|A. Wyse"
+ ],
+ "G13MWBLZ1HA": [
+  510,
+  "A. Adelaine|A. Burris|K. Dearth|R. Garrow|L. Hansen|E. Horseman|G. Hufford|B. Kooser|E. Newson|G. Smith"
+ ],
+ "G13SUMMT1HA": [
+  291,
+  "M. Bergsten|R. Cannady|B. Ganson|C. Hays|S. Kanatzar|L. Manus|K. Schlagle|L. Shields|B. Smith|M. Wainscott"
+ ],
+ "G13MOJOV1HA": [
+  955,
+  "C. Allen|S. Dorsey|N. Dougherty|C. Emison|L. Henderson|M. Knox|A. Lewis|L. Madden|S. Singharath|L. Staggs-Jacobsen"
+ ],
+ "G13CNVKC1HA": [
+  643,
+  "B. Baer|M. Bryant|A. Davis|K. Emery|R. Furey|E. Hoelscher|K. Matson|K. Mordy|A. Orzechowski|M. Risa|T. Wainit"
+ ],
+ "G13PVAKC3HA": [
+  115,
+  "C. Armentrout|A. Blachly|E. Burnett|M. Donaldson|C. Parsons|E. Potter|M. Stephens|G. Termini|S. Wiesner"
+ ],
+ "G13KRISE1HA": [
+  1642,
+  "M. Combs|M. Davis|A. Depperschmidt|J. Hart|M. Hearne|S. Lang|J. Pryor|H. Shetlar|M. Turner"
+ ],
+ "G13MAVBC3HA": [
+  835,
+  "B. Adkins|C. Blay|E. Isham|B. Ragona|R. Shepard|V. Spangler|N. Stasi|E. Stewart|E. Tyler|C. Walling"
+ ],
+ "G13MAVBC4HA": [
+  836,
+  "M. Akagi|C. Arens|M. Clarkson|A. Heath|S. Logan|E. O'Neil|L. O'Neil|R. Schloegel|G. Seibolt|C. Stanley"
+ ],
+ "G13OVCMO1HA": [
+  1897,
+  "E. Angell|M. Atha|L. Bailey|T. Brown|B. Cox|C. Grither|M. Hinojos|L. Kazmaier|L. McDonald|H. Youngs"
+ ],
+ "G13POWER4HA": [
+  1822,
+  "E. Callahan|A. Cirulis|A. Dalipi|B. Davis|V. Davis|C. Johnson|H. Levin-Morse|K. Scott|L. Shepheard|P. Walker"
+ ],
+ "G13SURGE2HA": [
+  587,
+  "A. Ahring|S. Barber|K. Bergman|M. Crow|I. Masters|S. Presser|D. Price|S. Sigler|E. Thomas|C. Veit"
+ ],
+ "G13NEKJR1HA": [
+  2094,
+  "T. Alverson|B. Arnold|C. Lueger|S. Mitchell|B. Petry|G. Shaughnessy|H. Watkins"
+ ],
+ "G13SKCJR1HA": [
+  1093,
+  "C. Adams|A. Farmer|A. Hammontree|C. Jensen|H. Litterst|J. Misak|M. Morris|P. Siebert|A. Siharath|E. Williams"
+ ],
+ "G13TONGE1HA": [
+  2121,
+  "J. Calovich|P. Carlson|A. Dice|M. Hollingsworth|K. Lister|L. Metzger|G. Rhodes|L. Witte"
+ ],
+ "G13MAVSC4HA": [
+  870,
+  "C. Arnold|L. Lamb|L. Lucas|K. Niesley|M. Peltzer|E. Snyder|H. Stilwill|I. Tarin|V. Zhyrova"
+ ],
+ "G13TWIST1HA": [
+  286,
+  "T. Chandler|A. Dixon|Y. Fuentes|E. Hall|H. Hodge|A. Hughes|G. Lobatos|M. Pleak|C. Plum|P. Rangel|M. Rodriguez|C. Stoops"
+ ],
+ "G13MOJOV2HA": [
+  956,
+  "K. Blaylock|S. Gage|H. Hill|E. Jeffries|C. Kroll|S. Lamison|J. Oliva|M. Richardson|N. Skrljac|S. Tillman"
+ ],
+ "G13TMDYN5HA": [
+  715,
+  ""
+ ]
+}
+const scoutSources={G13TMDYN4HA:{roster:teamURL},G13MAVSC1HA:{directory:'https://mavskc.com/club-teams/select/'},G13KNVBC4HA:{club:'https://knvbc.org/Home/'}}
+function scoutReport(i,j){
+ const d=draws[i],[raw,name]=d.entries[j],code=raw||({'KC Force G13-1':'G13KCFOR1HA','Midwest Ignite VBC G13-1':'G13MWIGV1HA','VooDoo Volleyball G13-2':'G13VOODO2HA'})[name]||''
+ const own=code==='G13TMDYN4HA',stats=classicStats[code],src={...scoutSources[code]}, roster=hoaRosters[code]
+ if(roster)src.roster='https://hoaonline.org/TRN/tm/TR3_TMinfo.C.php?HFT='+roster[0]
+ const history=code&&!own?draws.flatMap(e=>e.matches.filter(m=>m.code===code&&m.result).map(m=>'<p>'+esc(m.day)+' · Dynasty '+esc(m.result.toLowerCase())+' · '+esc(m.sets.join(' / '))+'</p>')).join(''):''
+ const assigned=code&&d.matches.some(m=>m.code===code)
+ const status=own?'Our team':assigned?(d.matches.some(m=>m.code===code&&m.result)?'Played':'Scheduled opponent'):d.pool?.members.includes(code||name)?'Pool team':'Division entry'
+ let body='<div class="scout"><h3>'+esc(name)+'</h3><p>'+esc(code)+' · '+status+'</p>'
+ if(stats){
+  const [place,w,l,t,won,n,close]=stats
+  body+='<h3>December Classic · Dec 20, 2026</h3><div class="stats"><div><b>'+place+' / 12</b><small>Place</small></div><div><b>'+w+'–'+l+'–'+t+'</b><small>W–L–T</small></div><div><b>'+won+' / '+n+'</b><small>Sets won</small></div></div><p>'+close+' of '+n+' sets finished within three points.</p>'+link('HOA results','https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=695','ExternalLink','link')
+ }else body+='<p>No verified event stats on file yet.</p>'
+ if(!own)body+='<h3>Against Dynasty</h3>'+(history||'<p>No recorded meetings this season.</p>')
+ const focus={
+ G13EMPVB1HA:'Empire split sets with both Neon Aces and KS Networks. Four of eight sets were decided by three points or fewer. Track their first-ball option after 20 and whether it changes on a poor pass.',
+ G13GZOOM1HA:'Zoom swept KC Force, then lost in straight sets to Galaxy, Mustangs and KS Networks. Compare their first attack after a short serve versus a deep one before choosing a serving target.',
+ G13GALAX2HA:'Galaxy won all ten sets, including 25–18 and 25–21 against Dynasty. Chart side-outs by rotation and identify which serve locations take their setter off the net.',
+ G13NEACE1HA:'Three of five matches ended in splits. Against Dynasty they lost the opener and won the second. Watch for serve and blocking adjustments between sets.'
+ }[code]
+ if(!own)body+='<h3>What to watch</h3><p>'+esc(focus||'In warmups, identify the setters and primary hitters. During the first rotation, chart serve targets, first-ball attacks and who takes the high ball on a broken play.')+'</p>'
+ const q=encodeURIComponent(name.replace(/G13-/,'13-')+' volleyball Kansas City 2026')
+ if(roster?.[1]){
+  const names=roster[1].split('|')
+  body+='<h3>HOA roster · '+names.length+'</h3><p>Listed Dec 22, 2026 · Match availability unknown</p><ul class="scoutNames">'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'
+ }
+ body+='<h3>Sources &amp; video</h3><div class="scoutLinks">'+(src.roster?link('Team roster',src.roster):link('Find roster','https://www.google.com/search?q='+q+'+roster'))+(src.directory?link('Club roster directory',src.directory):src.club?link('Club site',src.club):'')+(src.video?link('Match video',src.video):link('Find video','https://www.youtube.com/results?search_query='+q))+'</div><p>Roster '+(src.roster?'verified':'unverified')+' · Video '+(src.video?'verified':'not verified')+'</p>'
+ body+='<details><summary>Private scouting notes</summary><p>Saved only in this browser profile on this device. Anyone using this profile can read them. Clearing site data removes them.</p><label>Load roster JSON from device<input id="rosterFile" type="file" accept=".json"></label><form id="scoutForm">'+Object.entries({roster:'Public roster URL',video:'Match video URL',players:'Players · #, F. Last, position, status',serve:'Serving and receive patterns',attack:'Attack, blocking and defense',plan:'Rotation notes and game plan'}).map(([k,v])=>'<label>'+v+(k==='video'||k==='roster'?'<input type="url" name="'+k+'" placeholder="https://" pattern="https://.+" />':'<textarea name="'+k+'" rows="3"></textarea>')+'</label>').join('')+'<button class="btn">Save on device</button><p role="status" id="scoutSaved"></p></form><div id="savedLinks" class="scoutLinks"></div></details></div>'
+ dialog('Scouting report',body)
+ const form=$('scoutForm'),key='scouting:2026-27:'+(code||i+'-'+name)
+ function refresh(values){
+  $('savedLinks').innerHTML=['roster','video'].map(k=>/^https:\/\//i.test(values[k]||'')?link('Saved '+k,values[k]):'').join('')
+ }
+ try{
+  const data=JSON.parse(localStorage.getItem(key)||'{}')
+  for(const field of form.elements)if(field.name)field.value=data[field.name]||''
+  refresh(data)
+ }catch{$('scoutSaved').textContent='Saved notes unavailable.'}
+ $('rosterFile').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  try{
+   const data=JSON.parse(await file.text())
+   if(!code||data.code!==code||!data.players?.length||form.elements.players.value.trim())throw Error()
+   form.elements.players.value=data.players.map(([n,p,pos,status])=>[n,p,pos,status].filter(Boolean).join(' · ')).join('\n')
+   $('scoutSaved').textContent='Roster loaded. Save to keep it on this device.'
+  }catch{$('scoutSaved').textContent='Check the team code and roster file. The players field must be empty.'}
+ }
+ form.oninput=()=>{$('scoutSaved').textContent='Unsaved changes'}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const data=Object.fromEntries(new FormData(form))
+  try{
+   if(Object.values(data).some(Boolean))localStorage.setItem(key,JSON.stringify(data))
+   else localStorage.removeItem(key)
+   refresh(data)
+   $('scoutSaved').textContent='Saved on this device.'
+  }catch{$('scoutSaved').textContent='Unable to save on this device.'}
+ }
+}
 function teamList(i){
  if(i===13)return ''
  const d=draws[i], teams=d.entries||[], ours='G13TMDYN4HA'
@@ -217,7 +431,7 @@ function teamList(i){
  const checked=d.entriesChecked?new Date(d.entriesChecked+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''
  function rows(list){
   const sorted=list.slice().sort(([a,x],[b,y])=>(b===ours)-(a===ours)||x.localeCompare(y,'en',{numeric:true}))
-  return '<ul class="entries">'+sorted.map(([code,name])=>'<li'+(code===ours?' class="ours"':'')+'><div><b>'+esc(name)+'</b>'+(code===ours?'<small>Our team · 13 Adidas Tom</small>':'')+'</div>'+(code?'<code>'+esc(code)+'</code>':'')+'</li>').join('')+'</ul>'
+  return '<ul class="entries">'+sorted.map(entry=>{const [code,name]=entry;return '<li'+(code===ours?' class="ours"':'')+'><div><b>'+esc(name)+'</b>'+(code===ours?'<small>Our team · 13 Adidas Tom</small>':'')+'</div>'+(code?'<code>'+esc(code)+'</code>':'')+btn('Scouting report','scoutReport('+i+','+teams.indexOf(entry)+')','','scoutBtn')+'</li>'}).join('')+'</ul>'
  }
  const heading=ready?'Teams in '+esc(pool.name)+' · '+members.length:'Teams in our pool'
  const division=teams.length?'<details'+(!ready&&teams.length<=12?' open':'')+'><summary>All division entries · '+teams.length+' teams</summary>'+rows(teams)+'</details>':''
