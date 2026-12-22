@@ -178,6 +178,13 @@ body:has(#modal[open] .scout){overflow:hidden}
 @media(max-height:530px){.sTop{padding:9px 16px}.sTop h2{font-size:19px;margin:0}.sTop .eyebrow,.sInfo{display:none}.sTools{top:3px}.sNav{padding:3px 12px}}
 @media(max-width:740px){.entries li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.entries li>div{grid-column:1/-1}.entries .scoutBtn{grid-column:2}}
 #statsTab[hidden]{display:none}
+.row{position:relative;isolation:isolate}
+.row button.grow{text-align:left}
+.row button.grow::after{content:"";position:absolute;inset:0;z-index:1}
+.reportLink:not([hidden]){position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:38px;min-height:36px;padding:0 10px;border-radius:10px;color:#174f89;background:#e7f1ff;font-size:13px;font-weight:700}
+.reportLink svg{fill:currentColor;stroke-width:1}
+.reportLink:hover,.reportLink:focus-visible{background:#193960;color:white}
+@media(max-width:510px){.reportLink span{display:none}.reportLink:not([hidden]){padding:0;min-height:38px}}
 .statsViewer{min-width:0}
 #statisticsFrame{display:block;width:100%;height:285px;border:0;border-radius:15px}
 .statsViewer>p{margin:10px 0 18px;font-size:13px}
@@ -276,6 +283,7 @@ function render(){
  let n=findNext(),hero=n<0?chronological().at(-1):n,e=events[hero]
  if(view==='Home'||view==='Tournaments'){
  main.innerHTML=(view==='Home'?'<section class="hero"><div class="eyebrow">'+(n<0?'Season finale':e[0]<=today()?'Game day':'Up next')+' &nbsp; / &nbsp; 13 Adidas Tom</div><h1>'+esc(e[2])+'</h1><div class="meta"><span>'+icon('CalendarDays')+date(hero)+'</span><span>'+icon('MapPin')+esc(e[4])+'</span></div><div class="flex">'+btn('View tournament','go(\'Tournaments\','+hero+')','ArrowUpRight','gold')+directions(hero,'btn ghost')+updates('btn ghost')+'</div></section>':'<div class="page"></div>')+'<div class="layout"><section><div class="flex between wrapIt"><h2>Tournament folders <span class="cnt">14</span></h2>'+btn('Sync calendar','calendar(-1)','CalendarPlus')+'</div><div class="tools"><div class="search">'+icon('Search')+'<input type="search" placeholder="Search tournaments or venues" aria-label="Search tournaments" value="'+esc(query)+'" oninput="query=this.value;rows()"></div><select aria-label="Filter tournaments" onchange="filter=this.value;rows()">'+['All dates','Upcoming','Completed','Select','Premier','Club','American','Intra-club'].map(x=>'<option '+(x===filter?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div id="rows" class="list"></div></section><aside>'+rotation(hero)+'<section class="card"><h3>After play</h3><p>Save completed score sheets and team stats privately.</p>'+reviewLink(hero,'btn gold')+'</section>'+quick(hero)+practiceSync()+summary()+'</aside></div>';rows()
+ refreshStatistics()
  }else if(view==='Forms')forms();else if(view==='Links')linksPage();else results()
 }
 function directions(i,cls='btn'){let e=events[i];return /pending|Multiple/.test(e[4])?link('Event info',e[6],'ExternalLink',cls):link('Directions','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e[7]||e[4]+', '+e[5]),'Navigation',cls)}
@@ -283,7 +291,8 @@ function rows(){
  $('rows').innerHTML=byDate((e,i)=>{
  let past=end(i)<today()
  if(!e.slice(2,6).join(' ').toLowerCase().includes(query.trim().toLowerCase())||!['All','All dates',e[3],past?'Completed':'Upcoming'].includes(filter))return ''
- return '<button class="row" onclick="go(\'Tournaments\','+i+')"><div class="day"><span>'+date(i).slice(0,3).toUpperCase()+'</span>'+e[0].slice(-2)+'</div>'+icon('Folder','folder')+'<div class="grow"><strong>'+esc(e[2])+'</strong><small>'+icon('MapPin')+esc(e[4])+' · '+esc(e[5])+'</small><small>'+date(i)+' &nbsp; · &nbsp; 13 '+e[3]+'</small></div>'+(award(i)||(i===findNext()?'<span class="pill green">Up next</span>':'<span class="pill">'+(past?'Past':(files(i,'pdf').length+2)+' files')+'</span>'))+icon('ChevronRight')+'</button>'
+ const report='<a class="reportLink" data-report="'+i+'" href="#Tournaments/'+i+'/Statistics" title="View password-protected statistics" aria-label="View statistics for '+esc(e[2])+'"'+(availableReports.has(i)?'':' hidden')+'>'+icon('ChartNoAxesColumn')+'<span>Stats</span></a>'
+ return '<div class="row"><div class="day"><span>'+date(i).slice(0,3).toUpperCase()+'</span>'+e[0].slice(-2)+'</div>'+icon('Folder','folder')+'<button class="grow" onclick="go(\'Tournaments\','+i+')"><strong>'+esc(e[2])+'</strong><small>'+icon('MapPin')+esc(e[4])+' · '+esc(e[5])+'</small><small>'+date(i)+' &nbsp; · &nbsp; 13 '+e[3]+'</small></button>'+(award(i)||(i===findNext()?'<span class="pill green">Up next</span>':'<span class="pill">'+(past?'Past':(files(i,'pdf').length+2)+' files')+'</span>'))+report+icon('ChevronRight')+'</div>'
  }).join('')||'<div class="empty">No matching tournaments.</div>'
 }
 function rotation(i){
@@ -638,13 +647,16 @@ function teamList(i){
 const reportsOrigin='https://dynasty-13-reviews.bretthuser.workers.dev'
 let availableReports=new Set(),checkingReports=false
 function refreshStatistics(){
- if(eid<0||view!=='Tournaments'||document.hidden||checkingReports)return
+ if((!$('rows')&&!$('statsTab'))||document.hidden||checkingReports)return
  checkingReports=true
  fetch(reportsOrigin+'/api/report-events',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7500)})
  .then(response=>{if(!response.ok)throw Error();return response.json()})
  .then(({available})=>{
   if(!Array.isArray(available))return
   availableReports=new Set(available.filter(i=>Number.isInteger(i)&&events[i]))
+  document.querySelectorAll('#rows [data-report]').forEach(link=>{
+   link.hidden=!availableReports.has(Number(link.dataset.report))
+  })
   const button=$('statsTab')
   if(button)button.hidden=tab!=='Statistics'&&!availableReports.has(eid)
  }).catch(()=>{
@@ -655,7 +667,7 @@ function refreshStatistics(){
 window.addEventListener('focus',refreshStatistics)
 document.addEventListener('visibilitychange',refreshStatistics)
 window.addEventListener('pageshow',refreshStatistics)
-setInterval(()=>{if($('statsTab')?.hidden)refreshStatistics()},60000)
+setInterval(()=>{if($('rows')||$('statsTab')?.hidden)refreshStatistics()},60000)
 window.addEventListener('message',e=>{
  const frame=$('statisticsFrame')
  if(!frame||e.origin!==reportsOrigin||e.source!==frame.contentWindow||e.data?.kind!=='13A-statistics-height')return
