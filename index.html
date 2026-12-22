@@ -85,7 +85,7 @@
 @media(max-width:510px){.entries li{align-items:start;flex-direction:column;gap:4px}}
 .entries li>div{flex:1;min-width:0}
 .entries .scoutBtn{padding:8px 12px;font-size:13px;background:#193961;color:white;border-radius:20px}
-.scoutNames{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:14px;overflow-wrap:anywhere}.scoutNames li{padding:7px;background:#f1f5fa;border-radius:5px}.scout h3{margin:18px 0 6px}
+.scoutJump{display:block;padding:9px 0;color:#154579;font-size:14px;font-weight:700;text-decoration:underline}.scoutNames{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:14px;overflow-wrap:anywhere}.scoutNames li{padding:7px;background:#f1f5fa;border-radius:5px}.scout h3{margin:18px 0 6px}
 .scoutLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .scoutLinks .btn{padding:9px 11px;font-size:13px}
 .scout summary{cursor:pointer;font-weight:bold;padding:13px 0;border-top:1px solid #dae1ea}
@@ -363,8 +363,9 @@ const hoaRosters={
  ]
 }
 const scoutSources={G13TMDYN4HA:{roster:teamURL},G13MAVSC1HA:{directory:'https://mavskc.com/club-teams/select/'},G13KNVBC4HA:{club:'https://knvbc.org/Home/'}}
-function scoutReport(i,j){
- const d=draws[i],[raw,name]=d.entries[j],code=raw||({'KC Force G13-1':'G13KCFOR1HA','Midwest Ignite VBC G13-1':'G13MWIGV1HA','VooDoo Volleyball G13-2':'G13VOODO2HA'})[name]||''
+function scoutReport(i,j,match=false){
+ const d=draws[i],game=match?allGames(i)[j]:null
+ const [raw,name]=match?[game.code,game.name]:d.entries[j],code=raw||({'KC Force G13-1':'G13KCFOR1HA','Midwest Ignite VBC G13-1':'G13MWIGV1HA','VooDoo Volleyball G13-2':'G13VOODO2HA'})[name]||''
  const own=code==='G13TMDYN4HA',stats=classicStats[code],src={...scoutSources[code]}, roster=hoaRosters[code]
  if(roster)src.roster='https://hoaonline.org/TRN/tm/TR3_TMinfo.C.php?HFT='+roster[0]
  const history=code&&!own?draws.flatMap(e=>e.matches.filter(m=>m.code===code&&m.result).map(m=>'<p>'+esc(m.day)+' · Dynasty '+esc(m.result.toLowerCase())+' · '+esc(m.sets.join(' / '))+'</p>')).join(''):''
@@ -389,7 +390,7 @@ function scoutReport(i,j){
   body+='<h3>HOA roster · '+names.length+'</h3><p>Listed Dec 22, 2026 · Match availability unknown</p><ul class="scoutNames">'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'
  }
  body+='<h3>Sources &amp; video</h3><div class="scoutLinks">'+(src.roster?link('Team roster',src.roster):link('Find roster','https://www.google.com/search?q='+q+'+roster'))+(src.directory?link('Club roster directory',src.directory):src.club?link('Club site',src.club):'')+(src.video?link('Match video',src.video):link('Find video','https://www.youtube.com/results?search_query='+q))+'</div><p>Roster '+(src.roster?'verified':'unverified')+' · Video '+(src.video?'verified':'not verified')+'</p>'
- body+='<details><summary>Private scouting notes</summary><p>Saved only in this browser profile on this device. Anyone using this profile can read them. Clearing site data removes them.</p><label>Load roster JSON from device<input id="rosterFile" type="file" accept=".json"></label><form id="scoutForm">'+Object.entries({roster:'Public roster URL',video:'Match video URL',players:'Players · #, F. Last, position, status',serve:'Serving and receive patterns',attack:'Attack, blocking and defense',plan:'Rotation notes and game plan'}).map(([k,v])=>'<label>'+v+(k==='video'||k==='roster'?'<input type="url" name="'+k+'" placeholder="https://" pattern="https://.+" />':'<textarea name="'+k+'" rows="3"></textarea>')+'</label>').join('')+'<button class="btn">Save on device</button><p role="status" id="scoutSaved"></p></form><div id="savedLinks" class="scoutLinks"></div></details></div>'
+ body+='<details><summary>Private scouting notes</summary><p>Saved only in this browser profile on this device. Anyone using this profile can read them. Clearing site data removes them.</p><label>Load roster JSON from device<input id="rosterFile" type="file" accept=".json"></label><form id="scoutForm">'+Object.entries({roster:'Public roster URL',video:'Match video URL',players:'Players · #, F. Last, position, status',film:'Video timestamp · jersey # · action · attempts and outcomes',serve:'Serving and receive patterns',attack:'Attack, blocking and defense',plan:'Rotation notes and game plan'}).map(([k,v])=>'<label>'+v+(k==='video'||k==='roster'?'<input type="url" name="'+k+'" placeholder="https://" pattern="https://.+" />':'<textarea name="'+k+'" rows="3"></textarea>')+'</label>').join('')+'<button class="btn">Save on device</button><p role="status" id="scoutSaved"></p></form><div id="savedLinks" class="scoutLinks"></div></details></div>'
  dialog('Scouting report',body)
  const form=$('scoutForm'),key='scouting:2026-27:'+(code||i+'-'+name)
  function refresh(values){
@@ -405,7 +406,7 @@ function scoutReport(i,j){
   if(!file)return
   try{
    const data=JSON.parse(await file.text())
-   if(!code||data.code!==code||!data.players?.length||form.elements.players.value.trim())throw Error()
+   if(!form.isConnected||!code||data.code!==code||!data.players?.length||form.elements.players.value.trim())throw Error()
    form.elements.players.value=data.players.map(([n,p,pos,status])=>[n,p,pos,status].filter(Boolean).join(' · ')).join('\n')
    $('scoutSaved').textContent='Roster loaded. Save to keep it on this device.'
   }catch{$('scoutSaved').textContent='Check the team code and roster file. The players field must be empty.'}
@@ -444,7 +445,7 @@ function detail(){
 }
 function matchList(i){
  const tournament=view==='Tournaments'
- return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small></div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
+ return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small>'+(i!==13&&g.code?'<button class="scoutJump" onclick="scoutReport('+i+','+j+',true)">Scouting report</button>':'')+'</div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
 }
 function results(){main.innerHTML='<div class="page layout"><section><h2>Season results</h2>'+byDate((e,i)=>games(i).some(g=>g.result)?'<h3 class="sp">'+esc(e[2])+'</h3>'+matchList(i):'').join('')+(!games(-1).some(g=>g.result)?'<div class="card sp"><p>Results will appear here after the first match is recorded.</p></div>':'')+'</section><aside>'+summary()+medalTally(true)+'</aside></div>'}
 function forms(){main.innerHTML='<div class="page"><div class="flex between wrapIt"><h2>Forms & documents</h2>'+(admin?btn('Add PDF','upload(-1,\'pdf\')','Upload'):'')+'</div><div class="sp">'+byDate((e,i)=>documents(i)).join('')+'</div></div>'}
