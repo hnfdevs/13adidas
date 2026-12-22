@@ -189,7 +189,16 @@
       ]
     ],
     "entriesChecked": "2026-12-21",
-    "entrySource": "https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695"
+    "entrySource": "https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=695",
+    "pool": {
+      "name": "Pool C",
+      "members": [
+        "G13NEACE1HA",
+        "G13TMDYN4HA",
+        "G13KNVBC6HA",
+        "G13EMPVB1HA"
+      ]
+    }
   },
   {
     "event": [
