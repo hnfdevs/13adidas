@@ -73,6 +73,7 @@
 .tabs button:hover{background:#28558b}
 .tabs button.on{background:#ffcf49;color:#0b172b}
 .tabs button:focus-visible{outline:2px solid #245d9f;outline-offset:1px}
+@media(max-width:400px){.tabs button{padding:11px 14px}}
 .fieldList summary{cursor:pointer;color:#183f74;font-weight:700;padding:12px 0}
 .fieldList p{margin:8px 0 12px}
 .fieldList details{margin-top:10px;border-top:1px solid #dde4ee}
@@ -220,15 +221,16 @@ function teamList(i){
  }
  const heading=ready?'Teams in '+esc(pool.name)+' · '+members.length:'Teams in our pool'
  const division=teams.length?'<details'+(!ready&&teams.length<=12?' open':'')+'><summary>All division entries · '+teams.length+' teams</summary>'+rows(teams)+'</details>':''
- return '<section class="card fieldList"><h3>'+heading+'</h3>'+(ready?rows(members):'<p>Pool assignments pending.</p>')+division+'<p class="muted">'+(checked?'Entries verified '+checked+' · ':'')+source+'</p></section>'
+ return '<section class="card fieldList"><div class="court flex between"><h3>'+heading+'</h3>'+icon('Volleyball')+'</div>'+(ready?rows(members):'<p>Pool assignments pending.</p>')+division+'<p class="muted">'+(checked?'Entries verified '+checked+' · ':'')+source+'</p></section>'
 }
 function detail(){
  let i=eid,e=events[i]
- main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+'<div class="tabs">'+['Matches','Files',...(admin?['Admin']:[])].map(t=>'<button class="'+(tab===t?'on':'')+'" aria-pressed="'+(tab===t)+'" onclick="go(\'Tournaments\','+i+',\''+t+'\')">'+t+'</button>').join('')+'</div><div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>'
+ main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+'<div class="tabs">'+['Matches','Files',...(admin?['Admin']:[])].map(t=>'<button class="'+(tab===t?'on':'')+'" aria-pressed="'+(tab===t)+'" onclick="go(\'Tournaments\','+i+',\''+t+'\')">'+(t==='Matches'?'Scheduled Matches':t)+'</button>').join('')+'</div><div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>'
  $('panel').innerHTML=tab==='Matches'?matchList(i)+teamList(i):tab==='Files'?documents(i):adminPanel(i)
 }
 function matchList(i){
- return '<div class="card"><div class="flex between wrapIt"><h3>Matches</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small></div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
+ const tournament=view==='Tournaments'
+ return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small></div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
 }
 function results(){main.innerHTML='<div class="page layout"><section><h2>Season results</h2>'+byDate((e,i)=>games(i).some(g=>g.result)?'<h3 class="sp">'+esc(e[2])+'</h3>'+matchList(i):'').join('')+(!games(-1).some(g=>g.result)?'<div class="card sp"><p>Results will appear here after the first match is recorded.</p></div>':'')+'</section><aside>'+summary()+medalTally(true)+'</aside></div>'}
 function forms(){main.innerHTML='<div class="page"><div class="flex between wrapIt"><h2>Forms & documents</h2>'+(admin?btn('Add PDF','upload(-1,\'pdf\')','Upload'):'')+'</div><div class="sp">'+byDate((e,i)=>documents(i)).join('')+'</div></div>'}
