@@ -119,34 +119,20 @@ body:has(#modal[open] .scout){overflow:hidden}
 .sRosterTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
 .sRosterTop p{margin:4px 0 0;font-size:13px}
 .sRosterTop select{background:white;border:1px solid #bdcadb;border-radius:9px;padding:9px;color:#183d6b;font-weight:650;font-size:13px}
-.sRosterLine{display:grid;width:100%;text-align:left;grid-template-columns:52px minmax(116px,1.8fr) minmax(90px,1.15fr) 1fr 1fr 1.12fr 20px;gap:10px;padding:9px 18px;align-items:center;overflow-wrap:anywhere}
-.sColumn{background:#132948;color:#e6eefb;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;padding-block:12px}
-.sColumn span:first-child{text-align:center}
-.sPlayer{border-bottom:1px solid #e3eaf2}
-.sPlayer:last-child{border-bottom:none}
-.sPlayer button.sRosterLine{font-size:14px;min-height:56px;color:#283f60}
-.sPlayer button.sRosterLine:hover,.sPlayer button[aria-expanded=true]{background:#edf4ff}
-.sPlayer button.sRosterLine:focus-visible{outline-offset:-3px}
-.sPlayer button[aria-expanded=true] svg{transform:rotate(90deg)}
-.sName{font-size:15px;font-weight:700;color:#112747}
-.sName small{display:block;font-size:11px;color:#1c5892;font-weight:600}
+.sPlayers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#dfe6ef}
+.sPlayers li{display:flex;align-items:center;gap:14px;min-height:64px;padding:11px 18px;background:white;overflow-wrap:anywhere}
+.sPlayers li:last-child:nth-child(odd){grid-column:1/-1}
+.sPlayers .sShirt{flex:none}
+.sName{font-size:16px;font-weight:700;color:#112747}
+.sBio{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;color:#415979;font-weight:500;font-size:13px;margin-top:2px}
+.sInitials{display:grid;place-items:center;width:38px;height:38px;margin-inline:2px;flex:none;border-radius:50%;background:#edf2f8;color:#315174;font-weight:700;font-size:13px}
+.sPosition{color:#174b85;font-weight:650}
 .sShirt{display:grid;place-items:center;position:relative;justify-self:center;background:#193b64;color:#fff;font-size:14px;font-weight:800;width:42px;height:37px;padding-top:4px;clip-path:polygon(27% 0,38% 0,43% 7%,57% 7%,62% 0,73% 0,100% 18%,89% 45%,79% 39%,79% 100%,21% 100%,21% 39%,11% 45%,0 18%)}
 .sShirt:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 24%,var(--gold) 24% 32%,transparent 32%);clip-path:polygon(0 0,19% 0,19% 100%,81% 100%,81% 0,100% 0,100% 100%,0 100%)}
-.sShirt.empty{background:#e2e9f3;color:#5e738e}
-.sShirt.empty:after{display:none}
-.sDash{color:#73839a}
-.sPosition{font-weight:700;color:#194d86}
-.sStatus{display:inline-flex;max-width:100%;align-items:center;font-size:12px;border-radius:30px;padding:4px 10px;font-weight:650;color:#256058;background:#e8f5f0;gap:6px}
-.sStatus:before{content:'';border-radius:50%;background:#338074;width:6px;height:6px;flex:none}
-.sStatus.local{background:#eaf0fb;color:#28598f}
-.sStatus.local:before{background:#28598f}
-.sPlayer i{display:none}
 .scout .sCaption{font-size:12px;margin:12px 0}
-.sEditor{padding:15px 20px 20px;background:#f6f9fe;border-top:1px solid #e1e9f5}
 .sGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sFields{display:grid;grid-template-columns:.65fr 1fr 1fr 1fr 1.3fr;gap:10px}
 .scout label{display:block;margin:5px 0;font-size:13px;font-weight:650}
-.scout textarea,.scout input,.sFields select{display:block;background:white;font:normal 16px Arial;width:100%;min-width:0;margin-top:5px;padding:10px;color:#142947;border-radius:9px;border:1px solid #afc0d6}
+.scout textarea,.scout input{display:block;background:white;font:normal 16px Arial;width:100%;min-width:0;margin-top:5px;padding:10px;color:#142947;border-radius:9px;border:1px solid #afc0d6}
 .scout details>summary{cursor:pointer;font-weight:650;padding:10px 0;color:#194576;font-size:14px}
 .scout .sActions{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .sActions small{color:#405979}
@@ -178,25 +164,17 @@ body:has(#modal[open] .scout){overflow:hidden}
  .sNav button span,.sNav a span{display:none}
  .sNav a{padding:8px}
  .sGrid{grid-template-columns:minmax(0,1fr)}
- .sFields{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sFields label:last-child{grid-column:1/-1}
- .sArticle,.sEditor{padding:14px}
+ .sArticle{padding:14px}
  .sRosterTop select{max-width:105px;padding:8px 4px}
  .sRosterTop h3{font-size:16px}
  .sRosterTop p{font-size:12px}
- .sRosterLine{grid-template-columns:39px minmax(0,1fr) auto 14px;gap:4px 8px;padding:11px}
- .sColumn{display:none}
- .sShirt{grid-row:1/3;width:37px;height:34px}
- .sName{grid-column:2;grid-row:1;font-size:15px}
- .sName small{display:inline;margin-left:6px}
- .sBadge{grid-column:3;grid-row:1}
- .sStatus{font-size:11px;padding:3px 7px}
- .sPlayer svg{grid-column:4;grid-row:1/3}
- .sPlayer .sBio{grid-row:2;grid-column:2/4;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;font-weight:650}
- .sBio i{display:inline;color:#546a86;font-size:11px;font-style:normal;font-weight:500;margin-right:4px}
+ .sPlayers{grid-template-columns:1fr}
+ .sPlayers li{min-height:54px;padding:8px 12px}
+ .sShirt{width:37px;height:34px}
+ .sInitials{width:33px;height:33px;font-size:12px}
+ .sName{font-size:15px}
 }
-@media(min-width:761px){.sBio{display:contents}}
-@media(max-width:365px){.sNav button{padding-inline:8px}.sPlayer .sBio{gap:3px 7px}.sTools>*{width:31px}.sRosterLine{padding-inline:8px}.scout{--pad:10px}}
+@media(max-width:365px){.sNav button{padding-inline:8px}.sTools>*{width:31px}.scout{--pad:10px}}
 @media(max-height:530px){.sTop{padding:9px 16px}.sTop h2{font-size:19px;margin:0}.sTop .eyebrow,.sInfo{display:none}.sTools{top:3px}.sNav{padding:3px 12px}}
 @media(max-width:740px){.entries li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.entries li>div{grid-column:1/-1}.entries .scoutBtn{grid-column:2}}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
@@ -518,6 +496,8 @@ function scoutReport(i,j,match=false,standalone=false){
  const status=assigned?(d.matches.some(m=>m.code===code&&m.result)?'Played':'Scheduled opponent'):d.pool?.members.includes(code||name)?'Pool team':'Division entry'
  const q=encodeURIComponent(name.replace(/G13-/,'13-')+' volleyball Kansas City 2026'+(block?' '+block[0]:''))
  const sourceURL=src.roster||'https://www.google.com/search?q='+q+'+roster'
+ const assistants={G13EMPVB1HA:'Emma Bier',G13KNVBC4HA:'Rebekah Ohlde and Calla Raasch',G13MAVSC1HA:'Kelly OMalley',G13MWJRS1HA:'Natalie Peel',G13MWJRS3HA:'Monica Bahner',G13GZOOM1HA:'Sarah Shappell'}
+ const staff=assistants[code]?'<p>Assistant coaching staff · '+esc(assistants[code])+'</p>':''
  const sources='<div class="scoutLinks">'+link(src.roster?'Team roster':'Find roster',sourceURL)+
  (published?link('Jersey source','https://www.vbnerd.com/clubtracker/teams/'+published.team):'')+
  (src.directory?link('Club directory',src.directory):src.club?link('Club site',src.club):'')+
@@ -531,23 +511,31 @@ function scoutReport(i,j,match=false,standalone=false){
  if(stats){
   const [place,w,l,t,won,n,close]=stats
   recap+='<div class="stats"><div><b>'+place+' / 12</b><small>Place</small></div><div><b>'+w+'–'+l+'–'+t+'</b><small>W–L–T</small></div><div><b>'+won+' / '+n+'</b><small>Sets won</small></div></div><p>'+close+' of '+n+' sets finished within three points.</p>'+link('HOA results','https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=695','ExternalLink','link')
- }else recap='<h3>Event results</h3><p>No verified results on file yet.</p>'
- const matchup='<div class="sGrid"><div class="sCard sArticle">'+recap+(blockScores[code]?blockBreakdown(blockScores[code]):'')+'</div>'+
+ }else recap='<h3>Event results</h3><p>'+(block?'Block Party is the first competition on this team’s HOA schedule as of Dec 22.':'No verified results on file yet.')+'</p>'
+ const shared=code?chronological().filter(k=>k!==i&&draws[k].entrySource&&draws[k].entries?.some(([c])=>c===code)&&draws[k].entries.some(([c])=>c==='G13TMDYN4HA')):[]
+ const overlap=shared.length?'<h3>Other shared tournaments</h3><p>Both teams entered. Matchups depend on the draw.</p>'+shared.map(k=>'<p>'+link(esc(date(k)+' · '+events[k][2]),draws[k].entrySource,'ExternalLink','link')+'</p>').join(''):''
+ const ice=code==='G13GZOOM1HA'?'<h3>Before Block Party</h3><p>Zoom entered the Jan 2 Ice Out Invite at Homefield Olathe, one day before Block Party.</p>'+link('Ice Out Invite entries','https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=696','ExternalLink','link'):''
+ const matchup='<div class="sGrid"><div class="sCard sArticle">'+recap+(blockScores[code]?blockBreakdown(blockScores[code]):'')+ice+overlap+'</div>'+
  '<div class="sCard sArticle"><h3>Against Dynasty</h3>'+(history||'<p>No recorded meetings this season.</p>')+
- '<h3>What to watch</h3><p>'+esc(focus)+'</p><h3>Sources &amp; video</h3>'+(block?'<p>Block Party · Accepted as of Dec 22, 2026</p>':'')+
+ staff+'<h3>What to watch</h3><p>'+esc(focus)+'</p><h3>Sources &amp; video</h3>'+(block?'<p>Block Party · Accepted as of Dec 22, 2026</p>':'')+
  (src.video?'':'<p>No verified match film yet. Find video opens a search.</p>')+sources+'</div></div>'
  const key='scouting:2026-27:'+(code||i+'-'+name)
  let saved={},failed=false
  function stored(){return JSON.parse(localStorage.getItem(key)||'{}')||{}}
  try{saved=stored()}catch{failed=true}
- const notes={roster:'Public roster URL',video:'Match video URL',players:'Player notes · Jersey, name, position and status',film:'Film timestamp · Jersey, action and outcome',serve:'Serving and receive patterns',attack:'Attack, blocking and defense',plan:'Rotations and game plan'}
+ const notes={film:'Film notes and timestamps',serve:'Serving and receive patterns',attack:'Attack, blocking and defense',plan:'Rotations and game plan'}
+ const earlier=Object.entries(saved).filter(([k,v])=>v&&(k.startsWith('player-')||['players','video','roster'].includes(k)))
+ const archive=earlier.length?'<details><summary>Earlier private notes</summary>'+earlier.map(([k,v])=>'<p><b>'+esc(k.replace(/^player-/,'').replace(/-([0-5])$/,(_,n)=>' · '+['Jersey and position','Sets and rotation','Serving','Passing','Attacking','Film'][n]))+'</b> '+esc(v)+'</p>').join('')+'</details>':''
  const notePane='<div class="sCard sArticle"><h3>Private scouting notes</h3><p>Saved in this browser profile only. Anyone using this profile can read them. Clearing site data removes them.</p>'+
- '<form id="scoutForm"><div class="sGrid">'+Object.entries(notes).map(([k,v])=>'<label>'+v+(k==='video'||k==='roster'?'<input type="url" name="'+k+'" placeholder="https://" pattern="https://.+" />':'<textarea name="'+k+'" rows="3"></textarea>')+'</label>').join('')+
- '</div><label>Load roster JSON into player notes<input id="rosterFile" type="file" accept=".json"></label><div class="sActions"><button class="btn gold">Save on device</button><small role="status" id="scoutSaved"></small></div></form><div id="savedLinks" class="scoutLinks"></div></div>'
- const pane='<div class="sRosterTop"><div><h3 id="sCount">Player roster</h3><p id="sCoverage"></p></div><select id="sSort" aria-label="Sort players"><option value="number">Jersey #</option><option value="name">Name</option><option value="position">Position</option></select></div>'+
- '<div class="sCard"><div class="sRosterLine sColumn"><span>No.</span><span>Player</span><span>Position</span><span>Height</span><span>Hand</span><span>Status</span><span></span></div><div id="sPlayers"></div></div>'+
- '<p class="sCaption">Select a player to chart a match. A dash means unverified. Listed means on the HOA roster, with match availability unknown.</p>'+
- '<p class="sCaption">HOA · Dec 22, 2026'+(published?' &nbsp; / &nbsp; Numbers and positions from VBNerd where listed.':'')+'</p>'+sources
+ '<form id="scoutForm"><div class="sGrid">'+Object.entries(notes).map(([k,v])=>'<label>'+v+'<textarea name="'+k+'" rows="3"></textarea></label>').join('')+
+ '</div><div class="sActions"><button class="btn gold">Save on device</button><small role="status" id="scoutSaved"></small></div></form>'+archive+'</div>'
+ const players=names.map(name=>({name,...published?.players[name]}))
+ const numbered=players.filter(p=>p.number!=null).length
+ const sorts=[['number','Jersey #'],['name','Name'],['position','Position']].filter(([k])=>players.some(p=>p[k]!=null))
+ const sortMenu=sorts.length>1?'<select id="sSort" aria-label="Sort players">'+sorts.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>':''
+ const pane='<div class="sRosterTop"><div><h3>'+names.length+' players</h3><p>HOA roster · Dec 22, 2026'+(numbered?' · '+numbered+' jerseys verified':'')+'</p></div>'+sortMenu+'</div>'+
+ '<ul class="sCard sPlayers" id="sPlayers" aria-label="Player roster"></ul>'+
+ '<p class="sCaption">Roster membership does not confirm match availability.'+(published?' Player details from VBNerd.':'')+'</p>'+sources
  const deep='#Tournaments/'+i+'/Matches/scout/'+encodeURIComponent(code||name)
  const header='<div class="sTop"><svg class="sBall" aria-hidden="true" viewBox="0 0 160 160"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="70"/>'+
  [0,120,240].map(a=>'<path transform="rotate('+a+' 80 80)" d="M80 80 Q50 58 58 14 M71 101 Q26 69 38 24 M60 118 Q10 87 18 47"/>').join('')+'</svg>'+
@@ -587,98 +575,25 @@ function scoutReport(i,j,match=false,standalone=false){
   }catch{return false}
  }
  const roles={S:'Setter',OH:'Outside',RS:'Right side',MB:'Middle',MH:'Middle',L:'Libero',DS:'Defense','L/DS':'Libero / DS'}
- const kFor=n=>'player-'+n+'-'
- function profile(n){
-  const source=published?.players[n]||{},prefix=kFor(n)
-  const fields=['number','position','height','hand','status']
-  const result={name:n,local:fields.some(k=>saved[prefix+k])}
-  for(const f of fields)result[f]=saved[prefix+f]||source[f]||''
-  return result
- }
- const display=x=>x?esc(x):'<span class="sDash" aria-label="Unverified">—</span>'
  function row(p){
-  return '<span class="sShirt'+(p.number?'':' empty')+'" title="Jersey number">'+display(p.number)+'</span><span class="sName">'+esc(p.name)+(p.local?'<small>On device</small>':'')+'</span>'+
-   '<span class="sBio"><span class="sPosition"><i>Position</i>'+display(roles[p.position]||p.position)+'</span><span><i>Height</i>'+display(p.height)+'</span><span><i>Hand</i>'+display(p.hand)+'</span></span>'+
-   '<span class="sBadge"><span class="sStatus'+(p.status?' local':'')+'">'+esc(p.status||'Listed')+'</span></span>'+icon('ChevronRight')
- }
- function count(){
-  const cnt=names.map(profile).filter(p=>p.number).length
-  $('sCount').textContent=names.length+' players'
-  $('sCoverage').textContent=cnt?cnt+' of '+names.length+' jerseys identified':'Jersey numbers pending'
+  const initials=p.name.split(' ').map(x=>x.charAt(0)).slice(0,2).join('')
+  const badge=p.number!=null?'<span class="sShirt" aria-label="Jersey '+esc(p.number)+'">'+esc(p.number)+'</span>':'<span class="sInitials" aria-hidden="true">'+esc(initials)+'</span>'
+  const details=[p.position&&'<span class="sPosition">'+esc(roles[p.position]||p.position)+'</span>',p.height&&'<span>Height '+esc(p.height)+'</span>',p.hand&&'<span>Hits '+esc(p.hand)+'</span>',p.status&&'<span>'+esc(p.status)+'</span>'].filter(Boolean).join('')
+  return '<li>'+badge+'<div><span class="sName">'+esc(p.name)+'</span>'+(details?'<div class="sBio">'+details+'</div>':'')+'</div></li>'
  }
  function arrange(){
-  const sort=$('sSort').value
-  const rank=p=>p[sort]||'~'
-  const list=names.map(profile).sort((a,b)=>Number(!a[sort])-Number(!b[sort])||rank(a).localeCompare(rank(b),'en',{numeric:true})||a.name.localeCompare(b.name))
-  for(const p of list)$('sPlayers').append($('sRow'+names.indexOf(p.name)))
+  const sort=$('sSort')?.value||'name'
+  const rank=p=>String(p[sort]??'')
+  const list=players.slice().sort((a,b)=>Number(a[sort]==null)-Number(b[sort]==null)||rank(a).localeCompare(rank(b),'en',{numeric:true})||a.name.localeCompare(b.name))
+  $('sPlayers').innerHTML=list.map(row).join('')
  }
- function buildPlayer(n,index){
-  const prefix=kFor(n),source=published?.players[n]||{}
-  const wrapper=document.createElement('div')
-  wrapper.className='sPlayer';wrapper.id='sRow'+index
-  const button=document.createElement('button')
-  button.className='sRosterLine'
-  button.innerHTML=row(profile(n))
-  button.setAttribute('aria-expanded','false')
-  button.setAttribute('aria-controls','sEdit'+index)
-  const editor=document.createElement('form')
-  editor.id='sEdit'+index;editor.hidden=true;editor.className='sEditor';editor.autocomplete='off'
-  wrapper.append(button,editor)
-  function field(k,label,hint,other=''){
-   return '<label>'+label+'<input name="'+esc(prefix+k)+'" value="'+esc(saved[prefix+k]||'')+'" placeholder="'+esc(source[k]||hint||'')+'" '+other+'></label>'
-  }
-  function renderEditor(){
-   editor.innerHTML='<h3>'+esc(n)+' · Player chart</h3><p>Private to this browser profile. Clear a field to restore the public value.</p>'+
-    '<div class="sFields">'+field('number','Jersey #','—','inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2"')+
-    field('position','Position','OH, S, DS','maxlength="16"')+field('height','Height','ft / in','maxlength="12"')+
-    field('hand','Hitting hand','L or R','maxlength="12"')+field('status','Match status','Listed','maxlength="24"')+'</div>'+
-    (saved[prefix+'0']?field('0','Earlier jersey and position notes'):'')+
-    '<details><summary>Serve, pass, attack &amp; film</summary><div class="sGrid">'+['Sets observed and rotation','Serves in / attempts · aces','Positive passes / attempts','Kills / errors / attempts','Film timestamp and context'].map((label,i)=>field(i+1,label)).join('')+'</div></details>'+
-    '<div class="sActions"><button class="btn gold">Save on device</button><button class="btn" type="reset">Cancel</button><small role="status"></small></div>'
-   editor.onreset=()=>{button.click();editor.replaceChildren();button.focus()}
-   const note=editor.querySelector('small')
-   editor.oninput=()=>note.textContent='Unsaved changes'
-   editor.onsubmit=e=>{
-    e.preventDefault()
-    const changes=Object.fromEntries(new FormData(editor)),number=changes[prefix+'number']||source.number
-    if(number&&names.some(x=>x!==n&&profile(x).number&&+profile(x).number===+number)){
-     note.textContent='Jersey already assigned. Check the number.';return
-    }
-    if(!persist(changes)){note.textContent='Unable to save on this device.';return}
-    button.innerHTML=row(profile(n));count();arrange()
-    note.textContent='Saved on this device.'
-    wrapper.scrollIntoView({block:'nearest'})
-   }
-  }
-  button.onclick=()=>{
-   if(!editor.childElementCount)renderEditor()
-   editor.hidden=!editor.hidden;button.setAttribute('aria-expanded',!editor.hidden)
-   if(!editor.hidden)wrapper.scrollIntoView({block:'nearest'})
-  }
-  $('sPlayers').append(wrapper)
- }
- if(names.length){names.forEach(buildPlayer);count();arrange();$('sSort').onchange=arrange}
+ if(names.length){arrange();if($('sSort'))$('sSort').onchange=arrange}
  const form=$('scoutForm')
- function refresh(){
-  $('savedLinks').innerHTML=['roster','video'].map(k=>/^https:\/\//i.test(saved[k]||'')?link('Saved '+k,saved[k]):'').join('')
- }
  for(const field of form.elements)if(field.name)field.value=saved[field.name]||''
- refresh()
- $('rosterFile').onchange=async e=>{
-  const file=e.target.files[0]
-  if(!file)return
-  try{
-   const data=JSON.parse(await file.text())
-   if(!form.isConnected||!code||data.code!==code||!data.players?.length||form.elements.players.value.trim())throw Error()
-   form.elements.players.value=data.players.map(([n,p,pos,status])=>[n,p,pos,status].filter(Boolean).join(' · ')).join('\n')
-   $('scoutSaved').textContent='Roster loaded into notes. Save to keep it on this device.'
-  }catch{if(form.isConnected)$('scoutSaved').textContent='Check the team code and roster file. The players field must be empty.'}
- }
  form.oninput=()=>{$('scoutSaved').textContent='Unsaved changes'}
  form.onsubmit=e=>{
   e.preventDefault()
   const ok=persist(Object.fromEntries(new FormData(form)))
-  if(ok)refresh()
   $('scoutSaved').textContent=ok?'Saved on this device.':'Unable to save on this device.'
  }
  modal.showModal()
