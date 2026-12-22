@@ -502,7 +502,7 @@ function scoutReport(i,j,match=false,standalone=false){
  (published?link('Jersey source','https://www.vbnerd.com/clubtracker/teams/'+published.team):'')+
  (src.directory?link('Club directory',src.directory):src.club?link('Club site',src.club):'')+
  (block?link('Club Facebook','https://www.facebook.com/'+block[1]):'')+
- (src.video?link('Match video',src.video):link('Find video','https://www.youtube.com/results?search_query='+q))+'</div>'
+ (src.video?link('Match video',src.video):'')+'</div>'
  const focus=block?.[3]||{
  G13GALAX2HA:'Galaxy won all ten sets, including 25–18 and 25–21 against Dynasty. Chart side-outs by rotation and identify which serve locations take their setter off the net.',
  G13NEACE1HA:'Three of five matches ended in splits. Against Dynasty they lost the opener and won the second. Watch for serve and blocking adjustments between sets.'
@@ -517,8 +517,8 @@ function scoutReport(i,j,match=false,standalone=false){
  const ice=code==='G13GZOOM1HA'?'<h3>Before Block Party</h3><p>Zoom entered the Jan 2 Ice Out Invite at Homefield Olathe, one day before Block Party.</p>'+link('Ice Out Invite entries','https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=696','ExternalLink','link'):''
  const matchup='<div class="sGrid"><div class="sCard sArticle">'+recap+(blockScores[code]?blockBreakdown(blockScores[code]):'')+ice+overlap+'</div>'+
  '<div class="sCard sArticle"><h3>Against Dynasty</h3>'+(history||'<p>No recorded meetings this season.</p>')+
- staff+'<h3>What to watch</h3><p>'+esc(focus)+'</p><h3>Sources &amp; video</h3>'+(block?'<p>Block Party · Accepted as of Dec 22, 2026</p>':'')+
- (src.video?'':'<p>No verified match film yet. Find video opens a search.</p>')+sources+'</div></div>'
+ staff+'<h3>What to watch</h3><p>'+esc(focus)+'</p><h3>Sources</h3>'+(block?'<p>Block Party · Accepted as of Dec 22, 2026</p>':'')+
+ sources+'</div></div>'
  const key='scouting:2026-27:'+(code||i+'-'+name)
  let saved={},failed=false
  function stored(){return JSON.parse(localStorage.getItem(key)||'{}')||{}}
