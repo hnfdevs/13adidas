@@ -177,6 +177,14 @@ body:has(#modal[open] .scout){overflow:hidden}
 @media(max-width:365px){.sNav button{padding-inline:8px}.sTools>*{width:31px}.scout{--pad:10px}}
 @media(max-height:530px){.sTop{padding:9px 16px}.sTop h2{font-size:19px;margin:0}.sTop .eyebrow,.sInfo{display:none}.sTools{top:3px}.sNav{padding:3px 12px}}
 @media(max-width:740px){.entries li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.entries li>div{grid-column:1/-1}.entries .scoutBtn{grid-column:2}}
+#statsTab[hidden]{display:none}
+.statsViewer{min-width:0}
+#statisticsFrame{display:block;width:100%;height:285px;border:0;border-radius:15px}
+.statsViewer>p{margin:10px 0 18px;font-size:13px}
+.statsViewer a{color:#174f89;font-weight:650}
+.tournamentTabs{flex-wrap:wrap}
+@media(max-width:550px){.tournamentTabs{gap:5px}.tournamentTabs button{font-size:13px;padding:12px 13px}}
+@media(max-width:390px){.tournamentTabs button{padding-inline:9px;font-size:12px}}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -232,7 +240,9 @@ let toastTimer
 function toast(t){$('toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4300)}
 function dialog(title,content){modal.innerHTML='<div class="flex between"><h2>'+esc(title)+'</h2>'+btn('<span aria-label="Close">×</span>','modal.close()','','icon')+'</div>'+content;modal.showModal()}
 function go(page,i=-1,t='Matches'){query='';filter='All';location.hash=page+(i>=0?'/'+i+'/'+t:'');route()}
-function route(){let [v,i,t]=location.hash.slice(1).split('/');view=['Home','Tournaments','Forms','Results','Links'].includes(v)?v:'Home';eid=/^(?:[0-9]|1[0123])$/.test(i)&&view==='Tournaments'?+i:-1;tab=['Matches','Files','Admin'].includes(t)&& (t!=='Admin'||admin)?t:'Matches';modal.close();render();window.scrollTo(0,0);openScoutingLink()}
+function route(){let [v,i,t]=location.hash.slice(1).split('/');view=['Home','Tournaments','Forms','Results','Links'].includes(v)?v:'Home';eid=/^(?:[0-9]|1[0123])$/.test(i)&&view==='Tournaments'?+i:-1;tab=['Matches','Statistics','Files','Admin'].includes(t)&& (t!=='Admin'||admin)?t:'Matches';modal.close();render();window.scrollTo(0,0);openScoutingLink()
+ if(eid>=0&&tab==='Statistics'&&innerWidth<670)$('statsTab').scrollIntoView({block:'start'})
+}
 const logo='<img class="logo" width="44" height="44" style="object-fit:contain;flex-shrink:0;border-radius:20%" alt="Viper Volleyball" src="./viper-192.png">'
 // Overall girls 13U national positions, verified by USAV code for 2026–27.
 const nationalRanks={AES:null,TM2Sign:null,VBNerd:null}
@@ -623,10 +633,55 @@ function teamList(i){
  const division=teams.length?'<details'+(!ready&&teams.length<=12?' open':'')+'><summary>All division entries · '+teams.length+' teams</summary>'+rows(teams)+'</details>':''
  return '<section class="card fieldList"><div class="court flex between"><h3>'+heading+'</h3>'+icon('Volleyball')+'</div>'+(ready?rows(members):'<p>Pool assignments pending.</p>')+division+'<p class="muted">'+(checked?'Entries verified '+checked+' · ':'')+source+'</p></section>'
 }
+// The public hub knows only which tournament IDs have a saved report.
+// Credentials and report data stay in the private, read-only viewer.
+const reportsOrigin='https://dynasty-13-reviews.bretthuser.workers.dev'
+let availableReports=new Set(),checkingReports=false
+function refreshStatistics(){
+ if(eid<0||view!=='Tournaments'||document.hidden||checkingReports)return
+ checkingReports=true
+ fetch(reportsOrigin+'/api/report-events',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7500)})
+ .then(response=>{if(!response.ok)throw Error();return response.json()})
+ .then(({available})=>{
+  if(!Array.isArray(available))return
+  availableReports=new Set(available.filter(i=>Number.isInteger(i)&&events[i]))
+  const button=$('statsTab')
+  if(button)button.hidden=tab!=='Statistics'&&!availableReports.has(eid)
+ }).catch(()=>{
+  const button=$('statsTab')
+  if(button&&games(eid).some(g=>g.sets?.length))button.hidden=false
+ }).finally(()=>{checkingReports=false})
+}
+window.addEventListener('focus',refreshStatistics)
+document.addEventListener('visibilitychange',refreshStatistics)
+window.addEventListener('pageshow',refreshStatistics)
+setInterval(()=>{if($('statsTab')?.hidden)refreshStatistics()},60000)
+window.addEventListener('message',e=>{
+ const frame=$('statisticsFrame')
+ if(!frame||e.origin!==reportsOrigin||e.source!==frame.contentWindow||e.data?.kind!=='13A-statistics-height')return
+ const height=e.data.height
+ if(!Number.isSafeInteger(height)||height<1)return
+ frame.style.height=Math.min(48000,Math.max(190,height))+'px'
+ $('statsLoading').hidden=true
+})
+function statisticsPanel(i){
+ const url=reportsOrigin+'/statistics?event='+i
+ return '<div class="statsViewer"><p id="statsLoading" role="status">Opening the private report viewer…</p><iframe id="statisticsFrame" title="Statistics for '+esc(events[i][2])+'" referrerpolicy="no-referrer" src="'+url+'"></iframe><p class="muted">Trouble viewing the report? <a href="'+url+'" target="_blank" rel="noopener noreferrer">Open statistics in a new window ↗</a></p></div>'
+}
+function detailTabs(i){
+ const tabs=['Matches','Statistics','Files',...(admin?['Admin']:[])]
+ return '<div class="tabs tournamentTabs" role="group" aria-label="Tournament sections">'+tabs.map(t=>{
+  const label=t==='Matches'?'Tournament Details':t
+  const stats=t==='Statistics'
+  const extra=stats?' id="statsTab"'+(tab!=='Statistics'&&!availableReports.has(i)?' hidden':''):''
+  return '<button type="button"'+extra+' class="'+(tab===t?'on':'')+'" aria-pressed="'+(tab===t)+'" onclick="go(\'Tournaments\','+i+',\''+t+'\')">'+label+'</button>'
+ }).join('')+'</div>'
+}
 function detail(){
  let i=eid,e=events[i]
- main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+'<div class="tabs">'+['Matches','Files',...(admin?['Admin']:[])].map(t=>'<button class="'+(tab===t?'on':'')+'" aria-pressed="'+(tab===t)+'" onclick="go(\'Tournaments\','+i+',\''+t+'\')">'+(t==='Matches'?'Tournament Details':t)+'</button>').join('')+'</div><div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>'
- $('panel').innerHTML=tab==='Matches'?matchList(i)+teamList(i):tab==='Files'?documents(i):adminPanel(i)
+ main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+detailTabs(i)+(tab==='Statistics'?'<section id="panel" aria-label="Tournament statistics"></section>':'<div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>')
+ $('panel').innerHTML=tab==='Matches'?matchList(i)+teamList(i):tab==='Statistics'?statisticsPanel(i):tab==='Files'?documents(i):adminPanel(i)
+ refreshStatistics()
 }
 function matchList(i){
  const tournament=view==='Tournaments'
@@ -932,7 +987,7 @@ const tourSteps=[
  ['Tournaments','.layout > section','Find a tournament','Search by tournament or venue, or filter by division. Open a folder for that event. Choose <b>Sync calendar</b> to follow all 14 dates in Apple or Google Calendar.','FolderClosed'],
  ['Tournaments','aside .card','Check when we work and play','Look for <b>Ref</b> before the first game. That’s when our team officiates. <b>Play</b> is our match and <b>Off</b> is a break. Check the official event link for changes.','Volleyball'],
  ['Forms','.card','Preview forms','Use <b>Preview</b> for the fillable score sheet or <b>Stats sheet</b> for attacking, serve &amp; pass or points &amp; side-outs. Choose one copy per match and preview the sheets before downloading. Write in the match details at the court.','FileDown'],
- ['Forms','.card','Review stats after play','Choose <b>Upload &amp; analyze</b> in the tournament folder. Check the counts, then select <b>Analyze &amp; save</b> to send the original sheets, stats and summary to the site owner. Anyone can submit without signing in. Choose the device-only option to skip the upload.','ChartNoAxesColumn'],
+ ['Forms','.card','Review stats after play','Choose <b>Upload &amp; analyze</b> in a tournament folder. Check the counts and choose <b>Analyze &amp; save</b>. The <b>Statistics</b> tab beside Tournament Details shows the latest report with the team report password. Originals stay in the owner’s archive.','ChartNoAxesColumn'],
  ['Home','header','Share with another family','Open <b>Links</b> for the official team page, GroupMe and tournament resources. Use <b>Share</b> to copy the link or show a QR code. Replay with <b>Tour</b>.','Share2']
 ]
 function positionGuide(){
