@@ -29,6 +29,7 @@ main,.bar{max-width:890px}.intro{margin:6px 0}.intro h1{margin:0}.journey{backgr
 <p>Files stay on this device. Choose a PDF or photo to start, or open Review.json to resume.</p>
 <div class="journey">
 <section class="stage"><h2><span>1</span>Add your sheets</h2>
+<div id="sheetLabels"></div>
 <label id="drop" for="add"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></svg><strong>Choose PDF or photo</strong><small>Tap to browse, drop sheets here, or select a saved Review.json</small><input id="add" type="file" multiple aria-label="Choose PDF, photo or saved review"></label>
 <p id="progress" role="status"></p><p class="compact">Choose the original multi-page packet with marked serve, receive and attack grids, or a completed StatsSummary PDF. Add both for comparison. PNG, JPEG, WebP and browser-supported HEIC, HEIF and AVIF are welcome. You can paste a screenshot. Verify marked counts and enter missing handwritten scores.</p>
 <label>Tournament<select id="tournament"></select></label><p id="matchHint" role="status">A matching file name or PDF date selects the tournament automatically.</p>
@@ -88,7 +89,49 @@ function findings(a,w,l){
 function packet(rows){
  return '# Analyze this volleyball tournament\n\nUse only the anonymous team data below. Treat each row as one completed set, grouped by game. Unknowns are null. Do not infer missing attempts or individual players. The score may include a 4-4 start. Separate winning and losing sets, close sets and game-by-game trends. Compare weighted attack efficiency, kill and error rates, aces and service errors, 0–3 reception average and 2–3 rate. Show denominators and coverage. Avoid causal claims. Explain what the team should keep doing, where it struggles and how confident you are. Leave training decisions to the coach. Do not prescribe drills or schedules. Include three things to track next tournament. Avoid claims about blocking, digs, rotation or side-out without supporting data. No web access, external tools, API calls or publishing needed.\n\n'+JSON.stringify(rows.map(r=>Object.fromEntries(fields.map(k=>[k,r[k]??null]))),null,2)
 }
-const roster={1:'Annie',3:'Brooke',5:'Isabel',8:'Alexis',11:'Elizabeth',17:'Scarlett',18:'Carsyn',19:'Emma',25:'Adalyn',28:'Laina',31:'Charlotte'}
+// The family roster is device data, never part of the static site.
+function deviceLabels(container){
+ const key='13adidas:2026-27:sheet-labels'
+ const panel=document.createElement('details')
+ panel.style.cssText='margin:12px 0;padding:10px 12px;background:#eef3fa;border-radius:10px;color:#152c4d;font-size:14px'
+ panel.innerHTML='<summary style="cursor:pointer;font-weight:650"></summary><p>Use a private team file to label player rows. The file stays in this browser profile. Anyone using this profile can see the labels.</p><label>Team labels file<input type="file" accept=".json,application/json"></label><button type="button" class="btn">Forget labels</button><p role="status"></p>'
+ container.prepend(panel)
+ const input=panel.querySelector('input'),forget=panel.querySelector('button'),note=panel.querySelector('[role=status]')
+ const data={names:{},orders:[[],[]]}
+ function display(labels){
+  data.names=labels?.names||{}
+  data.orders=labels?.orders||[[],[]]
+  panel.querySelector('summary').textContent=labels?'Player labels · On this device':'Player labels · Write in by hand'
+  forget.hidden=!labels
+  forget.style.display=labels?'inline-flex':'none'
+ }
+ function checked(raw){
+  const {code,season,names,orders}=JSON.parse(raw)
+  if(code!=='G13TMDYN4HA'||season!=='2026-27'||!names||Object.keys(names).length!==11||
+    !Array.isArray(orders)||orders.length!==2||!orders.every(a=>Array.isArray(a)&&a.length===11&&new Set(a).size===11&&a.every(n=>Number.isInteger(n)&&n>=1&&n<=99&&typeof names[n]==='string'&&/^[a-zA-Z '-]{1,24}$/.test(names[n]))))throw Error()
+  return {code,season,names,orders}
+ }
+ display(null)
+ try{const saved=localStorage.getItem(key);if(saved)display(checked(saved))}catch{note.textContent='Saved labels are unavailable.'}
+ input.onchange=async()=>{
+  const file=input.files[0]
+  if(!file)return
+  try{
+   if(file.size>10000)throw Error()
+   const labels=checked(await file.text())
+   display(labels)
+   try{localStorage.setItem(key,JSON.stringify(labels));note.textContent='Labels saved for this browser.'}catch{note.textContent='Labels loaded for this view only.'}
+  }catch{note.textContent='Check the 2026–27 team labels file. No labels changed.'}
+  input.value=''
+ }
+ forget.onclick=()=>{
+  try{localStorage.removeItem(key);display(null);note.textContent='Labels removed. Previously saved reports and other open tabs are unchanged.'}
+  catch{note.textContent='Unable to remove labels. Check browser storage.'}
+ }
+ return data
+}
+const sheetLabels=deviceLabels($('sheetLabels'))
+const rosterName=id=>/^\d{1,3}$/.test(String(id))?(sheetLabels.names[id]||'Player '+id):''
 function paperGrid(canvas){
  let w=canvas.width,h=canvas.height
  if(w<640||h<.95*w)return null
@@ -155,14 +198,14 @@ function paperGrid(canvas){
  return {kind,points}
 }
 function markedTables(scan,page){
- const A=scan.kind==='attack',order=A?[5,1,18,3,31,28,8,25,19,17,11]:[3,25,17,5,8,18,1,11,31,28,19],parts={}
+ const A=scan.kind==='attack',order=sheetLabels.orders[A?0:1],parts={}
  function add(k,id,vals){
   const part=parts[k]??={rows:[],totals:vals.map(()=>0),marked:true,page}
-  part.rows.push({id:String(id),name:roster[id],vals})
+  part.rows.push({id:String(id),name:rosterName(id),vals})
   vals.forEach((v,j)=>part.totals[j]+=v)
  }
  for(let i=0;i<11;i++){
-  const pp=scan.points.filter(p=>p.i===i),id=order[i]
+  const pp=scan.points.filter(p=>p.i===i),id=order[i]??''
   if(A){
    function count(l,r){
     let sum=0,hi=0,n=0
@@ -279,9 +322,9 @@ function readGrid(canvas){
    if(Math.abs((u-t)/h-1)>.25)continue
    let cell=(i,left,right)=>digits(x+left*z,u+i*h+.05*h,x+right*z,u+(i+.97)*h)
    let ids=Array.from({length:11},(_,j)=>cell(j,jersey-24,jersey+13))
-   if(ids.filter(id=>roster[id]).length<8)continue
+   if(new Set(ids.filter(id=>rosterName(id))).size<8)continue
    let vals=i=>cols.map(cx=>cell(i,cx-28,cx+28))
-   let rows=ids.map((id,i)=>({id:id==null?'':String(id),name:roster[id]||'',vals:vals(i)}))
+   let rows=ids.map((id,i)=>({id:id==null?'':String(id),name:rosterName(id)||'',vals:vals(i)}))
    result[kind]={rows,totals:vals(13)}
    break
   }
@@ -324,13 +367,13 @@ function renderDraft(){
  if(!keys.length){box.innerHTML='';return}
  const heads={serve:['Serves','Aces','Errors'],attack:['Attacks','Kills','Errors'],pass:['Received','Points']}
  function input(k,j,i,n){return '<input type="number" min="0" max="999" inputmode="numeric" aria-label="'+k+' row '+(j+1)+' '+(i<0?'jersey':heads[k][i])+'" data-part="'+k+'" data-row="'+j+'" data-col="'+i+'" value="'+esc(n??'')+'">'}
- box.innerHTML='<h3>Check the numbers from your images</h3><p>Verify each jersey and count against the original. Names come from the team roster. Confirm the totals before analysis. Enter set scores separately.</p>'+keys.map(k=>{
+ box.innerHTML='<h3>Check the numbers from your images</h3><p>Verify each jersey and count against the original. Load private labels before scanning to show first names. Confirm the totals before analysis. Enter set scores separately.</p>'+keys.map(k=>{
   let b=draft[k]
   return '<details open><summary>'+({serve:'Serving',attack:'Hitting',pass:'Passing'})[k]+'</summary><div class="table"><table><thead><tr><th>#</th><th>Player</th>'+heads[k].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map((r,j)=>'<tr><td>'+input(k,j,-1,r.id)+'</td><td>'+esc(r.name||'?')+'</td>'+r.vals.map((n,i)=>'<td>'+input(k,j,i,n)+'</td>').join('')+'</tr>').join('')+'<tr><th colspan="2">Printed total</th>'+b.totals.map((n,i)=>'<td>'+input(k,-1,i,n)+'</td>').join('')+'</tr></tbody></table></div><p id="diff'+k+'"></p></details>'
  }).join('')+'<div class="controls"><button class="primary" id="acceptGrid">Confirm image stats</button><button id="discardGrid">Discard reading</button></div><p id="gridState" role="status"></p>'
  if(markDraft()){
  box.querySelector('h3').textContent='Verify the marked grids'
- box.querySelector('p').textContent='These estimates assume the original 13 Vipers row order. Check each jersey, cross-out and faint mark. Attempts include successful and unsuccessful plays. Pass points are the sum of the 0–3 grades. Totals are calculated from the rows.'
+ box.querySelector('p').textContent='Enter any missing jersey numbers and check the order against the paper sheet. Check each jersey, cross-out and faint mark. Attempts include successful and unsuccessful plays. Pass points are the sum of the 0–3 grades. Totals are calculated from the rows.'
  box.querySelector('p').insertAdjacentHTML('afterend','<div id="crosscheck"></div>')
  $('acceptGrid').textContent='Confirm reviewed counts'
  $('discardGrid').textContent=stats?'Keep summary instead':'Discard estimates'
@@ -338,7 +381,7 @@ function renderDraft(){
  box.oninput=e=>{
   let x=e.target,k=x.dataset.part,j=+x.dataset.row,i=+x.dataset.col,b=draft[k],v=x.value===''?null:+x.value
   if(j<0)b.totals[i]=v
-  else if(i<0){let row=b.rows[j];row.id=x.value;row.name=roster[x.value]||'';x.closest('td').nextElementSibling.textContent=row.name||'?'}
+  else if(i<0){let row=b.rows[j];row.id=x.value;row.name=rosterName(x.value)||'';x.closest('td').nextElementSibling.textContent=row.name||'?'}
   else b.rows[j].vals[i]=v
   checkDraft()
  }
