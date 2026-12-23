@@ -276,7 +276,7 @@ body:has(#decisions[open]){overflow:hidden}
 </details>
 <div class="journey">
 <section class="stage"><h2><span>1</span>Add your sheets</h2>
-<div id="readerStatus" class="noprint"><b>Tally 6</b><span id="readerInfo" role="status">Ready to scan marked sheets</span><a id="freshScan" hidden href="https://hnfdevs.github.io/13adidas/review.html?v=tally-6.1" target="_blank" rel="noopener noreferrer">Fresh scan in a new tab ↗</a></div>
+<div id="readerStatus" class="noprint"><b>Tally 7</b><span id="readerInfo" role="status">Ready to scan marked sheets</span><a id="freshScan" hidden href="https://hnfdevs.github.io/13adidas/review.html?v=tally-7" target="_blank" rel="noopener noreferrer">Fresh scan in a new tab ↗</a></div>
 <div id="sheetLabels"></div>
 <label id="drop" for="add"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></svg><strong>Choose PDF or photo</strong><small>Tap to browse, drop sheets here, or select a saved Review.json</small><input id="add" type="file" multiple aria-label="Choose PDF, photo or saved review"></label>
 <p id="progress" role="status"></p><p class="compact">Choose the original multi-page packet with marked serve, receive and attack grids, or a completed StatsSummary PDF. Add both for comparison. PNG, JPEG, WebP and browser-supported HEIC, HEIF and AVIF are welcome. You can paste a screenshot. Verify marked counts and enter missing handwritten scores.</p>
@@ -729,6 +729,13 @@ function estimateMarks(pp,attack){
   // grades are independent observations, even in the 1-point block.
   if(l<28){
    read.sort((a,b)=>a.v.j-b.v.j||a.v.c-b.v.c)
+   // A faint printed symbol far from the start is not a serving run.
+   // Preserve strokes with clear ink or support in the first row.
+   const hits=read.filter(p=>p.hit)
+   if(hits.length&&hits.every(({v})=>v.j>0&&v.m<46&&v.coverage<.36&&v.both<9)){
+    check=true
+    return 0
+   }
    const [first,second,third]=read
    if(first?.v.c===l&&first.v.j===0&&second?.v.c===l+1&&third?.v.c===l+2&&
       second.v.j===0&&third.v.j===0&&second.hit&&third.hit&&(second.strong||third.strong)){
@@ -763,6 +770,18 @@ function estimateMarks(pp,attack){
   }
   const gap=on-off
   if(gap<.13||on<.32||off>.38)return null
+  // A faint pen stroke just before the final slash can move the
+  // density split back two cells. Check the boundary before rejecting
+  // a marked tail. Bridge at most one faint box, never a blank gap.
+  const clear=i=>{
+   const p=read[i+1]
+   return p?.strong&&p.v.both>=8&&p.v.line>=45&&ink[i]>=off+.5*gap
+  }
+  const faint=read[split+1].v
+  if(clear(split))split++
+  else if(split>=2&&read[split].hit&&faint.line>=38&&faint.both>=7&&
+          ink[split]>off&&clear(split+1))split+=2
+  else if(clear(split+1))return null
   const start=ink.slice(0,split),tail=ink.slice(split)
   if(start.filter(x=>x>off+.4*gap).length<.8*split)return null
   if(tail.some(x=>x>off+.7*gap))return null
@@ -795,6 +814,7 @@ function markedTables(scan,page){
   if(A)add('attack',id,marks.attack,marks.check)
   else{
    label.inferred=marks.inferred
+   label.serveScan=marks.serve.slice()
    add('serve',id,marks.serve,marks.serveCheck)
    add('pass',id,marks.pass,marks.passCheck)
   }
@@ -909,7 +929,7 @@ function subject(d){
 function openDesk(){
  if(!desk||savingShared||$('add').disabled)return
  $('decEvent').textContent=event().event[2]
- $('decReader').textContent=markDraft()?'Tally 6 · '+readerInfo():restoredReview?'Saved review · Original sheets were not rescanned.':''
+ $('decReader').textContent=markDraft()?'Tally 7 · '+readerInfo():restoredReview?'Saved review · Original sheets were not rescanned.':''
  const dialog=$('decisions')
  if(!dialog.open)dialog.showModal()
  paintDesk(true)
@@ -935,7 +955,10 @@ const markHelp={
  pass:'Count every marked pass once. Multiply each section’s count by its rating to get points.',
  attack:'Total attacks = in play + kills + errors. Read each column from top to bottom.'
 }
-function reviewCrop(d){
+function serveBreakdown([total,aces,errors]){
+ return [total-aces-errors,aces,errors]
+}
+function reviewCrop(d,group){
  const holder=$('decEvidence'),crop=$('decCrop')
  holder.hidden=true
  crop.replaceChildren()
@@ -957,6 +980,7 @@ function reviewCrop(d){
    return Number.isFinite(measured)&&Math.abs(measured-expected)<.5/total?measured:expected
   }),1]
   const tilt=Number.isFinite(d.tilt)&&Math.abs(d.tilt)<height*.45?d.tilt:0
+  const counts=d.k==='serve'?serveBreakdown(stats.parts.serve.rows.find(r=>r.id===d.id).vals.map((v,i)=>group.find(item=>item.col===i)?.values[0]??v)):null
   const figures=sections.map(([title,cols],i)=>{
    const fig=document.createElement('figure'),caption=document.createElement('figcaption')
    const strip=document.createElement('div'),canvas=document.createElement('canvas')
@@ -972,7 +996,7 @@ function reviewCrop(d){
    ctx.drawImage(image,-image.width*(x+left*width),-top)
    const description=gridTitle[d.k]+' · '+title+' · #'+d.id
    canvas.setAttribute('aria-label',description+' original marks')
-   caption.textContent=title
+   caption.textContent=counts?title+' · '+counts[i]:title
    if(d.k==='serve'&&Array.isArray(d.inferred)&&d.inferred.includes(i)){
     const hint=document.createElement('small')
     hint.textContent='1 inferred'
@@ -1065,7 +1089,7 @@ function paintDesk(move=false){
  if(move){
   $('decSubject').parentElement.scrollTop=0
   if(queue.clientHeight)queue.children[index].scrollIntoView({block:'nearest',container:'nearest'})
-  reviewCrop(current)
+  reviewCrop(current,active)
  }
 }
 function markChoice(fn){
@@ -1454,9 +1478,11 @@ function matchDraftPlayers(){
  }
 }
 function tallyBadge(k,row){
- const inferred=k==='serve'&&printedLabels.get(row)?.inferred
- if(inferred?.length)return '<span class="tallyBadge">1 inferred · '+inferred.map(i=>markSections.serve[i][0]).join(', ')+'</span>'
- return uncertainRows.has(row)?'<span class="tallyBadge">Check marks</span>':''
+ const label=k==='serve'&&printedLabels.get(row)
+ const inferred=label?.inferred
+ const detail=label?.serveScan?.[0]?'<small style="display:block">Scan · '+serveBreakdown(label.serveScan).join(' + ')+' = '+label.serveScan[0]+'</small>':''
+ if(inferred?.length)return detail+'<span class="tallyBadge">1 inferred · '+inferred.map(i=>markSections.serve[i][0]).join(', ')+'</span>'
+ return detail+(uncertainRows.has(row)?'<span class="tallyBadge">Check marks</span>':'')
 }
 function playerCell(k,j,row){
  const label=printedLabels.get(row)
