@@ -65,11 +65,11 @@ main,.bar{max-width:890px}.intro{margin:6px 0}.intro h1{margin:0}.journey{backgr
 #reviewCallout{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#102745;color:white;border-radius:14px;padding:18px;margin:12px 0 18px;scroll-margin-top:16px}
 #reviewCallout b{font-size:18px}#reviewCallout p{color:#dbe9fc;margin:3px 0 0;font-size:14px}
 body:has(#decisions[open]){overflow:hidden}
-#decisions{--navy:#102745;--blue:#185593;--line:#d6e0ec;--green:#10634b;width:min(1130px,96vw);height:min(795px,94dvh);max-width:none;max-height:96dvh;background:white;color:var(--navy);border:0;border-radius:19px;padding:0;box-shadow:0 22px 85px #081b376b;font-variant-numeric:tabular-nums}
+#decisions{--navy:#102745;--blue:#185593;--line:#d6e0ec;--green:#10634b;width:min(1490px,96vw);height:min(980px,96dvh);max-width:none;max-height:96dvh;background:white;color:var(--navy);border:0;border-radius:19px;padding:0;box-shadow:0 22px 85px #081b376b;font-variant-numeric:tabular-nums}
 #decisions[open]{display:flex;flex-direction:column}
 #decisions::backdrop{background:#071931ad}
 #decisions button{line-height:1.25;transition:border-color .12s,background .12s}
-#decisions button:focus-visible,#decisions select:focus-visible,#decCrop:focus-visible{outline:3px solid #3083d4;outline-offset:2px}
+#decisions button:focus-visible,#decisions select:focus-visible,#decCrop .markStrip:focus-visible{outline:3px solid #3083d4;outline-offset:2px}
 #decisions button:disabled{opacity:.5}
 .decHead,.decFoot,.decRailTop,.decBatch,.decFoot>div,#decEvidence>div:first-child,#decPreviewTitle,#decSubject{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .decHead{padding:19px 24px;background:var(--navy);color:white}
@@ -114,10 +114,18 @@ body:has(#decisions[open]){overflow:hidden}
 .decEqual>:first-child{padding-left:7px}
 #decEvidence{margin:14px 0 0}
 #decEvidence>div:first-child{font-size:13px;color:#375170;margin-bottom:6px}
-#decZoom{font-size:12px;padding:5px 11px;min-height:32px}
-#decCrop{overflow:auto;border-radius:8px;border:1px solid var(--line);background:#eef2f7}
-#decScan{display:block;margin:auto;max-height:125px;max-width:100%;height:auto}
-#decCrop.zoom #decScan{max-height:none;max-width:none;width:max(145%,1050px)}
+#decZoom{font-size:14px;padding:6px 14px;min-height:38px;flex:none}
+#decCaption{font-size:15px;color:var(--navy)}
+#decCrop{display:flex;flex-wrap:wrap;gap:10px;align-items:start;--cell:26px;--cap:42px}
+#decCrop.zoom{--cell:48px;--cap:62px}
+#decCrop figure{flex:var(--cols) 1 calc(var(--cols)*var(--cell));max-width:min(100%,calc(var(--cols)*var(--cap)));min-width:0;margin:0;background:#eef3f9;border-radius:8px;box-shadow:0 0 0 1px #bfcee1;overflow:hidden}
+#decCrop figcaption{background:#173b62;color:white;text-align:center;font-weight:750;font-size:16px;line-height:1.3;padding:7px 0}
+#decCrop .markStrip{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#6083a8 #e5edf7}
+#decCrop .markStrip:focus-visible{outline-offset:-3px}
+#decCrop canvas{display:block;width:100%;max-width:none;height:auto}
+#decCrop.zoom canvas{min-width:calc(var(--cols)*var(--cell))}
+#decMarkHelp{margin:7px 0 0;color:#3e5775;font-size:13px;line-height:1.4}
+@media(max-width:580px){#decCrop{gap:8px}#decCaption{font-size:13px}#decCrop figcaption{font-size:15px}}
 #decProblem:empty{display:none}#decProblem{padding:10px 12px;border-radius:9px;background:#fff0ea;color:#912f12;font-size:14px;font-weight:650;margin-top:12px}
 .decPreview{margin:14px 0;background:#f1f5fa;border-radius:12px;padding:11px 15px}
 #decPreviewTitle{color:#244367;font-size:13px;font-weight:750}
@@ -178,7 +186,6 @@ body:has(#decisions[open]){overflow:hidden}
  .decPair button{min-height:52px;padding-block:2px}
  .decPair button[aria-pressed=true]{padding-block:1px}
  #decEvidence{margin-top:6px}
- #decScan{max-height:94px}
  .decPreview{padding:8px 12px}
  #decRates{margin-top:3px}
  #decisionHint{margin:4px 0 9px}
@@ -223,7 +230,8 @@ body:has(#decisions[open]){overflow:hidden}
    <div id="decValues"></div>
    <div id="decEvidence" hidden>
     <div><strong id="decCaption"></strong><button type="button" id="decZoom" aria-pressed="false">Enlarge</button></div>
-    <div id="decCrop" tabindex="0" aria-label="Handwritten tally row"><canvas id="decScan"></canvas></div>
+    <div id="decCrop" role="group" aria-labelledby="decCaption"></div>
+    <p id="decMarkHelp"></p>
    </div>
    <div id="decProblem" role="alert"></div>
    <div class="decPreview"><div id="decPreviewTitle"></div><div id="decRates"></div></div>
@@ -661,6 +669,12 @@ function paperGrid(canvas){
    return [x/w,Math.min(...y)/h,(end-x)/w,(Math.max(...b)-Math.min(...y))/h].map(n=>Math.min(1,Math.max(0,n)))
   }
   label.crops=A?{attack:bounds(0,34)}:{serve:bounds(0,28),pass:bounds(29,53)}
+  // Measure section boundaries on this player's row, including skewed scans.
+  const cuts=(l,r,indices)=>{
+   const pos=j=>interp(strips,yp,j),start=pos(l),span=pos(r)-start
+   return indices.map(j=>(pos(j)-start)/span)
+  }
+  label.cuts=A?{attack:cuts(0,34,[15,27])}:{serve:cuts(0,28,[10,20]),pass:cuts(29,53,[31,35,43])}
   label.preview=crop.toDataURL('image/png')
   return label
  })
@@ -828,7 +842,7 @@ function openDesk(){
 }
 function closeDesk(){
  $('decisions').close()
- $('decScan').width=0
+ $('decCrop').replaceChildren()
  $('decEvidence').hidden=true
  $('decQueue').replaceChildren()
  $('decJump').replaceChildren()
@@ -837,26 +851,62 @@ function closeDesk(){
  $('decProblem').textContent=''
  $('decRates').replaceChildren()
 }
+const markSections={
+ serve:[['In play',10],['Aces',10],['Errors',8]],
+ pass:[['0 pts',2],['1 pt',4],['2 pts',8],['3 pts',10]],
+ attack:[['In play',15],['Kills',12],['Errors',7]]
+}
+const markHelp={
+ serve:'Total serves = in play + aces + errors.',
+ pass:'Count every marked pass once. Multiply each section’s count by its rating to get points.',
+ attack:'Total attacks = in play + kills + errors. Read each column from top to bottom.'
+}
 function reviewCrop(d){
- const holder=$('decEvidence'),crop=$('decCrop'),canvas=$('decScan')
+ const holder=$('decEvidence'),crop=$('decCrop')
  holder.hidden=true
- crop.classList.remove('zoom')
- $('decZoom').setAttribute('aria-pressed','false')
- $('decZoom').textContent='Enlarge'
- const picture=d.box&&docs.find(f=>f.id===d.file)?.pictures?.find(p=>p.n===d.page)
+ crop.replaceChildren()
+ const sections=markSections[d.k]
+ if(!sections||!d.box)return
+ const picture=docs.find(f=>f.id===d.file)?.pictures?.find(p=>p.n===d.page)
  if(!picture)return
  const image=new Image()
  image.onload=()=>{
   if(!$('decisions').open||desk?.groups[desk.index][0]!==d)return
   const [x,y,width,height]=d.box
   if(width<=0||height<=0)return
-  canvas.width=Math.min(2400,Math.round(image.width*width))
-  canvas.height=Math.min(480,Math.round(image.height*height))
-  canvas.getContext('2d').drawImage(image,image.width*x,image.height*y,image.width*width,image.height*height,0,0,canvas.width,canvas.height)
-  $('decCaption').textContent='Original grid · '+gridTitle[d.k]+' · Page '+d.page
-  canvas.setAttribute('aria-label','Original '+gridTitle[d.k]+' marks for #'+d.id)
+  const total=sections.reduce((sum,[,cols])=>sum+cols,0)
+  let offset=0
+  // Reviews saved before measured boundaries use the standard printed layout.
+  const edges=[0,...sections.slice(0,-1).map(([,cols],i)=>{
+   offset+=cols
+   const expected=offset/total,measured=d.cuts?.[i]
+   return Number.isFinite(measured)&&Math.abs(measured-expected)<.5/total?measured:expected
+  }),1]
+  const figures=sections.map(([title,cols],i)=>{
+   const fig=document.createElement('figure'),caption=document.createElement('figcaption')
+   const strip=document.createElement('div'),canvas=document.createElement('canvas')
+   const left=edges[i],span=edges[i+1]-left
+   const srcW=image.width*width*span,srcH=image.height*height
+   const scale=Math.min(1,2400/srcW,480/srcH)
+   canvas.width=Math.max(1,Math.round(srcW*scale))
+   canvas.height=Math.max(1,Math.round(srcH*scale))
+   canvas.getContext('2d').drawImage(image,image.width*(x+left*width),image.height*y,srcW,srcH,0,0,canvas.width,canvas.height)
+   const description=gridTitle[d.k]+' · '+title+' · #'+d.id
+   canvas.setAttribute('aria-label',description+' original marks')
+   caption.textContent=title
+   fig.style.setProperty('--cols',cols)
+   strip.className='markStrip'
+   strip.tabIndex=0
+   strip.setAttribute('role','group')
+   strip.setAttribute('aria-label',description)
+   strip.append(canvas)
+   fig.append(caption,strip)
+   return fig
+  })
+  crop.replaceChildren(...figures)
+  $('decCaption').textContent=gridTitle[d.k]+' marks · #'+d.id+' · Page '+d.page
+  $('decMarkHelp').textContent=markHelp[d.k]
   holder.hidden=false
-  crop.scrollLeft=0
  }
  image.src=picture.url
 }
@@ -985,7 +1035,8 @@ function deskEvents(){
  }
  $('decZoom').onclick=e=>{
   const on=$('decCrop').classList.toggle('zoom')
-  e.currentTarget.textContent=on?'Fit row':'Enlarge'
+  e.currentTarget.textContent=on?'Fit grid':'Enlarge'
+  for(const strip of $('decCrop').querySelectorAll('.markStrip'))strip.scrollLeft=0
   e.currentTarget.setAttribute('aria-pressed',String(on))
  }
  $('decPrev').onclick=()=>go(desk.index-1)
@@ -1015,8 +1066,8 @@ function typedStats(s){
 }
 function countChoices(grids,comparison){
  return comparison.mismatches.map(({k,row,col,value})=>{
-  const {page,file}=grids[k],box=printedLabels.get(row)?.crops?.[k]
-  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file}:{})}
+  const {page,file}=grids[k],label=printedLabels.get(row),box=label?.crops?.[k],cuts=label?.cuts?.[k]
+  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file,cuts}:{})}
  })
 }
 function scoreChoices(list){
@@ -2309,7 +2360,7 @@ init()
  const seen='13adidas.review-tour.v1',modal=$('reviewGuide'),launch=$('showGuide')
  const steps=[
  ['Choose a completed sheet','Use <b>Choose PDF or photo</b> to add the original marked packet, the typed StatsSummary PDF, or both. A completed score sheet gives you scores only. Blank forms have no stats to analyze.','<div class="gTip"><b>Check the tournament</b><br>Confirm the date and team event after import. If the file belongs to another tournament, save your current review before switching.</div>'],
- ['Review differences','Choose the marked grid or StatsSummary for each highlighted value. Check the original row, enlarge it if needed, and use <b>Next open</b> to find the next decision.','<div class="gTip"><b>Apply &amp; preview</b><br>The report recalculates on this device. Choose <b>Revisit decisions</b> in step 2 to make changes. Use the separate Analyze button to finish saving.</div>'],
+ ['Review differences','Choose the marked grid or StatsSummary for each highlighted value. Check the labeled sections of the original grid, enlarge the marks if needed, and use <b>Next open</b> to find the next decision.','<div class="gTip"><b>Apply &amp; preview</b><br>The report recalculates on this device. Choose <b>Revisit decisions</b> in step 2 to make changes. Use the separate Analyze button to finish saving.</div>'],
  ['Fill in missing sets','Open <b>Add or edit a set manually</b>. Choose the game and set, enter our score first, then verify and save. Use <b>Edit</b> to correct an existing set.','<div class="gTip"><b>Leave unknown counts blank</b><br>Enter zero only when someone tracked that category. Never divide a tournament total among sets. Rotation counts are optional.</div>'],
  ['Read the coaching report','Select <b>Analyze</b> for team trends and performance observations. A score-only file gives a shorter report. In <b>Player detail</b>, choose a skill and tap a column twice to reverse its order.','<div class="gTip"><b>Try sorting these sample players</b><div id="exampleStats"></div><small>Fictional data. Compare attempts before ranking percentages.</small></div>'],
  ['Save and reopen privately','For two laptops, sync one restricted folder to both computers. In <b>Shared reviews</b>, choose <b>Save on Analyze</b> and select that folder before analyzing. Each completed review saves the original sheets and summary together.','<div class="gTip"><b>On the other laptop</b><br>Choose <b>View reviews</b> and select the same folder. After your drive syncs, refresh and open a review. For a separate backup, select <b>Preview report folder</b>, download the ZIP, then unzip and open <b>Review.json</b>.</div>']
