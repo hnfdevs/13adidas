@@ -649,7 +649,9 @@ function paperGrid(canvas){
      else right+=weight
     }
    }
-   points.push({c,j,i,m:Math.round(m),line,ends:left+right,both:Math.min(left,right),offset})
+   // Normalize pixel darkness for the serving run check, independent of OCR.
+   const coverage=!A&&c<28?a.reduce((sum,p)=>sum+Math.max(0,Math.min(1,(204-p)/120)),0)/a.length:undefined
+   points.push({c,j,i,m:Math.round(m),line,ends:left+right,both:Math.min(left,right),offset,coverage})
   })
  }
  const labels=Array.from({length:11},(_,i)=>{
@@ -719,26 +721,47 @@ function estimateMarks(pp,attack){
   // Only the three serve blocks start with a printed tally 1. Pass
   // grades are independent observations, even in the 1-point block.
   if(l<28){
-   const first=read.find(p=>p.v.j===0&&p.v.c===l)
-   const second=read.find(p=>p.v.j===0&&p.v.c===l+1)
-   const third=read.find(p=>p.v.j===0&&p.v.c===l+2)
-   if(first&&!first.strong&&second?.hit&&third?.hit&&(second.strong||third.strong)){
-    first.hit=true
-    inferred.push(l===0?0:l===10?1:2)
-    check=true
-    // An isolated speck several blanks beyond a run can otherwise
-    // count in place of the skipped 1. Preserve clear pen strokes.
-    const hits=read.filter(p=>p.hit).sort((a,b)=>a.v.j-b.v.j||a.v.c-b.v.c)
-    const slot=p=>p.v.j*(r-l)+p.v.c-l
-    for(let i=3;i<hits.length;i++){
-     const p=hits[i]
-     if(slot(p)-slot(hits[i-1])>=4&&(!hits[i+1]||slot(hits[i+1])-slot(p)>=4)&&p.v.both<11&&p.v.m<65){
-      p.hit=false
-     }
+   read.sort((a,b)=>a.v.j-b.v.j||a.v.c-b.v.c)
+   const [first,second,third]=read
+   if(first?.v.c===l&&first.v.j===0&&second?.v.c===l+1&&third?.v.c===l+2&&
+      second.v.j===0&&third.v.j===0&&second.hit&&third.hit&&(second.strong||third.strong)){
+    if(!first.strong){
+     first.hit=true
+     inferred.push(l===0?0:l===10?1:2)
+     check=true
+    }
+    const end=serveRunEnd(read)
+    if(end!=null){
+     if(read.some((p,i)=>p.hit!==(i<end)))check=true
+     return end
     }
    }
   }
   return read.filter(p=>p.hit).length
+ }
+ // In a sequential serving tally the numbered first square may be empty.
+ // Fit the remaining squares to one dark run followed by blank printed
+ // boxes. Keep individual readings if ink levels overlap or marks resume.
+ function serveRunEnd(read){
+  const ink=read.slice(1).map(p=>p.v.coverage)
+  if(ink.length<5||!ink.every(Number.isFinite))return null
+  const total=ink.reduce((a,b)=>a+b,0)
+  let sum=0,best=0,split=0,on=0,off=0
+  for(let n=1;n<=ink.length-4;n++){
+   sum+=ink[n-1]
+   const rest=ink.length-n,a=sum/n,b=(total-sum)/rest
+   // Maximizing between-group variance minimizes within-group error.
+   const score=n*rest*(a-b)**2
+   if(a>b&&score>best){best=score;split=n;on=a;off=b}
+  }
+  const gap=on-off
+  if(gap<.13||on<.32||off>.38)return null
+  const start=ink.slice(0,split),tail=ink.slice(split)
+  if(start.filter(x=>x>off+.4*gap).length<.8*split)return null
+  if(tail.some(x=>x>off+.7*gap))return null
+  if(tail.some((x,j)=>x>off+.45*gap&&tail[j+1]>off+.45*gap))return null
+  if(split===1&&read[2].strong)return null
+  return split+1
  }
  const live=count(0,10),aces=count(10,20),errors=count(20,28)
  const serveCheck=check
@@ -942,7 +965,7 @@ function reviewCrop(d){
   })
   crop.replaceChildren(...figures)
   $('decCaption').textContent=gridTitle[d.k]+' marks · #'+d.id+' · Page '+d.page
-  $('decMarkHelp').textContent=markHelp[d.k]+(d.k==='serve'&&Array.isArray(d.inferred)&&d.inferred.length?' The estimate counts the first box once when boxes 2 and 3 are crossed.':'')
+  $('decMarkHelp').textContent=markHelp[d.k]+(d.k==='serve'&&Array.isArray(d.inferred)&&d.inferred.length?' The first box counts once based on nearby marks. Check where the crossed boxes stop.':'')
   holder.hidden=false
  }
  image.src=picture.url
