@@ -1222,60 +1222,112 @@ async function readImage(item){
 // Transient scan metadata stays out of exported statistics. Serve and pass
 // share one printed label. Attack uses its own sheet and its own row order.
 const printedLabels=new WeakMap()
+// A typed tournament summary or an optional device-only team-label file is
+// identity evidence. Tally counts are never used to identify a player.
+function identityReference(){
+ const names=new Map(),conflicts=new Set()
+ function add(id,name){
+  id=String(id);name=String(name||'').trim()
+  if(!/^\d{1,3}$/.test(id)||!name||name==='Player '+id)return
+  if(names.has(id)&&names.get(id)!==name)conflicts.add(id)
+  else names.set(id,name)
+ }
+ for(const part of Object.values(stats?.parts||{})){
+  if(part.marked)continue
+  for(const row of part.rows)add(row.id,row.name)
+ }
+ if(summaryIdentity&&docs.some(d=>d.id===summaryIdentity.file))for(const [id,name] of summaryIdentity.names)add(id,name)
+ for(const [id,name] of Object.entries(sheetLabels.names))add(id,name)
+ return {names,conflicts}
+}
+const normalPlayerName=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'')
+function nameDistance(a,b){
+ let p=Array.from({length:b.length+1},(_,i)=>i)
+ for(let i=1;i<=a.length;i++){
+  let q=[i]
+  for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1))
+  p=q
+ }
+ return p[b.length]
+}
 function matchDraftPlayers(){
- const names=new Map(),combined=new Map()
- for(const part of Object.values(stats?.parts||{}))for(const row of part.rows){
-  if(row.name&&row.name!=='Player '+row.id)names.set(row.id,row.name)
- }
- const votes=new Map(),seen=new Set()
- for(const part of Object.values(draft))for(const row of part.rows){
-  const label=printedLabels.get(row)
-  if(!label||!label.id||seen.has(label))continue
-  seen.add(label)
-  const pool=votes.get(label.id)||[]
-  pool.push(...label.votes)
-  votes.set(label.id,pool)
- }
- for(const [id,pool] of votes){
-  const winner=pool.find(n=>pool.filter(v=>v===n).length>pool.length/2)
-  if(winner&&/^[A-Z][a-z]+$/.test(winner))combined.set(id,winner)
- }
- for(const [k,b] of Object.entries(draft)){
-  const order=sheetLabels.orders[k==='attack'?0:1]
-  // A private template may fill gaps only when its known rows agree.
-  const aligned=b.marked&&order.length===b.rows.length&&b.rows.every((row,j)=>{
-   const found=printedLabels.get(row)
-   return (!found?.id||found.id===String(order[j]))&&(!found?.name||found.name===sheetLabels.names[order[j]])
-  })
-  b.rows.forEach((row,j)=>{
+ const {names,conflicts}=identityReference()
+ const entries=[...names].map(([id,name])=>({id,name,norm:normalPlayerName(name)}))
+ for(const b of Object.values(draft)){
+  const evidence=b.rows.map(row=>{
    const label=printedLabels.get(row)
-   if(label?.edited)return
-   if(label)row.id=label.id||(aligned?String(order[j]):'')
-   const known=names.get(row.id)||sheetLabels.names[row.id]
-   const scanned=combined.get(row.id)||label?.name
-   row.name=known||scanned||rosterName(row.id)
-   if(label)label.conflict=!!(known&&scanned&&known!==scanned)
+   const words=[...new Set([label?.name,...(label?.votes||[])].map(normalPlayerName).filter(Boolean))]
+   const exact=entries.filter(e=>words.includes(e.norm))
+   return {row,label,words,exact}
   })
+  const claimed=new Map()
+  function claim(e,id){
+   if(!id)return
+   if(!claimed.has(id))claimed.set(id,[])
+   claimed.get(id).push(e)
+  }
+  // Use both parts of a label together; never choose a name just because
+  // its OCR jersey happened to exist. All automatic matches are one-to-one
+  // within this sheet, independent of the order on the other sheet.
+  for(const e of evidence){
+   const {row,label,words,exact}=e
+   if(!label||label.edited){claim(e,row.id);continue}
+   label.conflict=false;label.corrected=false
+   row.id=label.id||'';row.name=label.name||rosterName(row.id)
+   if(!entries.length)continue
+   const byNumber=entries.find(x=>x.id===label.id)
+   const byName=exact.length===1?exact[0]:exact.find(x=>x.id===label.id)
+   if(byName){
+    const conflict=byNumber&&byNumber.id!==byName.id
+    // A conflicting valid number may have been misread. Correct it only
+    // when another printed row independently anchors that number, not by
+    // blindly preferring names over numbers.
+    const anchored=conflict&&evidence.some(other=>other!==e&&(
+     (other.label?.edited&&other.row.id===byNumber.id&&normalPlayerName(other.row.name)===byNumber.norm)||
+     (other.label?.id===byNumber.id&&other.exact.some(x=>x.id===byNumber.id))))
+    if(!conflict||anchored)e.proposal=byName
+    else label.conflict=true
+   }else if(byNumber&&!exact.length){
+    const similar=words.some(w=>w.length>=3&&nameDistance(w,byNumber.norm)<=2)
+    const repeated=evidence.some(other=>other!==e&&other.label?.id===byNumber.id)
+    if((similar||!words.length)&&!repeated)e.proposal=byNumber
+    else label.conflict=true
+   }else label.conflict=true
+   if(e.proposal&&conflicts.has(e.proposal.id)){e.proposal=null;label.conflict=true}
+   if(e.proposal)claim(e,e.proposal.id)
+  }
+  for(const e of evidence){
+   const {row,label,proposal}=e
+   if(!label){
+    if(names.has(row.id)&&!conflicts.has(row.id))row.name=names.get(row.id)
+    continue
+   }
+   if(label.edited)continue
+   if(!proposal)continue
+   if(claimed.get(proposal.id).length!==1){label.conflict=true;continue}
+   row.id=proposal.id;row.name=proposal.name
+   label.corrected=row.id!==label.id||row.name!==label.name
+  }
  }
 }
 function playerCell(k,j,row){
  const label=printedLabels.get(row)
  if(!label)return esc(row.name||'Enter jersey')
  const field='<input class="playerEdit" maxlength="32" type="text" autocomplete="off" aria-label="'+k+' row '+(j+1)+' player" data-part="'+k+'" data-row="'+j+'" data-col="-2" value="'+esc(row.name)+'" placeholder="First name">'
- return '<div class="playerMatch"><img alt="Printed player label, row '+(j+1)+'" src="'+label.preview+'">'+field+(label.conflict?'<span class="warn">Check name</span>':'')+'</div>'
+ return '<div class="playerMatch"><img alt="Printed player label, row '+(j+1)+'" src="'+label.preview+'">'+field+(label.conflict?'<span class="warn">Check identity</span>':label.corrected?'<span class="tallyBadge" title="Name and jersey matched against the imported summary or private roster">Roster matched</span>':'')+'</div>'
 }
 function editPlayer(k,j,i,x){
  const row=draft[k].rows[j],label=printedLabels.get(row)
  if(!label){
-  row.id=x.value;row.name=rosterName(x.value)
+  row.id=x.value;row.name=identityReference().names.get(x.value)||rosterName(x.value)
   x.closest('td').nextElementSibling.textContent=row.name||'Enter jersey'
   return
  }
- label.edited=true;label.conflict=false
+ label.edited=true;label.conflict=false;label.corrected=false
  if(i===-2)row.name=x.value.trim()
  else{
   row.id=x.value
-  row.name=sheetLabels.names[row.id]||(label.id===row.id?label.name:'')||rosterName(row.id)
+  row.name=identityReference().names.get(row.id)||(label.id===row.id?label.name:'')||rosterName(row.id)
  }
  for(const [other,part] of Object.entries(draft)){
   const peer=part.rows[j]
@@ -1283,15 +1335,16 @@ function editPlayer(k,j,i,x){
   peer.id=row.id;peer.name=row.name
   for(const field of $('draft').querySelectorAll('input[data-part="'+other+'"][data-row="'+j+'"]')){
    if(field!==x&&+field.dataset.col<0)field.value=field.dataset.col==='-1'?row.id:row.name
-   if(field.dataset.col==='-2')field.parentElement.querySelector('.warn')?.remove()
+   if(field.dataset.col==='-2')field.parentElement.querySelectorAll('.warn,.tallyBadge').forEach(b=>b.remove())
   }
  }
 }
 function identityIssue(b){
  if(b.rows.some(r=>!/^\d{1,3}$/.test(r.id)||String(+r.id)!==r.id||!r.name.trim())||new Set(b.rows.map(r=>r.id)).size!==b.rows.length)return 'Check missing or duplicate jerseys and names.'
  if(!b.marked)return ''
+ if(b.rows.some(r=>r.name==='Player '+r.id))return 'Check missing player names against the printed labels.'
  for(const row of b.rows){
-  if(printedLabels.get(row)?.conflict)return 'The printed name for #'+row.id+' differs from the roster or summary. Check the scan and re-enter the correct name.'
+  if(printedLabels.get(row)?.conflict)return 'The printed jersey and name for this row could not be matched confidently to the roster or summary. Check the scan and re-enter the correct identity.'
   for(const part of Object.values(draft)){
    if(!part.marked||part===b)continue
    const peer=part.rows.find(r=>r.id===row.id)
@@ -1314,7 +1367,7 @@ function renderDraft(){
  }).join('')+'<div class="controls"><button class="primary" id="acceptGrid">Confirm image stats</button><button id="discardGrid">Discard reading</button></div><p id="gridState" role="status"></p>'
  if(markDraft()){
  box.querySelector('h3').textContent='Verify the marked grids'
- box.querySelector('p').textContent='Check each jersey and name against the printed label. Serving and passing share a row. Hitting may use a different order. Correct any misread labels, cross-outs and faint marks. Attempts include successful and unsuccessful plays. Pass points are the sum of the 0–3 grades. Totals are calculated from the rows.'
+ box.querySelector('p').textContent='Player identities are matched to your imported summary or private roster when the label evidence agrees. Check flagged identities and corrected labels against the printed label. Serving and passing share a row. Hitting may use a different order. Correct any misread labels, cross-outs and faint marks. Attempts include successful and unsuccessful plays. Pass points are the sum of the 0–3 grades. Totals are calculated from the rows.'
  box.querySelector('p').insertAdjacentHTML('afterend','<div id="crosscheck"></div>')
  $('acceptGrid').textContent='Use reviewed grid counts'
  $('acceptGrid').insertAdjacentHTML('beforebegin','<button type="button" class="primary" id="gridReview" hidden>Review side by side</button>')
@@ -1362,7 +1415,7 @@ function checkDraft(){
 
 function readTeam(text,form,draw){
  const lines=text.replace(/[–—−]/g,'-').split(/\r?\n/).map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean)
- const scores=[],notes=[],parts={},extra={}
+ const scores=[],notes=[],parts={},extra={},totalDiscrepancies=[]
  let part='',dates=lines[0]?.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)
  if(dates){let d=[dates[3],dates[1].padStart(2,'0'),dates[2].padStart(2,'0')].join('-')
  if(d<draw.event[0]||Date.parse(d)>=Date.parse(draw.event[0])+draw.event[1]*86400000)throw Error('Date '+d+' falls outside this tournament. Check the selected folder.')}
@@ -1391,7 +1444,14 @@ function readTeam(text,form,draw){
     if(!vals.every(Number.isInteger)||vals[0]>9999||(part==='pass'?vals[1]>3*vals[0]:vals[1]+vals[2]>vals[0]))throw Error('Check player counts in '+part)
     parts[part].rows.push({id:a[1],name:a[2],vals});continue}
    if(/^Total /i.test(l)){let p=parts[part],n=part==='pass'?2:3;p.totals=l.split(' ').slice(1,1+n).map(Number)
-    if(!p.rows.length||new Set(p.rows.map(r=>r.id)).size!==p.rows.length||p.totals.length!==n||p.totals.some((v,i)=>v!==p.rows.reduce((sum,r)=>sum+r.vals[i],0)))throw Error('Player rows do not reconcile with the '+part+' total. Check the source.')
+    if(!p.rows.length||new Set(p.rows.map(r=>r.id)).size!==p.rows.length||p.totals.length!==n||p.totals.some(v=>!Number.isInteger(v)||v<0)||p.rows.some(r=>r.vals.length!==n))throw Error('Invalid or incomplete '+part+' table. Check the source.')
+    const sums=p.totals.map((_,i)=>p.rows.reduce((sum,r)=>sum+r.vals[i],0))
+    if(p.totals.some((v,i)=>v!==sums[i])){
+     // Retain the readable player rows and their calculated totals, but
+     // report the original printed totals and require explicit approval.
+     totalDiscrepancies.push(gridTitle[part]+': printed '+p.totals.join(' / ')+', player rows '+sums.join(' / ')+'.')
+     p.totals=sums
+    }
     part='';continue}
   }
   if(/^(WPV |Blocks |2PPR |3rd Set Record )/i.test(l))extra[l.split(' ')[0]]=l
@@ -1413,7 +1473,8 @@ function readTeam(text,form,draw){
   if(!pair){notes.push(name+' needs two scores, team first.');continue}
   score(g,+a[3],opp,pair[1],pair[2])
  }
- return {stats:parts.attack?{parts,extra}:null,scores,notes}
+ if(totalDiscrepancies.length)extra['Source total discrepancy']='Printed summary totals differ from the sum of player rows. '+totalDiscrepancies.join(' ')+' Team totals are calculated from player rows and any reviewed choices.'
+ return {stats:parts.attack?{parts,extra}:null,scores,notes,totalDiscrepancies}
 }
 function playerRows(stats){
  let people=new Map()
@@ -1682,7 +1743,7 @@ function dropSet(i){if(confirm('Remove this set from the report?')){rows.splice(
 function init(){refreshRot();
  $('tournament').value=selected;$('clubs').innerHTML=event().matches.map(m=>'<option value="'+esc(m.name)+'"></option>').join('');$('paste').value='';$('acceptRows').hidden=true;$('msg').textContent='';$('importStatus').textContent='';renderFiles();newSet();showRows()
 }
-function resetData(){if($('decisions').open)closeDesk();desk=null;rotations=[];draft={};renderDraft();$('manual').open=false;$('matchHint').textContent='Check the selected tournament.';$('progress').textContent='';revision++;session=crypto.randomUUID().slice(0,8);stats=null;notices=[];$('storage').textContent=folder?'Auto-save enabled in '+folder.name:'Choose an auto-save folder or download a ZIP.';rows=[];docs=[];idx=-1;dirty=false;$('report').replaceChildren();init()}
+function resetData(){if($('decisions').open)closeDesk();desk=null;rotations=[];draft={};renderDraft();$('manual').open=false;$('matchHint').textContent='Check the selected tournament.';$('progress').textContent='';revision++;session=crypto.randomUUID().slice(0,8);stats=null;summaryIdentity=null;notices=[];$('storage').textContent=folder?'Auto-save enabled in '+folder.name:'Choose an auto-save folder or download a ZIP.';rows=[];docs=[];idx=-1;dirty=false;$('report').replaceChildren();init()}
 function validFile(x){return typeof x?.name==='string'&&typeof x.id==='string'&&typeof x.data==='string'&&/^data:(image\/(jpeg|png|webp|heic|heif|avif)|application\/pdf);base64,/.test(x.data)&&!/[\s"'<>]/.test(x.data)}
 function fileRead(f){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Unable to read file'));reader.readAsDataURL(f)})}
 $('tournament').innerHTML=Array.from(season.entries()).sort((a,b)=>a[1].event[0].localeCompare(b[1].event[0])).map(([i,d])=>'<option value="'+i+'">'+esc(d.event[0]+' · '+d.event[2])+'</option>').join('')
@@ -1691,7 +1752,7 @@ $('schema').textContent=fields.join('\t')
 $('game').onchange=()=>{$('opp').value=rows.find(r=>r.game===+$('game').value)?.opp||op(+$('game').value)}
 $('tournament').onchange=e=>{if((rows.length||docs.length||rotations.length||stats||dirty)&&!confirm('Switch tournaments? Save a private file first to keep the current work.')){e.target.value=selected;return}selected=+e.target.value;resetData();location.hash=selected}
 $('clear').onclick=()=>{if(confirm('Clear all sheets, sets and analysis from this tab? Files on your device will be unchanged.'))resetData()}
-let stats=null,notices=[],folder=null,queue=Promise.resolve(),pdfReady,revision=0
+let stats=null,summaryIdentity=null,notices=[],folder=null,queue=Promise.resolve(),pdfReady,revision=0
 const rawBytes=s=>Uint8Array.from(atob(s.split(',').pop()),c=>c.charCodeAt(0))
 async function openPDF(bytes){
  if(!pdfReady)pdfReady=(async()=>{
@@ -1728,9 +1789,16 @@ async function parsePDF(item,draw){
 }
 function integrate(res,item){
  let warnings=[...res.notes],count=0,loaded=false
- if(res.stats){playerRows(res.stats)
- if(stats&&JSON.stringify(typedStats(stats).parts)!==JSON.stringify(res.stats.parts)&&!confirm('Replace tournament totals with the new summary? The originals will remain in this folder.'))warnings.push('Summary skipped. Previous totals retained.')
- else{stats={...res.stats,id:item.id};loaded=true}}
+ if(res.stats){
+ const people=playerRows(res.stats),discrepancies=res.totalDiscrepancies||[]
+ // Keep the roster available even if the reviewer declines the counts.
+ summaryIdentity={file:item.id,names:people.map(r=>[r.id,r.name])}
+ const approved=!discrepancies.length||confirm('Printed summary totals do not match the player rows:\n\n'+discrepancies.join('\n')+'\n\nUse the readable player rows (with totals recalculated from those rows) for review? Cancel keeps the roster and scores but does not import these counts.')
+ if(discrepancies.length)warnings.push('Check source totals · '+discrepancies.join(' '))
+ if(!approved)warnings.push('Summary counts skipped. Player identities remain available for matching.')
+ else if(stats&&JSON.stringify(typedStats(stats).parts)!==JSON.stringify(res.stats.parts)&&!confirm('Replace tournament totals with the new summary? The originals will remain in this folder.'))warnings.push('Summary skipped. Previous totals retained.')
+ else{stats={...res.stats,id:item.id};loaded=true}
+ }
  for(let r of res.scores){
  let old=rows.find(x=>key(x)===key(r))
  if(old&&old.opp!==r.opp){warnings.push('Game '+r.game+', set '+r.set+' has a different opponent. Verify the game before combining scores.');continue}
@@ -1741,7 +1809,7 @@ function integrate(res,item){
  }
  if(!old){if(!r.posted)r.sources=['','',item.id];delete r.posted;delete r.reported;rows.push(r);count++}
  }
- return [loaded?playerRows(stats).length+' players · team totals reconciled':'',res.scores.length?count+' new sets':'',...warnings].filter(Boolean).join(' · ')||'Original attached for review only. No readable summary or filled scores. Enter handwritten results below.'
+ return [loaded?playerRows(stats).length+' players · '+(res.totalDiscrepancies?.length?'using row-calculated totals; check printed discrepancy':'team totals reconciled'):'',res.scores.length?count+' new sets':'',...warnings].filter(Boolean).join(' · ')||'Original attached for review only. No readable summary or filled scores. Enter handwritten results below.'
 }
 function preview(){
  showScans()
@@ -2139,7 +2207,7 @@ async function openArchive(f,shared=null,scan=0){try{
  if((dirty||docs.length||rows.length||stats||rotations.length||Object.keys(draft).length)&&!confirm('Replace the work in this tab with the saved review? Unsaved edits will be lost.'))return
  revision++
  session=crypto.randomUUID().slice(0,8)
- rotations=v.rotations||[];stats=v.stats||null;notices=Array.isArray(v.notices)?v.notices.map(String):[]
+ rotations=v.rotations||[];stats=v.stats||null;summaryIdentity=null;notices=Array.isArray(v.notices)?v.notices.map(String):[]
  draft={};renderDraft();selected=v.selected;location.hash=String(selected)
  rows=v.rows;docs=v.docs;idx=docs.length-1;dirty=false
  $('report').replaceChildren();$('manual').open=false;$('original').open=false
