@@ -276,7 +276,7 @@ body:has(#decisions[open]){overflow:hidden}
 </details>
 <div class="journey">
 <section class="stage"><h2><span>1</span>Add your sheets</h2>
-<div id="readerStatus" class="noprint"><b>Tally 9</b><span id="readerInfo" role="status">Ready to scan marked sheets</span><a id="freshScan" hidden href="https://hnfdevs.github.io/13adidas/review.html?v=tally-9" target="_blank" rel="noopener noreferrer">Fresh scan in a new tab ↗</a></div>
+<div id="readerStatus" class="noprint"><b>Tally 9.1</b><span id="readerInfo" role="status">Ready to scan marked sheets</span><a id="freshScan" hidden href="https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1" target="_blank" rel="noopener noreferrer">Fresh scan in a new tab ↗</a></div>
 <div id="sheetLabels"></div>
 <label id="drop" for="add"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></svg><strong>Choose PDF or photo</strong><small>Tap to browse, drop sheets here, or select a saved Review.json</small><input id="add" type="file" multiple aria-label="Choose PDF, photo or saved review"></label>
 <p id="progress" role="status"></p><p class="compact">Choose the original multi-page packet with marked serve, receive and attack grids, or a completed StatsSummary PDF. Add both for comparison. PNG, JPEG, WebP and browser-supported HEIC, HEIF and AVIF are welcome. You can paste a screenshot. Verify marked counts and enter missing handwritten scores.</p>
@@ -677,12 +677,13 @@ function paperGrid(canvas){
    const coverage=!A&&c<28?a.reduce((sum,p)=>sum+Math.max(0,Math.min(1,(204-p)/120)),0)/a.length:undefined
    const stroke=A||c>=28?gridStroke(a):undefined
    // A slash reaches the white space outside the printed number.
-   let corners=0
+   let lowerLeft=0,upperRight=0
    if(A)for(let y=0;y<20;y++)for(let x=0;x<20;x++){
-    if((x<=7&&y>=12&&(x<=2||y>=17))||(x>=12&&y<=7&&(x>=17||y<=2)))
-     corners+=Math.max(0,Math.min(1,(224-a[y*20+x])/124))
+    const weight=Math.max(0,Math.min(1,(224-a[y*20+x])/124))
+    if(x<=7&&y>=12&&(x<=2||y>=17))lowerLeft+=weight
+    if(x>=12&&y<=7&&(x>=17||y<=2))upperRight+=weight
    }
-   points.push({c,j,i,stroke,corners,m:Math.round(m),line,ends:left+right,both:Math.min(left,right),offset,coverage})
+   points.push({c,j,i,stroke,corners:lowerLeft+upperRight,tip:Math.min(lowerLeft,upperRight),m:Math.round(m),line,ends:left+right,both:Math.min(left,right),offset,coverage})
   })
  }
  const labels=Array.from({length:11},(_,i)=>{
@@ -731,7 +732,10 @@ function estimateMarks(pp,attack){
     // support from an adjacent, independently detected stroke.
     const near=strong[i-1]||strong[i+1]
     const faint=near&&v.corners>=5&&v.ends>=8&&v.stroke>=.5&&(v.both>=3||v.stroke>=.64)
-    if(strong[i]||faint){
+    // An isolated digit or grid edge can darken one corner. Require
+    // visible ink at both tips before counting a standalone slash.
+    const isolated=strong[i]&&v.line>=26&&v.both>=4&&v.tip>=2
+    if(isolated||near&&strong[i]||faint){
      if(number!==marked.length+1)check=true
      marked.push(number)
     }
@@ -982,7 +986,7 @@ function subject(d){
 function openDesk(){
  if(!desk||savingShared||$('add').disabled)return
  $('decEvent').textContent=event().event[2]
- $('decReader').textContent=markDraft()?'Tally 9 · '+readerInfo():restoredReview?'Saved review · Original sheets were not rescanned.':''
+ $('decReader').textContent=markDraft()?'Tally 9.1 · '+readerInfo():restoredReview?'Saved review · Original sheets were not rescanned.':''
  const dialog=$('decisions')
  if(!dialog.open)dialog.showModal()
  paintDesk(true)
