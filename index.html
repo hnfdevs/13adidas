@@ -320,7 +320,7 @@ function linksPage(){
  ['TM2Sign','https://tm2sign.com/app/events','Find upcoming events and published draws','FolderClosed']])+'</div></div></div>'
 }
 function updates(cls='btn'){return link('Team page',teamURL,'ExternalLink',cls)+link('Check GroupMe updates',groupChat,'ExternalLink',cls)}
-function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-coach#'+i,'ChartNoAxesColumn',cls)}
+function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-team-save#'+i,'ChartNoAxesColumn',cls)}
 // HOA 695, Girls 13 Select. Place, wins, losses, ties, sets won, sets played, sets within three.
 const classicStats={
  G13GALAX2HA:[1,5,0,0,10,10,0],G13TMDYN4HA:[2,3,1,2,8,12,4],G13TMDYN5HA:[3,3,1,0,6,8,1],
@@ -652,22 +652,24 @@ function refreshStatistics(){
  fetch(reportsOrigin+'/api/report-events',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7500)})
  .then(response=>{if(!response.ok)throw Error();return response.json()})
  .then(({available})=>{
-  if(!Array.isArray(available))return
+  if(!Array.isArray(available))throw Error()
   availableReports=new Set(available.filter(i=>Number.isInteger(i)&&events[i]))
   document.querySelectorAll('#rows [data-report]').forEach(link=>{
    link.hidden=!availableReports.has(Number(link.dataset.report))
   })
   const button=$('statsTab')
   if(button)button.hidden=tab!=='Statistics'&&!availableReports.has(eid)
+  if(tab==='Statistics')showReportAvailability(eid,availableReports.has(eid))
  }).catch(()=>{
   const button=$('statsTab')
   if(button&&games(eid).some(g=>g.sets?.length))button.hidden=false
+  if(tab==='Statistics')showReportAvailability(eid,null)
  }).finally(()=>{checkingReports=false})
 }
 window.addEventListener('focus',refreshStatistics)
 document.addEventListener('visibilitychange',refreshStatistics)
 window.addEventListener('pageshow',refreshStatistics)
-setInterval(()=>{if($('rows')||$('statsTab')?.hidden)refreshStatistics()},60000)
+setInterval(()=>{if($('rows')||$('statsStatus')||$('statsTab')?.hidden)refreshStatistics()},60000)
 window.addEventListener('message',e=>{
  const frame=$('statisticsFrame')
  if(!frame||e.origin!==reportsOrigin||e.source!==frame.contentWindow||e.data?.kind!=='13A-statistics-height')return
@@ -676,7 +678,28 @@ window.addEventListener('message',e=>{
  frame.style.height=Math.min(48000,Math.max(190,height))+'px'
  $('statsLoading').hidden=true
 })
+function showReportAvailability(i,available){
+ const status=$('statsStatus'),container=$('teamReportViewer')
+ if(!status||!container||Number(container.dataset.event)!==i)return
+ if(available===false){
+  if(!container.querySelector('iframe')){
+   status.innerHTML='<b>No team report saved yet.</b> Finish the submission with <b>Analyze &amp; save</b> on the private team page. '+ '<a class="link" href="'+reportsOrigin+'/?team=1#'+i+'" target="_blank" rel="noopener noreferrer">Open Team submissions ↗</a>'
+  }else status.textContent='This tournament is no longer listed. Check again before using the report.'
+  return
+ }
+ status.textContent=available?'A report is available. Open the private viewer to check the latest report.':'Could not check for a saved report. Try the private viewer or check again.'
+ if(!container.querySelector('iframe'))container.innerHTML=privateReportFrame(i)
+}
 function statisticsPanel(i){
+ return '<div class="card"><div class="flex between wrapIt"><p id="statsStatus" role="status">Checking for a saved team report…</p><button class="btn" type="button" onclick="checkTeamReport()">Check again</button></div></div><div id="teamReportViewer" data-event="'+i+'"></div>'
+}
+function checkTeamReport(){
+ if(checkingReports)return
+ $('teamReportViewer').replaceChildren()
+ $('statsStatus').textContent='Checking for a saved team report…'
+ refreshStatistics()
+}
+function privateReportFrame(i){
  const url=reportsOrigin+'/statistics?event='+i
  return '<div class="statsViewer"><p id="statsLoading" role="status">Opening the private report viewer…</p><iframe id="statisticsFrame" title="Statistics for '+esc(events[i][2])+'" referrerpolicy="no-referrer" src="'+url+'"></iframe><p class="muted">Trouble viewing the report? <a href="'+url+'" target="_blank" rel="noopener noreferrer">Open statistics in a new window ↗</a></p></div>'
 }
@@ -999,7 +1022,7 @@ const tourSteps=[
  ['Tournaments','.layout > section','Find a tournament','Search by tournament or venue, or filter by division. Open a folder for that event. Choose <b>Sync calendar</b> to follow all 14 dates in Apple or Google Calendar.','FolderClosed'],
  ['Tournaments','aside .card','Check when we work and play','Look for <b>Ref</b> before the first game. That’s when our team officiates. <b>Play</b> is our match and <b>Off</b> is a break. Check the official event link for changes.','Volleyball'],
  ['Forms','.card','Preview forms','Use <b>Preview</b> for the fillable score sheet or <b>Stats sheet</b> for attacking, serve &amp; pass or points &amp; side-outs. Choose one copy per match and preview the sheets before downloading. Write in the match details at the court.','FileDown'],
- ['Forms','.card','Review stats after play','Choose <b>Upload &amp; analyze</b> in a tournament folder. Add the marked sheets and StatsSummary together. Check the counts and choose <b>Analyze</b>. To share the finished review, follow <b>Submit this report to the team</b>. The <b>Statistics</b> tab beside Tournament Details shows the latest report with the team report password. Originals stay in the owner’s archive.','ChartNoAxesColumn'],
+ ['Forms','.card','Review stats after play','Choose <b>Upload &amp; analyze</b> in a tournament folder. Add the marked sheets and StatsSummary together. Check the counts and choose <b>Analyze</b>. To share the finished review, choose <b>Prepare team submission</b>. Download the reviewed JSON, select it in Team submissions and choose <b>Analyze &amp; save</b>. The <b>Statistics</b> tab beside Tournament Details shows the latest report with the team report password. Originals stay in the owner’s archive.','ChartNoAxesColumn'],
  ['Home','header','Share with another family','Open <b>Links</b> for the official team page, GroupMe and tournament resources. Use <b>Share</b> to copy the link or show a QR code. Replay with <b>Tour</b>.','Share2']
 ]
 function positionGuide(){
@@ -1039,7 +1062,7 @@ function tourShow(i){
  if(i===3||i===4){
  const card=document.querySelector('[data-folder="'+tourEvent+'"]')
  focusArea=(i===4?card?.querySelector('.line:last-child'):card)||focusArea
- if(i===4)body+='<br><a class="statsJump" href="https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-coach&amp;tour=1#'+tourEvent+'" target="_blank" rel="noopener noreferrer">Open the stats tour ↗</a>'
+ if(i===4)body+='<br><a class="statsJump" href="https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-team-save&amp;tour=1#'+tourEvent+'" target="_blank" rel="noopener noreferrer">Open the stats tour ↗</a>'
  }
  guide.innerHTML='<div class="flex between"><div class="flex tourCount">'+icon(symbol)+' STEP '+(i+1)+' OF '+tourSteps.length+'</div><button id="skipTour" onclick="tourEnd()">Skip tour</button></div><h2 id="tourTitle">'+title+'</h2><p id="tourBody">'+body+'</p><div class="flex between"><div class="dots" aria-hidden="true">'+tourSteps.map((_,n)=>'<i class="'+(n===i?'now':'')+'"></i>').join('')+'</div><div class="flex">'+(i?'<button class="btn" onclick="tourShow(step-1)">Back</button>':'')+'<button id="forward" class="btn gold" onclick="tourShow(step+1)">'+(i===tourSteps.length-1?'Finish':'Next '+icon('ChevronRight'))+'</button></div></div>'
  if(!guide.open)guide.showModal()
