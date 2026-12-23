@@ -242,7 +242,11 @@ body:has(#decisions[open]){overflow:hidden}
 <div class="row gNav"><button id="guideBack">Back</button><button class="primary" id="guideNext">Next</button></div>
 </dialog><main><a class="hubReturn noprint" href="https://hnfdevs.github.io/13adidas/" target="_blank" rel="noopener noreferrer" aria-label="Back to Team Hub (opens in a new tab)" title="Open Team Hub in a new tab"><span aria-hidden="true">←</span> Back to Team Hub <span aria-hidden="true">↗</span></a>
 <div class="row intro"><h1>Post-game review</h1><button class="dark" id="showGuide" aria-haspopup="dialog">Stats tour</button></div>
-<p>Add a completed PDF or photo, or open a saved review. To compare counts by jersey, select the marked sheets and their StatsSummary PDF together. Analysis runs on this device.</p>
+<p>Choose the marked sheets and StatsSummary PDF together to match names, jerseys and counts. If the printed totals differ, you can still use the names and numbers. Analysis runs on this device.</p>
+<details class="noprint" id="teamTransfer">
+<summary>Team submissions <small>Optional</small></summary>
+<p>Review both PDFs here first. After analysis, choose <b>Preview JSON</b> and download the private file. Open <a id="submitReview" href="https://dynasty-13-reviews.bretthuser.workers.dev/?team=1" target="_blank" rel="noopener noreferrer">Team submissions ↗</a>, select that JSON file instead of the PDFs, and choose <b>Analyze &amp; save</b> to submit. The file includes original sheets and player stats. Keep it private.</p><button type="button" id="teamPreview">Preview JSON</button>
+</details>
 <details class="noprint" id="sharedReviews">
 <summary>Shared reviews <small id="shareBadge">Off</small></summary>
 <p>Use a dedicated folder synced to both laptops through OneDrive, Google Drive or Dropbox. Restrict it to the coach and team reviewer. Anyone with access can read the sheets and player stats. The site cannot check folder permissions or sync status.</p>
@@ -1274,7 +1278,10 @@ function matchDraftPlayers(){
    if(!label||label.edited){claim(e,row.id);continue}
    label.conflict=false;label.corrected=false
    row.id=label.id||'';row.name=label.name||rosterName(row.id)
-   if(!entries.length)continue
+   if(!entries.length){
+    if(!row.id||evidence.some(other=>other!==e&&other.label?.id===row.id))label.conflict=true
+    continue
+   }
    const byNumber=entries.find(x=>x.id===label.id)
    const byName=exact.length===1?exact[0]:exact.find(x=>x.id===label.id)
    if(byName){
@@ -1367,7 +1374,7 @@ function renderDraft(){
  }).join('')+'<div class="controls"><button class="primary" id="acceptGrid">Confirm image stats</button><button id="discardGrid">Discard reading</button></div><p id="gridState" role="status"></p>'
  if(markDraft()){
  box.querySelector('h3').textContent='Verify the marked grids'
- box.querySelector('p').textContent='Player identities are matched to your imported summary or private roster when the label evidence agrees. Check flagged identities and corrected labels against the printed label. Serving and passing share a row. Hitting may use a different order. Correct any misread labels, cross-outs and faint marks. Attempts include successful and unsuccessful plays. Pass points are the sum of the 0–3 grades. Totals are calculated from the rows.'
+ box.querySelector('p').textContent=markDraft()&&!identityReference().names.size?'Scan only. Add the matching StatsSummary PDF or a private team labels file to correct names and jersey numbers. Verify printed labels before accepting counts.':'Player identities are matched to your imported summary or private roster when the label evidence agrees. Check flagged identities and corrected labels against the printed label. Serving and passing share a row. Hitting may use a different order. Correct any misread labels, cross-outs and faint marks. Attempts include successful and unsuccessful plays. Pass points are the sum of the 0–3 grades. Totals are calculated from the rows.'
  box.querySelector('p').insertAdjacentHTML('afterend','<div id="crosscheck"></div>')
  $('acceptGrid').textContent='Use reviewed grid counts'
  $('acceptGrid').insertAdjacentHTML('beforebegin','<button type="button" class="primary" id="gridReview" hidden>Review side by side</button>')
@@ -1740,7 +1747,8 @@ function newSet(game=1,set=1){
 }
 function loadSet(i){$('manual').open=true;let r=rows[i];newSet(r.game,r.set);edit=key(r);for(let k of [...fields,'opp'])$(k).value=r[k]??'';for(let j of [0,1,2])$('source'+j).value=r.sources?.[j]||$('source'+j).value;$('record').textContent='Save changes';$('entry').scrollIntoView()}
 function dropSet(i){if(confirm('Remove this set from the report?')){rows.splice(i,1);showRows();persist();newSet()}}
-function init(){refreshRot();
+$('teamPreview').onclick=()=>{if(!analysisRecord){$('analyze').scrollIntoView({block:'center'});$('analyze').focus({preventScroll:true});$('msg').textContent='Finish your review and select Analyze before sharing.';return}$('save').click()}
+function init(){$('submitReview').hash=String(selected);refreshRot();
  $('tournament').value=selected;$('clubs').innerHTML=event().matches.map(m=>'<option value="'+esc(m.name)+'"></option>').join('');$('paste').value='';$('acceptRows').hidden=true;$('msg').textContent='';$('importStatus').textContent='';renderFiles();newSet();showRows()
 }
 function resetData(){if($('decisions').open)closeDesk();desk=null;rotations=[];draft={};renderDraft();$('manual').open=false;$('matchHint').textContent='Check the selected tournament.';$('progress').textContent='';revision++;session=crypto.randomUUID().slice(0,8);stats=null;summaryIdentity=null;notices=[];$('storage').textContent=folder?'Auto-save enabled in '+folder.name:'Choose an auto-save folder or download a ZIP.';rows=[];docs=[];idx=-1;dirty=false;$('report').replaceChildren();init()}
@@ -2069,7 +2077,7 @@ function assignSheets(){
  }
 }
 function useTournament(i){
- selected=i;$('tournament').value=String(i);location.hash=String(i)
+ selected=i;$('submitReview').hash=String(selected);$('tournament').value=String(i);location.hash=String(i)
  $('clubs').innerHTML=event().matches.map(m=>'<option value="'+esc(m.name)+'"></option>').join('')
  $('opp').value=op(+$('game').value||1)
 }
@@ -2269,6 +2277,8 @@ $('report').insertAdjacentHTML('afterbegin',top)
 }
 function finishReport(reopening){
  $('saveReport').onclick=exportFolder
+ $('saveReport').parentElement.insertAdjacentHTML('beforeend','<button type="button" id="reviewExport">Submit this report to the team…</button>')
+ $('reviewExport').onclick=()=>{const panel=$('teamTransfer');panel.open=true;panel.scrollIntoView({block:'center'});$('teamPreview').focus({preventScroll:true})}
  $('report').hidden=false
  if(reopening)return
  clearSavedSummary()
