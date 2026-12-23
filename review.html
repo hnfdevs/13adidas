@@ -276,7 +276,7 @@ body:has(#decisions[open]){overflow:hidden}
 </details>
 <div class="journey">
 <section class="stage"><h2><span>1</span>Add your sheets</h2>
-<div id="readerStatus" class="noprint"><b>Tally 7</b><span id="readerInfo" role="status">Ready to scan marked sheets</span><a id="freshScan" hidden href="https://hnfdevs.github.io/13adidas/review.html?v=tally-7" target="_blank" rel="noopener noreferrer">Fresh scan in a new tab ↗</a></div>
+<div id="readerStatus" class="noprint"><b>Tally 8</b><span id="readerInfo" role="status">Ready to scan marked sheets</span><a id="freshScan" hidden href="https://hnfdevs.github.io/13adidas/review.html?v=tally-8" target="_blank" rel="noopener noreferrer">Fresh scan in a new tab ↗</a></div>
 <div id="sheetLabels"></div>
 <label id="drop" for="add"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></svg><strong>Choose PDF or photo</strong><small>Tap to browse, drop sheets here, or select a saved Review.json</small><input id="add" type="file" multiple aria-label="Choose PDF, photo or saved review"></label>
 <p id="progress" role="status"></p><p class="compact">Choose the original multi-page packet with marked serve, receive and attack grids, or a completed StatsSummary PDF. Add both for comparison. PNG, JPEG, WebP and browser-supported HEIC, HEIF and AVIF are welcome. You can paste a screenshot. Verify marked counts and enter missing handwritten scores.</p>
@@ -583,6 +583,23 @@ function readPlayerLabel(px,w,h,center,top,height,width){
  const word=name.error<=.53&&/^[A-Z][a-z]+$/.test(name.text)?name.text:''
  return {id,name:word,votes:name.votes,nerr:number.error,err:name.error}
 }
+function passStroke(a){
+ // Test for a connected diagonal through the printed digit.
+ let best=0
+ for(let slope of [.55,.8,1,1.25,1.5])for(let dx=-5;dx<=5;dx++){
+  let s=0,n=0
+  for(let y=1;y<=18;y++){
+   const x=Math.round(9.5+dx+(9.5-y)*slope)
+   if(x<1||x>18)continue
+   let k=20*y+x
+   let weight=(y<=5||y>=14)?1.5:1
+   n+=weight
+   s+=weight*Math.min(1,Math.max(0,(210-Math.min(a[k-1],a[k],a[k+1]))/110))
+  }
+  if(n>=14)best=Math.max(best,s/Math.max(21,n))
+ }
+ return best
+}
 function paperGrid(canvas){
  let w=canvas.width,h=canvas.height
  if(w<640||h<.95*w)return null
@@ -658,7 +675,8 @@ function paperGrid(canvas){
    }
    // Normalize pixel darkness for the serving run check, independent of OCR.
    const coverage=!A&&c<28?a.reduce((sum,p)=>sum+Math.max(0,Math.min(1,(204-p)/120)),0)/a.length:undefined
-   points.push({c,j,i,m:Math.round(m),line,ends:left+right,both:Math.min(left,right),offset,coverage})
+   const stroke=!A&&c>=28?passStroke(a):undefined
+   points.push({c,j,i,stroke,m:Math.round(m),line,ends:left+right,both:Math.min(left,right),offset,coverage})
   })
  }
  const labels=Array.from({length:11},(_,i)=>{
@@ -713,6 +731,27 @@ function estimateMarks(pp,attack){
   const live=sequence(0,15),kills=sequence(15,27),errors=sequence(27,34)
   return {attack:[live+kills+errors,kills,errors],check}
  }
+ function passCount(l,r){
+  const cells=pp.filter(v=>v.c>=l&&v.c<r).sort((a,b)=>a.j-b.j||a.c-b.c)
+  // Separate actual diagonals from printed row counters (4, 8, 0).
+  // A lone mark away from the start needs stronger evidence.
+  const clear=cells.map(v=>v.m>=45&&v.line>=42&&v.ends>=20||
+   v.stroke>=.91&&v.line>=28||v.line>=39&&v.ends>=18&&v.both>=8&&v.stroke>=.65)
+  const likely=cells.map((v,i)=>clear[i]||v.stroke>=.62&&v.line>=32&&v.ends>=14&&
+   (v.both>=5||v.offset>=24)||v.line>=32&&v.offset>=28&&v.stroke>=.65)
+  const hits=cells.map((v,i)=>{
+   const neighbor=likely[i-1]||likely[i+1]
+   if(!i&&clear[i])return true
+   if(likely[i]&&neighbor&&(clear[i]||clear[i-1]||clear[i+1]))return true
+   // Only admit a shifted or faint stroke inside an otherwise marked
+   // sequence with supporting ink. Do not extend a grade into blank cells.
+   if((likely[i-1]&&likely[i+1]||!i&&likely[1]&&likely[2])&&
+      v.stroke>=.5&&v.offset>=20&&v.line>=16)return true
+   return v.m>=55&&v.line>=50&&v.both>=8||v.stroke>=.91&&v.line>=36
+  })
+  if(hits.some((hit,i)=>hit!==clear[i]||!hit&&cells[i].m>=32))check=true
+  return hits.filter(Boolean).length
+ }
  const inferred=[]
  function count(l,r){
   const cells=pp.filter(v=>v.c>=l&&v.c<r)
@@ -721,9 +760,8 @@ function estimateMarks(pp,attack){
    const through=v.ends>=14&&v.both>=3
    const strong=v.m>=36&&(v.ends==null||through||v.m>=50)
    const weak=through&&v.m>=23&&(neighbor(v.c-1)||neighbor(v.c+1))
-   const shifted=l>=28&&v.offset>=26&&neighbor(v.c+1)&&neighbor(v.c+2)
-   if(!strong&&(weak||shifted||v.m>=30))check=true
-   return {v,hit:strong||weak||shifted,strong}
+   if(!strong&&(weak||v.m>=30))check=true
+   return {v,hit:strong||weak,strong}
   })
   // Only the three serve blocks start with a printed tally 1. Pass
   // grades are independent observations, even in the 1-point block.
@@ -792,8 +830,8 @@ function estimateMarks(pp,attack){
  const live=count(0,10),aces=count(10,20),errors=count(20,28)
  const serveCheck=check
  check=false
- const p=[count(28,30),count(30,34),count(34,42),count(42,52)]
- return {serve:[live+aces+errors,aces,errors],pass:[p.reduce((s,v)=>s+v,0),p.reduce((s,v,j)=>s+v*j,0)],inferred,serveCheck,passCheck:check}
+ const p=[passCount(28,30),passCount(30,34),passCount(34,42),passCount(42,52)]
+ return {grades:p,serve:[live+aces+errors,aces,errors],pass:[p.reduce((s,v)=>s+v,0),p.reduce((s,v,j)=>s+v*j,0)],inferred,serveCheck,passCheck:check}
 }
 const uncertainRows=new WeakSet()
 function markedTables(scan,page){
@@ -815,6 +853,7 @@ function markedTables(scan,page){
   else{
    label.inferred=marks.inferred
    label.serveScan=marks.serve.slice()
+   label.grades=marks.grades
    add('serve',id,marks.serve,marks.serveCheck)
    add('pass',id,marks.pass,marks.passCheck)
   }
@@ -929,7 +968,7 @@ function subject(d){
 function openDesk(){
  if(!desk||savingShared||$('add').disabled)return
  $('decEvent').textContent=event().event[2]
- $('decReader').textContent=markDraft()?'Tally 7 · '+readerInfo():restoredReview?'Saved review · Original sheets were not rescanned.':''
+ $('decReader').textContent=markDraft()?'Tally 8 · '+readerInfo():restoredReview?'Saved review · Original sheets were not rescanned.':''
  const dialog=$('decisions')
  if(!dialog.open)dialog.showModal()
  paintDesk(true)
@@ -981,6 +1020,7 @@ function reviewCrop(d,group){
   }),1]
   const tilt=Number.isFinite(d.tilt)&&Math.abs(d.tilt)<height*.45?d.tilt:0
   const counts=d.k==='serve'?serveBreakdown(stats.parts.serve.rows.find(r=>r.id===d.id).vals.map((v,i)=>group.find(item=>item.col===i)?.values[0]??v)):null
+  const grades=d.k==='pass'&&Array.isArray(d.grades)&&d.grades.length===4&&d.grades.every(n=>Number.isInteger(n)&&n>=0&&n<=50)?d.grades:null
   const figures=sections.map(([title,cols],i)=>{
    const fig=document.createElement('figure'),caption=document.createElement('figcaption')
    const strip=document.createElement('div'),canvas=document.createElement('canvas')
@@ -996,7 +1036,7 @@ function reviewCrop(d,group){
    ctx.drawImage(image,-image.width*(x+left*width),-top)
    const description=gridTitle[d.k]+' · '+title+' · #'+d.id
    canvas.setAttribute('aria-label',description+' original marks')
-   caption.textContent=counts?title+' · '+counts[i]:title
+   caption.textContent=grades?title+' × '+grades[i]:counts?title+' · '+counts[i]:title
    if(d.k==='serve'&&Array.isArray(d.inferred)&&d.inferred.includes(i)){
     const hint=document.createElement('small')
     hint.textContent='1 inferred'
@@ -1012,9 +1052,28 @@ function reviewCrop(d,group){
    fig.append(caption,strip)
    return fig
   })
+  // Keep overflow notes visible without treating handwriting as grade data.
+  const margin=Math.min(1-x-width,width*5/total)
+  if(d.k==='pass'&&margin>=width/total){
+   const fig=document.createElement('figure'),caption=document.createElement('figcaption')
+   const canvas=document.createElement('canvas'),strip=document.createElement('div')
+   const w=image.width*margin,h=image.height*(height-Math.abs(tilt))
+   canvas.width=Math.max(1,Math.round(w))
+   canvas.height=Math.max(1,Math.round(h))
+   canvas.getContext('2d').drawImage(image,(x+width)*image.width,(y+Math.max(0,tilt))*image.height,w,h,0,0,canvas.width,canvas.height)
+   canvas.setAttribute('aria-label','Original handwritten notes area outside the passing grid')
+   caption.textContent='Margin'
+   fig.style.setProperty('--cols',margin*total/width)
+   strip.className='markStrip'
+   strip.tabIndex=0
+   strip.append(canvas)
+   fig.append(caption,strip)
+   figures.push(fig)
+  }
   crop.replaceChildren(...figures)
   $('decCaption').textContent=gridTitle[d.k]+' marks · #'+d.id+' · Page '+d.page
   $('decMarkHelp').textContent=markHelp[d.k]+(d.k==='serve'&&Array.isArray(d.inferred)&&d.inferred.length?' The first box counts once based on nearby marks. Check where the crossed boxes stop.':'')
+  if(grades)$('decMarkHelp').textContent=passDetail(grades)+'. Check any margin notes separately. Only the boxes count toward the scan.'
   holder.hidden=false
  }
  image.src=picture.url
@@ -1176,7 +1235,7 @@ function typedStats(s){
 function countChoices(grids,comparison){
  return comparison.mismatches.map(({k,row,col,value})=>{
   const {page,file}=grids[k],label=printedLabels.get(row),box=label?.crops?.[k],cuts=label?.cuts?.[k]
-  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file,cuts,tilt:label.tilt?.[k],...(k==='serve'&&label.inferred?.length?{inferred:label.inferred}:{})}:{})}
+  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file,cuts,tilt:label.tilt?.[k],...(k==='serve'&&label.inferred?.length?{inferred:label.inferred}:{}),...(k==='pass'&&label.grades?{grades:label.grades}:{})}:{})}
  })
 }
 function scoreChoices(list){
@@ -1477,7 +1536,14 @@ function matchDraftPlayers(){
   }
  }
 }
+function passDetail(grades){
+ const received=grades.reduce((sum,n)=>sum+n,0)
+ const points=grades.reduce((sum,n,i)=>sum+n*i,0)
+ return 'Scan · '+received+' received · '+grades.map((n,i)=>i+'×'+n).join(' + ')+' = '+points+' points'
+}
 function tallyBadge(k,row){
+ const grades=k==='pass'&&printedLabels.get(row)?.grades
+ if(grades&&grades.some(Boolean))return '<small style="display:block">'+passDetail(grades)+'</small>'+(uncertainRows.has(row)?'<span class="tallyBadge">Check marks</span>':'')
  const label=k==='serve'&&printedLabels.get(row)
  const inferred=label?.inferred
  const detail=label?.serveScan?.[0]?'<small style="display:block">Scan · '+serveBreakdown(label.serveScan).join(' + ')+' = '+label.serveScan[0]+'</small>':''
