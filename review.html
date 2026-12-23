@@ -662,10 +662,13 @@ function paperGrid(canvas){
   crop.width=156;crop.height=96
   crop.getContext('2d').drawImage(canvas,left,top+height*.18,right-left,height*.65,0,0,156,96)
   // Retain normalized row bounds, never an extra copy of a player's image.
+  label.tilt={}
   const bounds=(first,last)=>{
    const x=interp(strips,yp,first),end=interp(strips,yp,last)
    const y=[x,end].map(v=>interp(horizontals,v/w,row))
    const b=[x,end].map(v=>interp(horizontals,v/w,row+nr))
+   // The difference in height between the row's ends belongs to the scan tilt.
+   label.tilt[A?'attack':first===0?'serve':'pass']=(y[1]-y[0]+b[1]-b[0])/(2*h)
    return [x/w,Math.min(...y)/h,(end-x)/w,(Math.max(...b)-Math.min(...y))/h].map(n=>Math.min(1,Math.max(0,n)))
   }
   label.crops=A?{attack:bounds(0,34)}:{serve:bounds(0,28),pass:bounds(29,53)}
@@ -882,15 +885,20 @@ function reviewCrop(d){
    const expected=offset/total,measured=d.cuts?.[i]
    return Number.isFinite(measured)&&Math.abs(measured-expected)<.5/total?measured:expected
   }),1]
+  const tilt=Number.isFinite(d.tilt)&&Math.abs(d.tilt)<height*.45?d.tilt:0
   const figures=sections.map(([title,cols],i)=>{
    const fig=document.createElement('figure'),caption=document.createElement('figcaption')
    const strip=document.createElement('div'),canvas=document.createElement('canvas')
    const left=edges[i],span=edges[i+1]-left
-   const srcW=image.width*width*span,srcH=image.height*height
+   const srcW=image.width*width*span,srcH=image.height*(height-Math.abs(tilt))
    const scale=Math.min(1,2400/srcW,480/srcH)
    canvas.width=Math.max(1,Math.round(srcW*scale))
    canvas.height=Math.max(1,Math.round(srcH*scale))
-   canvas.getContext('2d').drawImage(image,image.width*(x+left*width),image.height*y,srcW,srcH,0,0,canvas.width,canvas.height)
+   const ctx=canvas.getContext('2d')
+   const top=image.height*(y+Math.max(0,-tilt)+tilt*left)
+   // Align the original top and bottom rules to the canvas edges. No change to counts.
+   ctx.setTransform(canvas.width/srcW,-image.height*tilt*span*canvas.height/(srcW*srcH),0,canvas.height/srcH,0,0)
+   ctx.drawImage(image,-image.width*(x+left*width),-top)
    const description=gridTitle[d.k]+' · '+title+' · #'+d.id
    canvas.setAttribute('aria-label',description+' original marks')
    caption.textContent=title
@@ -1067,7 +1075,7 @@ function typedStats(s){
 function countChoices(grids,comparison){
  return comparison.mismatches.map(({k,row,col,value})=>{
   const {page,file}=grids[k],label=printedLabels.get(row),box=label?.crops?.[k],cuts=label?.cuts?.[k]
-  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file,cuts}:{})}
+  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file,cuts,tilt:label.tilt?.[k]}:{})}
  })
 }
 function scoreChoices(list){
