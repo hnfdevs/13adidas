@@ -320,7 +320,7 @@ function linksPage(){
  ['TM2Sign','https://tm2sign.com/app/events','Find upcoming events and published draws','FolderClosed']])+'</div></div></div>'
 }
 function updates(cls='btn'){return link('Team page',teamURL,'ExternalLink',cls)+link('Check GroupMe updates',groupChat,'ExternalLink',cls)}
-function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1#'+i,'ChartNoAxesColumn',cls)}
+function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-matches#'+i,'ChartNoAxesColumn',cls)}
 // HOA 695, Girls 13 Select. Place, wins, losses, ties, sets won, sets played, sets within three.
 const classicStats={
  G13GALAX2HA:[1,5,0,0,10,10,0],G13TMDYN4HA:[2,3,1,2,8,12,4],G13TMDYN5HA:[3,3,1,0,6,8,1],
@@ -1039,7 +1039,7 @@ function tourShow(i){
  if(i===3||i===4){
  const card=document.querySelector('[data-folder="'+tourEvent+'"]')
  focusArea=(i===4?card?.querySelector('.line:last-child'):card)||focusArea
- if(i===4)body+='<br><a class="statsJump" href="https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1&amp;tour=1#'+tourEvent+'" target="_blank" rel="noopener noreferrer">Open the stats tour ↗</a>'
+ if(i===4)body+='<br><a class="statsJump" href="https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-matches&amp;tour=1#'+tourEvent+'" target="_blank" rel="noopener noreferrer">Open the stats tour ↗</a>'
  }
  guide.innerHTML='<div class="flex between"><div class="flex tourCount">'+icon(symbol)+' STEP '+(i+1)+' OF '+tourSteps.length+'</div><button id="skipTour" onclick="tourEnd()">Skip tour</button></div><h2 id="tourTitle">'+title+'</h2><p id="tourBody">'+body+'</p><div class="flex between"><div class="dots" aria-hidden="true">'+tourSteps.map((_,n)=>'<i class="'+(n===i?'now':'')+'"></i>').join('')+'</div><div class="flex">'+(i?'<button class="btn" onclick="tourShow(step-1)">Back</button>':'')+'<button id="forward" class="btn gold" onclick="tourShow(step+1)">'+(i===tourSteps.length-1?'Finish':'Next '+icon('ChevronRight'))+'</button></div></div>'
  if(!guide.open)guide.showModal()
