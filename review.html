@@ -704,25 +704,47 @@ function estimateMarks(pp,attack){
   const live=sequence(0,15),kills=sequence(15,27),errors=sequence(27,34)
   return {attack:[live+kills+errors,kills,errors],check}
  }
+ const inferred=[]
  function count(l,r){
-  let total=0
-  for(const v of pp){
-   if(v.c<l||v.c>=r)continue
-   const neighbor=c=>c>=l&&c<r&&pp.some(p=>p.j===v.j&&p.c===c&&p.m>=39)
+  const cells=pp.filter(v=>v.c>=l&&v.c<r)
+  const read=cells.map(v=>{
+   const neighbor=c=>cells.some(p=>p.j===v.j&&p.c===c&&p.m>=39)
    const through=v.ends>=14&&v.both>=3
    const strong=v.m>=36&&(v.ends==null||through||v.m>=50)
    const weak=through&&v.m>=23&&(neighbor(v.c-1)||neighbor(v.c+1))
    const shifted=l>=28&&v.offset>=26&&neighbor(v.c+1)&&neighbor(v.c+2)
-   if(strong||weak||shifted)total++
    if(!strong&&(weak||shifted||v.m>=30))check=true
+   return {v,hit:strong||weak||shifted,strong}
+  })
+  // Only the three serve blocks start with a printed tally 1. Pass
+  // grades are independent observations, even in the 1-point block.
+  if(l<28){
+   const first=read.find(p=>p.v.j===0&&p.v.c===l)
+   const second=read.find(p=>p.v.j===0&&p.v.c===l+1)
+   const third=read.find(p=>p.v.j===0&&p.v.c===l+2)
+   if(first&&!first.strong&&second?.hit&&third?.hit&&(second.strong||third.strong)){
+    first.hit=true
+    inferred.push(l===0?0:l===10?1:2)
+    check=true
+    // An isolated speck several blanks beyond a run can otherwise
+    // count in place of the skipped 1. Preserve clear pen strokes.
+    const hits=read.filter(p=>p.hit).sort((a,b)=>a.v.j-b.v.j||a.v.c-b.v.c)
+    const slot=p=>p.v.j*(r-l)+p.v.c-l
+    for(let i=3;i<hits.length;i++){
+     const p=hits[i]
+     if(slot(p)-slot(hits[i-1])>=4&&(!hits[i+1]||slot(hits[i+1])-slot(p)>=4)&&p.v.both<11&&p.v.m<65){
+      p.hit=false
+     }
+    }
+   }
   }
-  return total
+  return read.filter(p=>p.hit).length
  }
  const live=count(0,10),aces=count(10,20),errors=count(20,28)
  const serveCheck=check
  check=false
  const p=[count(28,30),count(30,34),count(34,42),count(42,52)]
- return {serve:[live+aces+errors,aces,errors],pass:[p.reduce((s,v)=>s+v,0),p.reduce((s,v,j)=>s+v*j,0)],serveCheck,passCheck:check}
+ return {serve:[live+aces+errors,aces,errors],pass:[p.reduce((s,v)=>s+v,0),p.reduce((s,v,j)=>s+v*j,0)],inferred,serveCheck,passCheck:check}
 }
 const uncertainRows=new WeakSet()
 function markedTables(scan,page){
@@ -742,6 +764,7 @@ function markedTables(scan,page){
   const marks=estimateMarks(pp,A)
   if(A)add('attack',id,marks.attack,marks.check)
   else{
+   label.inferred=marks.inferred
    add('serve',id,marks.serve,marks.serveCheck)
    add('pass',id,marks.pass,marks.passCheck)
   }
@@ -902,6 +925,12 @@ function reviewCrop(d){
    const description=gridTitle[d.k]+' · '+title+' · #'+d.id
    canvas.setAttribute('aria-label',description+' original marks')
    caption.textContent=title
+   if(d.k==='serve'&&Array.isArray(d.inferred)&&d.inferred.includes(i)){
+    const hint=document.createElement('small')
+    hint.textContent='1 inferred'
+    hint.style.cssText='display:inline-block;margin:0 6px;padding:2px 7px;font-size:12px;border-radius:6px;color:#493300;background:#ffe299'
+    caption.append(hint)
+   }
    fig.style.setProperty('--cols',cols)
    strip.className='markStrip'
    strip.tabIndex=0
@@ -913,7 +942,7 @@ function reviewCrop(d){
   })
   crop.replaceChildren(...figures)
   $('decCaption').textContent=gridTitle[d.k]+' marks · #'+d.id+' · Page '+d.page
-  $('decMarkHelp').textContent=markHelp[d.k]
+  $('decMarkHelp').textContent=markHelp[d.k]+(d.k==='serve'&&Array.isArray(d.inferred)&&d.inferred.length?' The estimate counts the first box once when boxes 2 and 3 are crossed.':'')
   holder.hidden=false
  }
  image.src=picture.url
@@ -1075,7 +1104,7 @@ function typedStats(s){
 function countChoices(grids,comparison){
  return comparison.mismatches.map(({k,row,col,value})=>{
   const {page,file}=grids[k],label=printedLabels.get(row),box=label?.crops?.[k],cuts=label?.cuts?.[k]
-  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file,cuts,tilt:label.tilt?.[k]}:{})}
+  return {k,id:row.id,col,values:[row.vals[col],value],pick:null,...(box&&file?{box,page,file,cuts,tilt:label.tilt?.[k],...(k==='serve'&&label.inferred?.length?{inferred:label.inferred}:{})}:{})}
  })
 }
 function scoreChoices(list){
@@ -1376,6 +1405,11 @@ function matchDraftPlayers(){
   }
  }
 }
+function tallyBadge(k,row){
+ const inferred=k==='serve'&&printedLabels.get(row)?.inferred
+ if(inferred?.length)return '<span class="tallyBadge">1 inferred · '+inferred.map(i=>markSections.serve[i][0]).join(', ')+'</span>'
+ return uncertainRows.has(row)?'<span class="tallyBadge">Check marks</span>':''
+}
 function playerCell(k,j,row){
  const label=printedLabels.get(row)
  if(!label)return esc(row.name||'Enter jersey')
@@ -1429,7 +1463,7 @@ function renderDraft(){
  function input(k,j,i,n){return '<input type="number" min="0" max="999" inputmode="numeric" aria-label="'+k+' row '+(j+1)+' '+(i<0?'jersey':heads[k][i])+'" data-part="'+k+'" data-row="'+j+'" data-col="'+i+'" value="'+esc(n??'')+'">'}
  box.innerHTML='<h3>Check the numbers from your images</h3><p>Verify each jersey and count against the original. Load optional private labels to match names by jersey. Confirm the totals before analysis. Enter set scores separately.</p>'+keys.map(k=>{
   let b=draft[k]
-  return '<details open><summary>'+gridTitle[k]+'</summary><div class="table" tabindex="0"><table><thead><tr><th>#</th><th>Player</th>'+heads[k].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map((r,j)=>'<tr><td>'+input(k,j,-1,r.id)+'</td><td>'+playerCell(k,j,r)+(uncertainRows.has(r)?'<span class="tallyBadge">Check marks</span>':'')+'</td>'+r.vals.map((n,i)=>'<td>'+input(k,j,i,n)+'</td>').join('')+'</tr>').join('')+'<tr><th colspan="2">Printed total</th>'+b.totals.map((n,i)=>'<td>'+input(k,-1,i,n)+'</td>').join('')+'</tr></tbody></table></div><p id="diff'+k+'"></p></details>'
+  return '<details open><summary>'+gridTitle[k]+'</summary><div class="table" tabindex="0"><table><thead><tr><th>#</th><th>Player</th>'+heads[k].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map((r,j)=>'<tr><td>'+input(k,j,-1,r.id)+'</td><td>'+playerCell(k,j,r)+tallyBadge(k,r)+'</td>'+r.vals.map((n,i)=>'<td>'+input(k,j,i,n)+'</td>').join('')+'</tr>').join('')+'<tr><th colspan="2">Printed total</th>'+b.totals.map((n,i)=>'<td>'+input(k,-1,i,n)+'</td>').join('')+'</tr></tbody></table></div><p id="diff'+k+'"></p></details>'
  }).join('')+'<div class="controls"><button class="primary" id="acceptGrid">Confirm image stats</button><button id="discardGrid">Discard reading</button></div><p id="gridState" role="status"></p>'
  if(markDraft()){
  box.querySelector('h3').textContent='Verify the marked grids'
