@@ -104,16 +104,16 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dynasty-13tom-27-6@dynasty.local
-DTSTAMP:20261219T165138Z
-LAST-MODIFIED:20261219T165138Z
-SEQUENCE:1
+DTSTAMP:20261224T144733Z
+LAST-MODIFIED:20261224T144733Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270208
 SUMMARY:13 Adidas • Crown Town Clash
 LOCATION:AdventHealth Sports Park at Bluhawk\, Overland Park\, KS
-DESCRIPTION:13 Adidas Tom | 13 Club\nOfficial event page: https://hypenatio
- nvb.com/events/crown-town-clash/\nTeam folder: https://hnfdevs.github.io/1
- 3adidas/#Tournaments/6/Matches
+DESCRIPTION:13 Adidas Tom | 13 Girls\nOfficial event page: https://hypenati
+ onvb.com/events/crown-town-clash/\nTeam folder: https://hnfdevs.github.io/
+ 13adidas/#Tournaments/6/Matches
 URL:https://hypenationvb.com/events/crown-town-clash/
 TRANSP:TRANSPARENT
 END:VEVENT
