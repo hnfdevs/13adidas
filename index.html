@@ -192,6 +192,13 @@ body:has(#modal[open] .scout){overflow:hidden}
 .tournamentTabs{flex-wrap:wrap}
 @media(max-width:550px){.tournamentTabs{gap:5px}.tournamentTabs button{font-size:13px;padding:12px 13px}}
 @media(max-width:390px){.tournamentTabs button{padding-inline:9px;font-size:12px}}
+.aesFile h2{font-size:22px;margin:0 0 8px}
+.aesFile h3{margin:18px 0 8px}
+.aesFile pre{margin:0 0 12px;padding:16px;background:#f4f8fc;border:1px solid #d5e0ee;border-radius:10px;font:14px/1.85 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;color:#102b4c}
+.aesFile pre:focus-visible{outline:2px solid #245d9f}
+.aesFile small{overflow-wrap:anywhere}
+#aesTab{scroll-margin-top:120px}
+@media(max-width:670px){.aesFile pre{font-size:13px;padding:10px}.aesFile .btn{min-height:44px}}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -247,8 +254,8 @@ let toastTimer
 function toast(t){$('toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4300)}
 function dialog(title,content){modal.innerHTML='<div class="flex between"><h2>'+esc(title)+'</h2>'+btn('<span aria-label="Close">×</span>','modal.close()','','icon')+'</div>'+content;modal.showModal()}
 function go(page,i=-1,t='Matches'){query='';filter='All';location.hash=page+(i>=0?'/'+i+'/'+t:'');route()}
-function route(){let [v,i,t]=location.hash.slice(1).split('/');view=['Home','Tournaments','Forms','Results','Links'].includes(v)?v:'Home';eid=/^(?:[0-9]|1[0123])$/.test(i)&&view==='Tournaments'?+i:-1;tab=['Matches','Statistics','Files','Admin'].includes(t)&& (t!=='Admin'||admin)?t:'Matches';modal.close();render();window.scrollTo(0,0);openScoutingLink()
- if(eid>=0&&tab==='Statistics'&&innerWidth<670)$('statsTab').scrollIntoView({block:'start'})
+function route(){let [v,i,t]=location.hash.slice(1).split('/');view=['Home','Tournaments','Forms','Results','Links'].includes(v)?v:'Home';eid=/^(?:[0-9]|1[0123])$/.test(i)&&view==='Tournaments'?+i:-1;tab=['Matches','Statistics','AES','Files','Admin'].includes(t)&& (t!=='Admin'||admin)?t:'Matches';modal.close();render();window.scrollTo(0,0);openScoutingLink()
+ if(eid>=0&&['Statistics','AES'].includes(tab)&&innerWidth<670)$(tab==='AES'?'aesTab':'statsTab').scrollIntoView({block:'start'})
 }
 const logo='<img class="logo" width="44" height="44" style="object-fit:contain;flex-shrink:0;border-radius:20%" alt="Viper Volleyball" src="./viper-192.png">'
 // Overall girls 13U national positions, verified by USAV code for 2026–27.
@@ -703,19 +710,87 @@ function privateReportFrame(i){
  const url=reportsOrigin+'/statistics?event='+i
  return '<div class="statsViewer"><p id="statsLoading" role="status">Opening the private report viewer…</p><iframe id="statisticsFrame" title="Statistics for '+esc(events[i][2])+'" referrerpolicy="no-referrer" src="'+url+'"></iframe><p class="muted">Trouble viewing the report? <a href="'+url+'" target="_blank" rel="noopener noreferrer">Open statistics in a new window ↗</a></p></div>'
 }
+// Only use shared schedule results so everyone sees the same AES file.
+const aesHeader='OPPOSING TEAM NAME,OPPOSING TEAM CODE,EVENT NAME,EVENT DATE,OUTCOME,SCORE 1,SCORE 2,SCORE 3,SCORE 4,SCORE 5'
+const aesCode=value=>String(value||'').trim().toUpperCase().replace(/-[PS]$/,'')
+function aesName(value){
+ return String(value||'').replace(/\bVolleyball(\s+Club)?\b|\bVBC\b/gi,'').replace(/\bG(?=\d\d-)/gi,'').replace(/\s+/g,' ').trim()
+}
+function aesFile(d){
+ const [start,days,title]=d.event
+ // Retain the labels used in the December review copy. Scores always come from the draw.
+ const showcase=start==='2026-12-20'&&title==='HF Showcase KCK December Classic'
+ const event=d.aesName||(showcase?'HF Showcase KCK':title)
+ const filename=title.replace(/[\\/]/g,'-')+'_'+start+'_Dynasty 13 Adidas Tom.csv'
+ const rows=[],issues=[],names=new Map(),seen=new Set()
+ const entries=(d.entries||[]).filter(([c])=>c).map(([c,n])=>[aesCode(c),aesName(n).toLowerCase()])
+ const safe=s=>s&&!/^[=+@-]|[",\x00-\x1f]/.test(s)
+ for(const [index,m] of d.matches.entries()){
+  const {day,result}=m,code=aesCode(m.code)
+  const name=m.aesName||(showcase?String(m.name||'').replace(/^KS Networks /,'Ks Networks '):aesName(m.name))
+  const hold=reason=>issues.push((m.label||'Match '+(index+1))+' · '+reason)
+  if(!result||result==='Undecided'){hold('Awaiting final result');continue}
+  const offset=(Date.parse(day)-Date.parse(start))/86400000
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!(offset>=0&&offset<days)||new Date(day).toISOString().slice(0,10)!==day){hold('Check match date');continue}
+  if(!safe(event.trim())||!safe(name.trim())||name.length>21||/\bvolleyball\b/i.test(name)){hold('Check event or short team name');continue}
+  if(!/^[A-Z0-9]{11}$/.test(code)||code==='G13TMDYN4HA'||(entries.length&&!entries.some(([c])=>c===code))||
+     entries.some(([c,n])=>n===aesName(m.name).toLowerCase()&&c!==code)){hold('Verify opponent code');continue}
+  const key=name.toLowerCase()
+  if(names.has(key)&&names.get(key)!==code){hold('Short name matches another team');continue}
+  names.set(key,code)
+  const sets=Array.isArray(m.sets)?m.sets.map(s=>String(s??'').trim().replace(/\s*[-–—]\s*/,'-')):[]
+  while(sets.length&&!sets.at(-1))sets.pop()
+  const forfeit=['Won By Forfeit','Forfeit'].includes(result)
+  if(forfeit?sets.length:sets.length<2||sets.length>5||sets.length>m.max||sets.some(s=>!/^(\d{1,2})-(\d{1,2})$/.test(s))){hold('Check played sets');continue}
+  if(!forfeit){
+   const margins=sets.map(s=>{const [a,b]=s.split('-');return a-b})
+   const balance=margins.reduce((sum,n)=>sum+Math.sign(n),0)
+   const outcome=balance>0?'Won':balance<0?'Lost':'Tie'
+   if(margins.includes(0)||result!==outcome){hold('Check score order and result');continue}
+  }
+  const id=JSON.stringify([day,code,m.label||'',m.court||''])
+  if(seen.has(id)){hold('Confirm repeated match');continue}
+  seen.add(id)
+  const date=day.slice(5,7)+'/'+day.slice(8)+'/'+day.slice(0,4)
+  rows.push({day,line:[name,code,event,date,result,...sets,...Array(5-sets.length).fill('')].join(',')})
+ }
+ rows.sort((a,b)=>a.day.localeCompare(b.day))
+ const csv=rows.length&&!issues.length?[aesHeader,...rows.map(r=>r.line)].join('\r\n')+'\r\n':''
+ return {csv,filename,issues,count:rows.length}
+}
+function aesPanel(i){
+ const head='<section class="card aesFile"><h2>AES Format File</h2>'
+ if(i===13)return head+'<p>Intra-club matches are excluded from AES reporting.</p></section>'
+ const {csv,filename,issues,count}=aesFile(draws[i])
+ if(!csv)return head+'<p>The CSV and plain text will appear here once all listed matches have final results and verified opponent codes.</p>'+
+   (issues.length?'<ul>'+issues.map(issue=>'<li>'+esc(issue)+'</li>').join('')+'</ul>':'')+'</section>'
+ return head+'<div class="flex between wrapIt"><p><strong>'+count+(count===1?' match':' matches')+'</strong> · Dynasty scores first</p>'+
+  '<div class="flex wrapIt">'+btn('Copy text','copyAES('+i+')')+btn('Download CSV','downloadAES('+i+')','FileDown','gold')+'</div></div>'+
+  '<h3 id="aesLabel">Plain text</h3><pre tabindex="0" id="aesText" aria-labelledby="aesLabel">'+esc(csv)+'</pre><small>'+esc(filename)+'</small></section>'
+}
+function downloadAES(i){
+ const {csv,filename}=aesFile(draws[i])
+ if(csv&&i!==13)download(new Blob([csv],{type:'text/csv;charset=utf-8'}),filename)
+}
+async function copyAES(i){
+ const box=$('aesText')
+ if(!box)return
+ try{await navigator.clipboard.writeText(aesFile(draws[i]).csv);toast('AES text copied')}
+ catch{box.focus();window.getSelection().selectAllChildren(box);toast('Text selected. Use Copy on your device.')}
+}
 function detailTabs(i){
- const tabs=['Matches','Statistics','Files',...(admin?['Admin']:[])]
+ const tabs=['Matches','Statistics','AES','Files',...(admin?['Admin']:[])]
  return '<div class="tabs tournamentTabs" role="group" aria-label="Tournament sections">'+tabs.map(t=>{
-  const label=t==='Matches'?'Tournament Details':t
+  const label=t==='Matches'?'Tournament Details':t==='AES'?'AES Format File':t
   const stats=t==='Statistics'
-  const extra=stats?' id="statsTab"'+(tab!=='Statistics'&&!availableReports.has(i)?' hidden':''):''
+  const extra=t==='AES'?' id="aesTab"':stats?' id="statsTab"'+(tab!=='Statistics'&&!availableReports.has(i)?' hidden':''):''
   return '<button type="button"'+extra+' class="'+(tab===t?'on':'')+'" aria-pressed="'+(tab===t)+'" onclick="go(\'Tournaments\','+i+',\''+t+'\')">'+label+'</button>'
  }).join('')+'</div>'
 }
 function detail(){
  let i=eid,e=events[i]
- main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+detailTabs(i)+(tab==='Statistics'?'<section id="panel" aria-label="Tournament statistics"></section>':'<div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>')
- $('panel').innerHTML=tab==='Matches'?matchList(i)+teamList(i):tab==='Statistics'?statisticsPanel(i):tab==='Files'?documents(i):adminPanel(i)
+ main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+detailTabs(i)+(tab==='AES'?'<section id="panel" aria-label="AES Format File"></section>':tab==='Statistics'?'<section id="panel" aria-label="Tournament statistics"></section>':'<div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>')
+ $('panel').innerHTML=tab==='Matches'?matchList(i)+teamList(i):tab==='Statistics'?statisticsPanel(i):tab==='AES'?aesPanel(i):tab==='Files'?documents(i):adminPanel(i)
  refreshStatistics()
 }
 function matchList(i){
@@ -1079,5 +1154,5 @@ guide.addEventListener('cancel',e=>{e.preventDefault();tourEnd()})
 guide.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tourShow(step+(e.key==='ArrowLeft'?-1:1))}})
 window.addEventListener('resize',positionGuide)
 window.addEventListener('hashchange',()=>{if(guide.open)tourEnd()})
-start().then(()=>{let first=true;try{first=localStorage.getItem(tourKey)!=='seen'}catch{}if(first&&!modal.open&&document.querySelector('.hero, .head, .page'))tourStart()})
+start().then(()=>{let first=true;try{first=localStorage.getItem(tourKey)!=='seen'}catch{}if(first&&tab!=='AES'&&!modal.open&&document.querySelector('.hero, .head, .page'))tourStart()})
 </script></body></html>
