@@ -28,13 +28,14 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dynasty-13tom-27-1@dynasty.local
-DTSTAMP:20261219T165138Z
-LAST-MODIFIED:20261219T165138Z
-SEQUENCE:1
+DTSTAMP:20261227T151721Z
+LAST-MODIFIED:20261227T151721Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:13 Adidas • Block Party
-LOCATION:New Century Fieldhouse\, Gardner\, KS
+LOCATION:New Century Fieldhouse · 551 New Century Pkwy\, New Century\,
+  KS 66031
 DESCRIPTION:13 Adidas Tom | 13 Select\nOfficial event page: https://hoaonli
  ne.org/TRN/TR3_TRNcnf.C.php?dtlno=740\nTeam folder: https://hnfdevs.github
  .io/13adidas/#Tournaments/1/Matches

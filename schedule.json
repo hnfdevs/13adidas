@@ -208,7 +208,8 @@
       "Select",
       "New Century Fieldhouse",
       "Gardner, KS",
-      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740"
+      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740",
+      "551 New Century Pkwy, New Century, KS 66031"
     ],
     "matches": [],
     "entries": [
@@ -241,8 +242,9 @@
         "MAVS KC Select G13-1"
       ]
     ],
-    "entriesChecked": "2026-12-26",
-    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740"
+    "entriesChecked": "2026-12-27",
+    "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740",
+    "sequence": 2
   },
   {
     "event": [
