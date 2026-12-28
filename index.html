@@ -199,6 +199,86 @@ body:has(#modal[open] .scout){overflow:hidden}
 .aesFile small{overflow-wrap:anywhere}
 #aesTab{scroll-margin-top:120px}
 @media(max-width:670px){.aesFile pre{font-size:13px;padding:10px}.aesFile .btn{min-height:44px}}
+.rSummary,.reportActions,.compareNav,.ratingMeter,.setChips{display:flex;align-items:center;flex-wrap:wrap}
+.rSummary{gap:5px 13px;margin:8px 0 0;color:#345677;font-size:13px;font-variant-numeric:tabular-nums}
+.rSummary b{padding:5px 9px;background:#e3f4ee;color:#006049;border-radius:7px}
+.rSummary.pending b,.rPosition.pending{background:#edf1f7;color:#4b6080}
+.reportActions{gap:0 16px}
+.reportActions button{font-size:13px;text-underline-offset:3px;min-height:38px}
+.compareNav{gap:6px;padding:15px 0 0}
+.compareNav button{border-radius:28px;color:#284769;background:#edf3fa;font-weight:700;font-size:14px;padding:10px 17px}
+.compareNav button[aria-pressed=true]{background:#ffcf47;color:#10223e}
+.compareIntro,.ratingGuide p,.compareEmpty{color:#4d627e;font-size:14px;line-height:1.55;margin:12px 0}
+.compareEmpty{padding:12px 15px;background:#f0f5fc;border-radius:10px;color:#264976}
+.rLine{display:grid;align-items:center;grid-template-columns:30px minmax(0,1fr) minmax(112px,26%) 12px;gap:14px;width:100%;text-align:left;padding:14px 2px;color:#112644;border-block-start:1px solid #e2e8f0;font-size:16px;font-variant-numeric:tabular-nums}
+.rLine:hover,.compareNav button:hover{background:#e5eefb;color:#133963}
+.rName{grid-column:2;overflow-wrap:anywhere}
+.rName:nth-last-child(2){grid-column:2/4}
+.rName small,.pastMatch small{display:block;margin-top:4px;font-size:13px;color:#4e617d}
+.rPosition,.verdict{display:inline-grid;place-items:center;height:29px;width:29px;background:#1b3e68;color:white;border-radius:9px;font-size:14px;font-weight:750}
+.ratingMeter{flex-wrap:nowrap;gap:9px;color:#19497d;justify-content:end}
+.ratingMeter b{min-width:36px;text-align:right}
+.meterTrack{flex:1;height:8px;background:#e6ecf4;border-radius:8px}
+.meterTrack span{display:block;height:100%;border-radius:8px;background:#2269af}
+.rGo{color:#386492;font-size:23px}
+.ratingGuide{border-top:1px solid #dfe5ef;padding-top:6px;margin-top:6px}
+.ratingGuide summary{color:#1d5187;font-size:14px;font-weight:700;cursor:pointer;padding:10px 0}
+.rTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;margin:13px 0;border-radius:12px;text-align:center;font-size:13px;background:#edf3fb;color:#435b7b}
+.rTotals div+div{border-left:1px solid #c9d6e8}
+.rTotals b{color:#112644;display:block;font-size:23px;margin-bottom:3px}
+.sameTeams{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.sameTeams :is(th,td){text-align:center;padding:8px 4px}
+.sameTeams tr{border-top:1px solid #e2e7ef}
+.sameTeams :is(th,td):first-child{text-align:left}
+.sameTeams th{font-size:13px;color:#425d7e}
+.verdict{font-size:13px;width:26px;height:26px;border-radius:7px;background:#ffedbf;color:#764c00}
+.verdict.W{background:#d9f4e9;color:#066047}
+.verdict.L{background:#fee6e6;color:#9d2837}
+.scout .trail{margin-top:12px}
+.scout .trail>p:first-child{margin-top:0;color:#205692;font-weight:650}
+.scout .trail>h3{border:0;padding:0;margin:0}
+.pastMatch{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;border-bottom:1px solid #e0e7f0;padding:13px 0}
+.setChips{gap:5px}
+.setChips span{font-weight:650;background:#eef2f7;color:#364e72;border-radius:6px;padding:6px 9px;font-size:14px}
+.setChips .taken{color:#075d49;background:#e0f4ef}
+.resultsLayout{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);grid-template-rows:auto 1fr;gap:12px;align-items:start}
+.resultsLayout .seasonBox{grid-column:1;grid-row:1}
+.resultsLayout .eventLog{grid-column:2;grid-row:1/3;align-self:start}
+.resultsLayout .contextBox{grid-column:1;grid-row:2;align-self:start}
+.scout .eventLog .trail:first-child{margin:0}
+.scout .eventLog .trail .scoreKey{font-size:13px;color:#4e617d}
+.resultsLayout .sameTeams{table-layout:fixed}
+.resultsLayout .sameTeams :is(th,td):first-child{width:42%}
+.resultsLayout .pastMatch{gap:9px}
+.resultsLayout .setChips span{padding:6px}
+@media(max-width:900px){
+ .resultsLayout{display:flex;flex-direction:column}
+ .resultsLayout>*{width:100%}
+}
+@media(max-width:600px){
+ .scout .sNav{gap:2px;justify-content:space-between}
+ .scout .sNav button{font-size:13px;padding:10px 8px}
+ .scout .sNav a{display:none}
+ .compareNav{gap:4px;justify-content:space-between}
+ .compareNav button{padding:10px 9px;font-size:13px;flex:auto}
+ .rLine{grid-template-columns:25px minmax(0,1fr) auto 9px;gap:8px;font-size:15px}
+ .rPosition{width:25px;height:25px}
+ .ratingMeter{flex-direction:column-reverse;gap:6px;align-items:end}
+ .meterTrack{flex:none;height:5px;width:52px}
+ .rTotals{font-size:12px}
+ .rTotals b{font-size:19px}
+ .pastMatch{grid-template-columns:26px minmax(0,1fr);gap:9px}
+ .setChips{grid-column:2}
+ .reportActions{gap:0 12px}
+ .rSummary{gap:5px 10px}
+}
+@media(max-width:410px){
+ .scout .sNav button{font-size:12px;padding:10px 6px}
+ .compareNav button{font-size:12px;padding:10px 6px}
+ .line:has(.reportActions){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+ .line:has(.reportActions) .grow{grid-column:1/-1}
+}
+
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -328,13 +408,226 @@ function linksPage(){
 }
 function updates(cls='btn'){return link('Team page',teamURL,'ExternalLink',cls)+link('Check GroupMe updates',groupChat,'ExternalLink',cls)}
 function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-direct#'+i,'ChartNoAxesColumn',cls)}
-// HOA 695, Girls 13 Select. Place, wins, losses, ties, sets won, sets played, sets within three.
-const classicStats={
- G13GALAX2HA:[1,5,0,0,10,10,0],G13TMDYN4HA:[2,3,1,2,8,12,4],G13TMDYN5HA:[3,3,1,0,6,8,1],
- G13NEACE1HA:[3,1,1,3,5,10,3],G13MOJOV3HA:[5,1,2,1,3,8,1],G13MSVBC1HA:[5,2,2,0,4,8,1],
- G13KNVBC6HA:[7,2,0,3,7,11,5],G13GZOOM1HA:[8,1,3,0,2,8,0],G13MWIGV1HA:[9,0,2,2,3,9,2],
- G13EMPVB1HA:[10,1,1,2,4,8,4],G13KCFOR1HA:[11,1,4,0,2,11,2],G13VOODO2HA:[12,0,3,1,2,9,1]
+// Team results • 2026–27. Archive each match only once, with scores from the first team's side.
+const homeCode='G13TMDYN4HA'
+const checkedOpponents={"G13MWJRS3HA":"2026-12-28","G13KNVBC4HA":"2026-12-28","G13KRUSH2HA":"2026-12-28","G13MWJRS1HA":"2026-12-28","G13MAVSC1HA":"2026-12-28"}
+const opponentRanks={
+ date:'2026-12-28',label:'HOA 13 Select',url:'https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php',size:39,
+ positions:{"G13GALAX2HA":1,"G13TMDYN4HA":4,"G13TMDYN5HA":17,"G13NEACE1HA":11,"G13MOJOV3HA":32,"G13MSVBC1HA":15,"G13KNVBC6HA":8,"G13GZOOM1HA":24,"G13MWIGV1HA":31,"G13EMPVB1HA":13,"G13KCFOR1HA":33,"G13VOODO2HA":36}
 }
+const resultArchive=[{
+ name:'HF Showcase KCK December Classic',date:'2026-12-20',division:'Girls 13 Select',
+ url:'https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=695',checked:'2026-12-28',
+ // USAV code, display name, final place
+ teams:[
+  ["G13GALAX2HA","Galaxy G13-2",1],
+  ["G13TMDYN4HA","Dynasty G13-4",2],
+  ["G13TMDYN5HA","Dynasty G13-5",3],
+  ["G13NEACE1HA","Neon Aces G13-1",3],
+  ["G13MOJOV3HA","MOJO G13-3",5],
+  ["G13MSVBC1HA","Mustangs VBC G13-1",5],
+  ["G13KNVBC6HA","KS Networks G13-6",7],
+  ["G13GZOOM1HA","Zoom G13-1",8],
+  ["G13MWIGV1HA","Midwest Ignite G13-1",9],
+  ["G13EMPVB1HA","Empire VBC G13-1",10],
+  ["G13KCFOR1HA","KC Force G13-1",11],
+  ["G13VOODO2HA","VooDoo G13-2",12]
+ ],
+ // Team indexes, each team's match number, stage, set scores
+ matches:[
+  [0,5,1,1,"Pool","25-18 25-17"],
+  [0,7,2,2,"Pool","25-21 25-17"],
+  [0,10,3,3,"Pool","25-13 25-4"],
+  [0,3,4,5,"Playoffs","25-21 25-16"],
+  [0,1,5,6,"Playoffs","25-18 25-21"],
+  [1,6,1,1,"Pool","23-25 25-19"],
+  [1,9,2,2,"Pool","25-23 25-18"],
+  [1,3,3,3,"Pool","25-23 19-25"],
+  [1,5,4,4,"Playoffs","25-18 25-11"],
+  [1,2,5,4,"Playoffs","25-20 25-22"],
+  [2,4,1,1,"Pool","25-11 25-17"],
+  [2,8,2,2,"Pool","25-14 25-16"],
+  [2,11,3,3,"Pool","25-17 25-17"],
+  [3,9,1,1,"Pool","20-25 25-22"],
+  [3,6,2,2,"Pool","22-25 25-18"],
+  [3,4,4,4,"Playoffs","25-18 25-16"],
+  [4,11,2,2,"Pool","25-21 25-17"],
+  [4,8,3,3,"Pool","25-21 22-25"],
+  [5,10,2,2,"Pool","25-14 25-22"],
+  [5,7,3,3,"Pool","25-18 25-11"],
+  [6,9,3,3,"Pool","22-25 26-24"],
+  [6,8,4,4,"Playoffs","24-26 25-21 15-5"],
+  [6,7,5,4,"Playoffs","25-21 25-18"],
+  [7,10,1,1,"Pool","25-9 25-16"],
+  [8,11,1,1,"Pool","21-25 25-12"],
+  [9,10,4,5,"Playoffs","25-10 25-12"],
+  [10,11,4,4,"Playoffs","15-25 25-23 15-11"]
+ ]
+}]
+
+const resultDate=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+const asPct=value=>Math.round(100*value)+'%'
+function summarizeResults(games){
+ const wins=games.filter(g=>g.outcome==='W').length, losses=games.filter(g=>g.outcome==='L').length
+ const ties=games.length-wins-losses,sets=games.flatMap(g=>g.sets)
+ const won=sets.filter(([x,y])=>x>y).length
+ return {games,wins,losses,ties,record:[wins,losses,ties].join('–'),won,lost:sets.length-won,
+  rate:games.length?(wins+ties/2)/games.length:null,setRate:sets.length?won/sets.length:null}
+}
+function buildOpponentBook(archive,ranks){
+ const book=new Map()
+ for(const event of archive.slice().sort((a,b)=>b.date.localeCompare(a.date))){
+  const rows=event.teams.map(()=>[])
+  for(const [a,b,orderA,orderB,stage,scores] of event.matches){
+   const pairs=scores.split(' ').map(pair=>pair.split('-').map(Number))
+   for(const [index,rival,order] of [[a,b,orderA],[b,a,orderB]]){
+    const sets=index===a?pairs:pairs.map(([x,y])=>[y,x])
+    const margin=sets.reduce((n,[x,y])=>n+Math.sign(x-y),0)
+    rows[index].push({other:event.teams[rival][0],order,stage,sets,outcome:margin>0?'W':margin<0?'L':'T'})
+   }
+  }
+  event.teams.forEach(([code,name,place],i)=>{
+   if(!rows[i].length)return
+   if(!book.has(code))book.set(code,{code,name,events:[]})
+   const games=rows[i].sort((a,b)=>a.order-b.order)
+   book.get(code).events.push({event,place,...summarizeResults(games)})
+  })
+ }
+ for(const team of book.values())Object.assign(team,summarizeResults(team.events.flatMap(e=>e.games)))
+ // Remove all meetings with the subject before estimating each rival's independent record.
+ for(const team of book.values()){
+  const rates=[]
+  for(const match of team.games){
+   const others=book.get(match.other).games.filter(g=>g.other!==team.code)
+   match.outside=others.length?summarizeResults(others):null
+   if(match.outside)rates.push(match.outside.rate)
+  }
+  team.coverage=rates.length
+  team.schedule=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:null
+  team.rank=ranks.positions[team.code]||null
+  const percentile=team.rank&&ranks.size>1?(ranks.size-team.rank)/(ranks.size-1):null
+  const metrics=[[team.rate,40],[team.setRate,20],[team.schedule,20],[percentile,20]].filter(([n])=>n!==null)
+  team.score=Number((100*metrics.reduce((n,[v,w])=>n+v*w,0)/metrics.reduce((n,[,w])=>n+w,0)).toFixed(1))
+ }
+ return book
+}
+const opponentBook=buildOpponentBook(resultArchive,opponentRanks)
+function regionLabel(code){
+ const rank=opponentRanks.positions[code]
+ return rank?esc(opponentRanks.label)+' #'+rank+' of '+opponentRanks.size:''
+}
+function strengthGuide(){
+ return `<details class="ratingGuide"><summary>How we compare opponents</summary>
+ <p>Our 0–100 estimate uses verified 2026–27 matches. Match win rate counts for 40%, sets won for 20%, schedule strength for 20% and regional standing for 20%. A tie counts as half a win.</p>
+ <p>Schedule strength averages the win rates of opponents with other results, once per meeting, excluding their games against the team being rated. Regional standing scales first place to 100 and last to 0 in the same division. We redistribute missing weights proportionally. Teams need a completed match to get a score.</p>
+ <p>Higher scores indicate stronger results so far. A single tournament gives a preliminary comparison. This is a season snapshot, including completed games against Dynasty.</p>
+ <p>${link(esc(opponentRanks.label)+' rankings',opponentRanks.url,'ExternalLink','link')} · ${resultDate(opponentRanks.date)} · Filter by age 13 and division Select.</p></details>`
+}
+function pendingRecord(code){
+ const checked=checkedOpponents[code]
+ return `<p>${checked?'No completed matches found for this team as of '+resultDate(checked)+'.':'No verified match scores on file for this squad yet.'} No strength score yet.</p>`
+}
+function opponentBadge(i,j,code){
+ const team=opponentBook.get(code),rank=regionLabel(code)
+ const label=team?`<b>Season ${team.record} W–L–T</b><span>${team.won}–${team.lost} sets</span><span>Strength ${team.score.toFixed(1)}</span>`:'<b>Awaiting results</b>'
+ const last=team?.events.length>1?`<small>Latest · ${esc(team.events[0].event.name)} · ${team.events[0].record}</small>`:''
+ return `<div class="rSummary${team?'':' pending'}">${label}${rank?'<span>'+rank+'</span>':''}</div>${last}
+ <div class="reportActions"><button class="scoutJump" onclick="scoutReport(${i},${j},true)">Scouting report</button>
+ <button class="scoutJump" onclick="scoutReport(${i},${j},true,false,true)">Results &amp; scores</button></div>`
+}
+
+function comparisonGroups(i){
+ const scheduled=k=>k===13?[]:allGames(k).map((g,j)=>({code:g.code,name:g.name,k,j,match:true}))
+ const unique=list=>[...new Map(list.filter(t=>t.code&&t.code!==homeCode).map(t=>[t.code,t])).values()]
+ const groups={event:unique(scheduled(i))}
+ const pool=draws[i].pool?.members||[]
+ const poolTeams=unique((draws[i].entries||[]).map(([code,name],j)=>({code,name,k:i,j,match:false})).filter(t=>pool.includes(t.code)))
+ if(poolTeams.some(t=>!groups.event.some(g=>t.code===g.code)))groups.pool=poolTeams
+ groups.season=unique(draws.flatMap((d,k)=>scheduled(k)))
+ return groups
+}
+function strengthList(list){
+ const ordered=list.map(t=>({...t,team:opponentBook.get(t.code)})).sort((a,b)=>(b.team?.score??-1)-(a.team?.score??-1))
+ const rated=ordered.filter(t=>t.team).length
+ let position=0
+ return `<p class="compareIntro">${rated} of ${ordered.length} rated · 2026–27 · Match record in wins, losses and ties</p>`+
+ (rated?'':'<p class="compareEmpty">No verified results for these opponents yet. Choose <b>All season</b> to compare opponents we’ve already played.</p>')+
+ ordered.map(({code,name,team,k,j,match},idx)=>{
+  if(team&&team.score!==ordered[idx-1]?.team?.score)position=idx+1
+  const info=team?[team.record+' W–L–T',team.won+'–'+team.lost+' sets',regionLabel(code)]:['Awaiting results',regionLabel(code)]
+  const mark=team?`<span class="ratingMeter"><span class="meterTrack"><span style="width:${team.score}%"></span></span><b>${team.score.toFixed(1)}</b></span>`:''
+  return `<button class="rLine" onclick="scoutReport(${k},${j},${match},false,true)">
+   <span class="rPosition${team?'':' pending'}">${team?position:'–'}</span>
+   <span class="rName"><b>${esc(name)}</b><small>${info.filter(Boolean).join(' · ')}</small></span>${mark}
+   <span class="rGo" aria-hidden="true">›</span></button>`
+ }).join('')
+}
+function chooseComparison(i,mode){
+ const list=comparisonGroups(i)[mode]
+ for(const b of document.querySelectorAll('[data-comparison]'))b.setAttribute('aria-pressed',b.dataset.comparison===mode)
+ $('strengthList').innerHTML=strengthList(list)
+}
+function opponentComparison(i){
+ if(i===13||view!=='Tournaments')return ''
+ const groups=comparisonGroups(i)
+ if(!groups.event.length)return ''
+ const titles={event:'Scheduled',pool:'Our pool',season:'All season'}
+ const tabs=Object.keys(groups).map(key=>`<button data-comparison="${key}" aria-pressed="${key==='event'}" onclick="chooseComparison(${i},'${key}')">${titles[key]}</button>`).join('')
+ return `<section class="card strengthCard"><div class="court flex between"><h3>Opponent strength</h3>${icon('ChartNoAxesColumn')}</div>
+ <div class="compareNav" role="group" aria-label="Compare opponents">${tabs}</div>
+ <div id="strengthList" aria-live="polite">${strengthList(groups.event)}</div>${strengthGuide()}</section>`
+}
+function commonResults(team){
+ const us=opponentBook.get(homeCode)
+ if(!us)return ''
+ const common=[...new Set(team.games.map(g=>g.other))].filter(code=>us.games.some(g=>g.other===code))
+ if(!common.length)return ''
+ const outcomes=(t,code)=>t.games.filter(g=>g.other===code).map(g=>`<span class="verdict ${g.outcome}">${g.outcome}</span>`).join(' ')
+ const label=name=>esc(name).replaceAll('-','&#8209;')
+ return `<h3>Common opponents</h3><table class="sameTeams"><thead><tr><th>Opponent</th><th>${label(team.name)}</th><th>Dynasty 13&#8209;4</th></tr></thead>
+ <tbody>${common.map(code=>`<tr><td>${label(opponentBook.get(code).name)}</td><td>${outcomes(team,code)}</td><td>${outcomes(us,code)}</td></tr>`).join('')}</tbody></table>`
+}
+function resultOverview(code){
+ const team=opponentBook.get(code),rank=regionLabel(code)
+ if(!team)return '<h3>Awaiting results</h3>'+pendingRecord(code)+(rank?'<p>'+rank+'</p>':'')
+ return `<h3>2026–27 results</h3>
+ <div class="rTotals"><div><b>${team.record}</b>W–L–T</div><div><b>${team.won}–${team.lost}</b>Sets</div><div><b>${team.score.toFixed(1)}</b>Strength / 100</div></div>
+ <p>${rank?'<strong>'+rank+'</strong> · ':''}${team.events.length===1?'1 tournament · Preliminary':team.events.length+' tournaments'}</p>`
+}
+function strengthContext(team){
+ const close=team.games.flatMap(g=>g.sets).filter(([x,y])=>Math.abs(x-y)<=3).length
+ const field=team.schedule===null?'Schedule strength pending':`Opponent win rate ${asPct(team.schedule)} · ${team.coverage} of ${team.games.length} matches covered`
+ const win=team.games.filter(g=>g.outcome==='W'&&g.outside).sort((a,b)=>b.outside.rate-a.outside.rate)[0]
+ return `<h3>Strength of schedule</h3><p>${field}. ${close} of ${team.won+team.lost} sets finished within three points.</p>
+ ${win?`<p>Best win by opponent record · <b>${esc(opponentBook.get(win.other).name)}</b> (${win.outside.record} in other matches).</p>`:''}`
+}
+function tournamentTrail({event,place,record,won,lost,games},name){
+ const scores=games.flatMap(g=>g.sets)
+ const totals=sets=>[0,1].map(k=>sets.reduce((sum,s)=>sum+s[k],0))
+ const [a,b]=totals(scores)
+ const points=Array.from({length:Math.max(...games.map(g=>g.sets.length))},(_,i)=>'Set '+(i+1)+' · '+totals(games.map(g=>g.sets[i]).filter(Boolean)).join('–'))
+ const matches=games.map(g=>{
+  const other=opponentBook.get(g.other)
+  return `<div class="pastMatch"><span class="verdict ${g.outcome}">${g.outcome}</span>
+   <div><b>${esc(other.name)}</b><small>${esc(g.stage)} · ${g.outside?g.outside.record+' vs others':'No other results'}</small></div>
+   <div class="setChips">${g.sets.map(([x,y])=>`<span class="${x>y?'taken':''}">${x}–${y}</span>`).join('')}</div></div>`
+ }).join('')
+ return `<article class="sCard sArticle trail"><p>${resultDate(event.date)} · ${esc(event.division)}</p><h3>${esc(event.name)}</h3>
+ <p><strong>${place?'Place '+place+' · ':''}${record} W–L–T · ${won}–${lost} sets</strong></p>
+ <p class="scoreKey">Scores show ${esc(name)} first. W = win, L = loss, T = tie.</p>
+ ${matches}<p>Points for and against · ${a}–${b} (${(100*a/(a+b)).toFixed(1)}% won)<br>${points.join(' &nbsp; / &nbsp; ')}</p>
+ <p>${link('Official results',event.url,'ExternalLink','link')} · Checked ${resultDate(event.checked)}</p></article>`
+}
+function resultsPane(code,rosterURL){
+ const team=opponentBook.get(code)
+ const source=rosterURL?link('HOA team page',rosterURL,'ExternalLink','link'):''
+ if(!team)return '<div class="sCard sArticle">'+resultOverview(code)+source+strengthGuide()+'</div>'
+ return `<div class="resultsLayout">
+ <div class="sCard sArticle seasonBox">${resultOverview(code)}</div>
+ <div class="eventLog">${team.events.map(e=>tournamentTrail(e,team.name)).join('')}</div>
+ <div class="sCard sArticle contextBox">${strengthContext(team)}<p>“Vs others” excludes matches against ${esc(team.name)}.</p>${commonResults(team)}${strengthGuide()}</div></div>`
+}
+
 const hoaRosters={
  "G13STJOM1HA": [
   1759,
@@ -487,16 +780,6 @@ const blockTeams={
  G13MWJRS1HA:['Cassie Stutzman','profile.php?id=100057183471222','https://www.midwestjrs.com/meet-our-teams/13--cassie---natalie','Confirm Cassie and Natalie’s squad. Track left, middle and right attacks on the first ten free balls. Compare with their choices off serve receive.'],
  G13MWJRS3HA:['Madison McGhee','profile.php?id=100057183471222','https://www.midwestjrs.com/meet-our-teams/13--madison---monica','Confirm Madison and Monica’s squad. On the first ten out-of-system balls, count swings, tips and free balls. Record where the ball lands before shifting defenders.']
 }
-const blockScores={
- G13EMPVB1HA:[['Neon Aces',25,20,22,25],['Dynasty 13-4',23,25,18,25],['Networks 13-6',25,22,24,26],['KC Force',25,10,25,12]],
- G13GZOOM1HA:[['KC Force',25,9,25,16],['Galaxy 13-2',21,25,17,25],['Mustangs',18,25,11,25],['Networks 13-6',21,25,18,25]]
-}
-function blockBreakdown(rows){
- const total=k=>rows.reduce((s,r)=>s+r[k],0)
- const a=total(1),b=total(2),c=total(3),d=total(4)
- return '<h3>Points for and against</h3><p>All sets '+(a+c)+'–'+(b+d)+' · '+(100*(a+c)/(a+b+c+d)).toFixed(1)+'% of points won</p><p>Set 1 totals '+a+'–'+b+' · Set 2 totals '+c+'–'+d+'</p>'+rows.map(([opp,x,y,z,v])=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #dae1ea"><span>'+opp+'</span><b>'+x+'–'+y+' / '+z+'–'+v+'</b></div>').join('')+'<p>Against Networks 13-6, Empire split by a combined +1 point and Zoom lost both sets by a combined 11. Both swept KC Force. These two common opponents are a small sample.</p>'
-}
-
 const publicScouting={
  G13STJOM1HA:{"team": "242755", "players": {"C. Albers": {"number": "3"}, "B. Coman": {"number": "5"}, "C. Hill": {"number": "2"}, "I. Jeffrin": {"number": "21"}, "C. Johnson": {"number": "1"}, "J. Juhl": {"number": "14"}, "S. Lehman": {"number": "15"}, "B. Morin": {"number": "6"}, "C. Newville": {"number": "7"}, "G. Rippe": {"number": "13"}, "K. Smith": {"number": "4"}}},
  G13GZOOM1HA:{"team": "186175", "players": {"D. Patel": {"number": "3"}, "M. Brooks": {"number": "8"}, "K. Mead": {"number": "12"}, "B. May": {"number": "26"}}},
@@ -513,13 +796,13 @@ const publicScouting={
 }
 // Opponent reports. Only attributed, public player fields belong in publicScouting.
 // Saved observations live separately in the same per-team storage as the original notes.
-function scoutReport(i,j,match=false,standalone=false){
+function scoutReport(i,j,match=false,standalone=false,resultsFirst=false){
  const d=draws[i],game=match?allGames(i)[j]:null
  const [raw,name]=match?[game.code,game.name]:d.entries[j],code=raw||({'KC Force G13-1':'G13KCFOR1HA','Midwest Ignite VBC G13-1':'G13MWIGV1HA','VooDoo Volleyball G13-2':'G13VOODO2HA'})[name]||''
  if(code==='G13TMDYN4HA')return
  // HOA and AES use different IDs for Hype. Match the roster only, leaving results and note keys alone.
  const rosterCode=!code&&i===3&&name==='Hype 13-1 Bosch'?'G13STJOM1HA':code
- const stats=classicStats[code],src={...scoutSources[code]},roster=hoaRosters[rosterCode],block=blockTeams[code]
+ const src={...scoutSources[code]},roster=hoaRosters[rosterCode],block=blockTeams[code]
  // Scouting notes and prior results stay available after a withdrawal.
  const inBlockParty=block&&draws[1].entries?.some(([c])=>c===code)
  const published=publicScouting[rosterCode],names=roster?.[1]?.split('|')||[]
@@ -542,15 +825,12 @@ function scoutReport(i,j,match=false,standalone=false){
  G13GALAX2HA:'Galaxy won all ten sets, including 25–18 and 25–21 against Dynasty. Chart side-outs by rotation and identify which serve locations take their setter off the net.',
  G13NEACE1HA:'Three of five matches ended in splits. Against Dynasty they lost the opener and won the second. Watch for serve and blocking adjustments between sets.'
  }[code]||'Identify the setters and primary hitters in warmups. Chart serve targets, first attacks and who takes the high ball on a broken play.'
- let recap='<h3>December Classic · Dec 20, 2026</h3>'
- if(stats){
-  const [place,w,l,t,won,n,close]=stats
-  recap+='<div class="stats"><div><b>'+place+' / 12</b><small>Place</small></div><div><b>'+w+'–'+l+'–'+t+'</b><small>W–L–T</small></div><div><b>'+won+' / '+n+'</b><small>Sets won</small></div></div><p>'+close+' of '+n+' sets finished within three points.</p>'+link('HOA results','https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=695','ExternalLink','link')
- }else recap='<h3>Event results</h3><p>'+(inBlockParty?'Block Party is the first competition on this team’s HOA schedule as of Dec 28.':'No verified results on file yet.')+'</p>'
+ const recap=resultOverview(code)+(opponentBook.has(code)?strengthContext(opponentBook.get(code)):'')+'<button class="scoutJump" id="viewScores">See tournament results</button>'
+ const crossover=['G13EMPVB1HA','G13GZOOM1HA'].includes(code)?'<h3>December Classic comparison</h3><p>Empire split with KS Networks 13-6 by a combined +1 point. Zoom lost both sets by a combined 11. Both swept KC Force.</p>':''
  const shared=code?chronological().filter(k=>k!==i&&draws[k].entrySource&&draws[k].entries?.some(([c])=>c===code)&&draws[k].entries.some(([c])=>c==='G13TMDYN4HA')):[]
  const overlap=shared.length?'<h3>Other shared tournaments</h3><p>Both teams entered. Matchups depend on the draw.</p>'+shared.map(k=>'<p>'+link(esc(date(k)+' · '+events[k][2]),draws[k].entrySource,'ExternalLink','link')+'</p>').join(''):''
  const ice=code==='G13GZOOM1HA'?'<h3>Ice Out Invite</h3><p>Zoom plays in Pool C on Court 6 at Homefield Olathe on Jan 2. They open against Charge 13-1 at 8 a.m., work the next match and then play Southside Swarm 13-2.</p>'+link('Ice Out Invite schedule','https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=696','ExternalLink','link'):''
- const matchup='<div class="sGrid"><div class="sCard sArticle">'+recap+(blockScores[code]?blockBreakdown(blockScores[code]):'')+ice+overlap+'</div>'+
+ const matchup='<div class="sGrid"><div class="sCard sArticle">'+recap+crossover+ice+overlap+'</div>'+
  '<div class="sCard sArticle"><h3>Against Dynasty</h3>'+(history||'<p>No recorded meetings this season.</p>')+
  staff+'<h3>What to watch</h3><p>'+esc(focus)+'</p><h3>Sources</h3>'+(inBlockParty?'<p>Block Party · Accepted as of Dec 28, 2026</p>':'')+
  sources+'</div></div>'
@@ -572,16 +852,16 @@ function scoutReport(i,j,match=false,standalone=false){
  '<ul class="sCard sPlayers" id="sPlayers" aria-label="Player roster"></ul>'+
  '<p class="sCaption">Roster membership does not confirm match availability.'+(published?' Player details from VBNerd.':'')+
  (rosterCode!==code?' HOA lists G13STJOM1HA and AES lists G13STJOM10HA. The match reporting code still needs confirmation.':'')+'</p>'+sources
- const deep='#Tournaments/'+i+'/Matches/scout/'+encodeURIComponent(code||name)
+ const deep='#Tournaments/'+i+'/Matches/scout/'+encodeURIComponent(code||name)+(resultsFirst?'/results':'')
  const header='<div class="sTop"><svg class="sBall" aria-hidden="true" viewBox="0 0 160 160"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="70"/>'+
  [0,120,240].map(a=>'<path transform="rotate('+a+' 80 80)" d="M80 80 Q50 58 58 14 M71 101 Q26 69 38 24 M60 118 Q10 87 18 47"/>').join('')+'</svg>'+
  '<div class="sTools">'+(standalone?'':'<a href="'+esc(deep)+'" target="_blank" rel="noopener" title="Open report in a new tab" aria-label="Open report in a new tab">'+icon('ExternalLink')+'</a>')+'<button aria-label="Close" title="Close report" id="sClose">×</button></div>'+
  '<div class="eyebrow">Scouting report / '+esc(d.event[2])+'</div><h2 id="sTitle">'+esc(name)+'</h2><div class="sInfo"><b>'+status+'</b>'+(code?'<code>'+esc(code)+'</code>':'')+(block?'<span>Head coach · '+esc(block[0])+'</span>':'')+'</div></div>'
  modal.innerHTML='<div class="scout'+(standalone?' standalone':'')+'">'+header+
- '<div class="sNav" role="group" aria-label="Scouting sections"><button data-show="sRoster">Roster <span>'+names.length+'</span></button><button data-show="sMatch">Matchup</button><button data-show="sNotes">My notes</button>'+
+ '<div class="sNav" role="group" aria-label="Scouting sections"><button data-show="sRoster">Roster <span>'+names.length+'</span></button><button data-show="sResults">Results</button><button data-show="sMatch">Matchup</button><button data-show="sNotes">My notes</button>'+
  '<a href="'+esc(sourceURL)+'" target="_blank" rel="noopener noreferrer" aria-label="Open roster source"><span>'+(src.roster?'Roster source':'Find roster')+' </span>'+icon('ExternalLink')+'</a></div>'+
  '<div class="sScroll">'+(failed?'<p role="alert">Browser storage unavailable. Local changes cannot be saved.</p>':'')+
- '<div id="sRoster">'+(names.length?pane:'<div class="sCard sArticle"><h3>Roster unavailable</h3><p>No confirmed public lineup on file for this team.</p>'+sources+'</div>')+'</div><div id="sMatch" hidden>'+matchup+'</div><div id="sNotes" hidden>'+notePane+'</div></div>'
+ '<div id="sRoster">'+(names.length?pane:'<div class="sCard sArticle"><h3>Roster unavailable</h3><p>No confirmed public lineup on file for this team.</p>'+sources+'</div>')+'</div><div id="sResults" hidden>'+resultsPane(code,src.roster)+'</div><div id="sMatch" hidden>'+matchup+'</div><div id="sNotes" hidden>'+notePane+'</div></div>'
  modal.setAttribute('aria-labelledby','sTitle')
  const scroller=modal.querySelector('.sScroll')
  function switchView(id){
@@ -591,9 +871,12 @@ function scoutReport(i,j,match=false,standalone=false){
    $(button.dataset.show).hidden=!show
    button.onclick=()=>switchView(button.dataset.show)
   }
+  const popout=modal.querySelector('.sTools a')
+  if(popout)popout.href=deep.replace(/\/results$/,'')+(id==='sResults'?'/results':'')
   scroller.scrollTop=0
  }
- switchView(names.length?'sRoster':'sMatch')
+ $('viewScores').onclick=()=>switchView('sResults')
+ switchView(resultsFirst?'sResults':names.length?'sRoster':'sMatch')
  $('sClose').onclick=()=>modal.close()
  modal.addEventListener('close',()=>{
   modal.removeAttribute('aria-labelledby')
@@ -636,13 +919,13 @@ function scoutReport(i,j,match=false,standalone=false){
  modal.scrollTop=0
 }
 function openScoutingLink(){
- const [,i,,type,target]=location.hash.slice(1).split('/')
+ const [,i,,type,target,pane]=location.hash.slice(1).split('/')
  if(type!=='scout'||!target||eid<0||String(eid)!==i)return
  const same=([code,name])=>encodeURIComponent(code||name)===target
  const j=draws[eid].entries?.findIndex(same)??-1
- if(j>=0)return scoutReport(eid,j,false,true)
+ if(j>=0)return scoutReport(eid,j,false,true,pane==='results')
  const g=allGames(eid).findIndex(x=>same([x.code,x.name]))
- if(g>=0)scoutReport(eid,g,true,true)
+ if(g>=0)scoutReport(eid,g,true,true,pane==='results')
 }
 function teamList(i){
  if(i===13)return ''
@@ -800,12 +1083,12 @@ function detailTabs(i){
 function detail(){
  let i=eid,e=events[i]
  main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+detailTabs(i)+(tab==='AES'?'<section id="panel" aria-label="AES Format File"></section>':tab==='Statistics'?'<section id="panel" aria-label="Tournament statistics"></section>':'<div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>')
- $('panel').innerHTML=tab==='Matches'?matchList(i)+teamList(i):tab==='Statistics'?statisticsPanel(i):tab==='AES'?aesPanel(i):tab==='Files'?documents(i):adminPanel(i)
+ $('panel').innerHTML=tab==='Matches'?matchList(i)+opponentComparison(i)+teamList(i):tab==='Statistics'?statisticsPanel(i):tab==='AES'?aesPanel(i):tab==='Files'?documents(i):adminPanel(i)
  refreshStatistics()
 }
 function matchList(i){
  const tournament=view==='Tournaments'
- return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small>'+(i!==13&&g.code?'<button class="scoutJump" onclick="scoutReport('+i+','+j+',true)">Scouting report</button>':'')+'</div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
+ return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small>'+(i!==13&&g.code?tournament?opponentBadge(i,j,g.code):'<button class="scoutJump" onclick="scoutReport('+i+','+j+',true)">Scouting report</button>':'')+'</div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
 }
 function results(){main.innerHTML='<div class="page layout"><section><h2>Season results</h2>'+byDate((e,i)=>games(i).some(g=>g.result)?'<h3 class="sp">'+esc(e[2])+'</h3>'+matchList(i):'').join('')+(!games(-1).some(g=>g.result)?'<div class="card sp"><p>Results will appear here after the first match is recorded.</p></div>':'')+'</section><aside>'+summary()+medalTally(true)+'</aside></div>'}
 function forms(){main.innerHTML='<div class="page"><div class="flex between wrapIt"><h2>Forms & documents</h2>'+(admin?btn('Add PDF','upload(-1,\'pdf\')','Upload'):'')+'</div><div class="sp">'+byDate((e,i)=>documents(i)).join('')+'</div></div>'}
