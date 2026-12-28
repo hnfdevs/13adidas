@@ -592,7 +592,7 @@ function pendingRecord(code){
 }
 function opponentBadge(i,j,code){
  const team=opponentBook.get(code)
- const label=team?`<b>Season ${team.record} W–L–T</b><span>${team.won}–${team.lost} sets</span>${perceivedLabel(team.score)}`:'<b>Awaiting results</b>'
+ const label=team?`<b>Season ${team.record} W–L–T</b><span>${team.won}–${team.lost} sets</span>${perceivedLabel(team.score)}`:'<b>No Wins/Losses Found</b>'
  const last=team?.events.length>1?`<small>Latest · ${esc(team.events[0].event.name)} · ${team.events[0].record}</small>`:''
  return `<div class="rSummary${team?'':' pending'}">${label}</div>${last}
  <div class="reportActions"><button class="scoutJump" onclick="scoutReport(${i},${j},true)">Scouting report</button>
@@ -617,7 +617,7 @@ function strengthList(list){
  (rated?'':'<p class="compareEmpty">No verified results for these opponents yet. Choose <b>All season</b> to compare opponents we’ve already played.</p>')+
  ordered.map(({code,name,team,k,j,match},idx)=>{
   if(team&&team.score!==ordered[idx-1]?.team?.score)position=idx+1
-  const info=team?[team.record+' W–L–T',team.won+'–'+team.lost+' sets',pointDelta(team.pointMargin)+' pts/set']:['Awaiting results']
+  const info=team?[team.record+' W–L–T',team.won+'–'+team.lost+' sets',pointDelta(team.pointMargin)+' pts/set']:['No Wins/Losses Found']
   const mark=team?`<span class="ratingMeter"><span class="meterTrack"><span style="width:${team.score}%"></span></span><b>${team.score.toFixed(1)}</b></span>`:''
   return `<button class="rLine" onclick="scoutReport(${k},${j},${match},false,true)">
    <span class="rPosition${team?'':' pending'}">${team?position:'–'}</span>
@@ -652,7 +652,7 @@ function commonResults(team){
 }
 function resultOverview(code){
  const team=opponentBook.get(code),rank=regionLabel(code)
- if(!team)return '<h3>Awaiting results</h3>'+pendingRecord(code)+(rank?'<p>'+rank+'</p>':'')
+ if(!team)return '<h3>No Wins/Losses Found</h3>'+pendingRecord(code)+(rank?'<p>'+rank+'</p>':'')
  return `<h3>2026–27 results</h3>
  <div class="rTotals"><div><b>${team.record}</b>W–L–T</div><div><b>${team.won}–${team.lost}</b>Sets</div><div><b>${team.score.toFixed(1)}</b>${perceivedLabel()}</div></div>
  <p>${rank?'<strong>'+rank+'</strong> · ':''}${team.events.length===1?'1 tournament · Preliminary':team.events.length+' tournaments'}</p>`
