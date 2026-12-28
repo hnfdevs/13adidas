@@ -226,6 +226,14 @@ body:has(#modal[open] .scout){overflow:hidden}
 .rTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;margin:13px 0;border-radius:12px;text-align:center;font-size:13px;background:#edf3fb;color:#435b7b}
 .rTotals div+div{border-left:1px solid #c9d6e8}
 .rTotals b{color:#112644;display:block;font-size:23px;margin-bottom:3px}
+.psLabel{font:inherit;color:inherit;letter-spacing:inherit;line-height:1.25;padding:3px 0;cursor:help}
+.psLabel i{font:700 11px/1 Georgia,serif;display:inline-grid;place-items:center;width:16px;height:16px;border:1.4px solid currentColor;border-radius:50%;vertical-align:middle}
+.psLabel:focus-visible{outline:2px solid #2682dd;outline-offset:3px;border-radius:5px}
+.strengthCard .psLabel i{color:#ffcf47}
+.rSummary .psLabel{font-weight:700;color:#164c83}
+.rTotals .psLabel{padding:0 3px;overflow-wrap:normal}
+.psLabel .psTip{position:fixed;z-index:1002;inset:auto;max-width:calc(100vw - 20px);width:264px;box-shadow:0 5px 16px #0b213134;border:1px solid #486689;border-radius:10px;padding:10px 13px;color:white;background:#102640;text-align:left;white-space:normal;font:500 14px/1.45 system-ui,sans-serif;letter-spacing:normal}
+.psLabel .psTip[hidden]{display:none}
 .sameTeams{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
 .sameTeams :is(th,td){text-align:center;padding:8px 4px}
 .sameTeams tr{border-top:1px solid #e2e7ef}
@@ -474,7 +482,40 @@ function summarizeResults(games){
  return {games,wins,losses,ties,record:[wins,losses,ties].join('–'),won,lost:sets.length-won,
   rate:games.length?(wins+ties/2)/games.length:null,setRate:sets.length?won/sets.length:null}
 }
-function buildOpponentBook(archive,ranks){
+// Regularized least squares over every verified match. Both sides have opposite
+// targets. Solving together lets indirect results count without counting paths as games.
+function rateMatches(book){
+ const teams=[...book.values()]
+ for(const team of teams){
+  let net=0
+  team.target=0
+  for(const g of team.games){
+   g.points=g.sets.reduce((sum,[us,them])=>sum+us-them,0)
+   net+=g.points
+   const result=g.outcome==='W'?1:g.outcome==='L'?-1:0
+   const margin=Math.max(-10,Math.min(10,g.points/g.sets.length))
+   team.target+=0.8*result+0.02*margin
+  }
+  team.pointMargin=net/(team.won+team.lost)
+ }
+ // Two neutral observations stabilize small samples and disconnected groups.
+ // Each pass uses only the preceding pass, independent of event and row order.
+ let ratings=new Map(teams.map(t=>[t.code,0]))
+ for(let step=0;step<1000;step++){
+  const next=new Map()
+  let change=0
+  for(const t of teams){
+   const opposition=t.games.reduce((n,g)=>n+ratings.get(g.other),0)
+   const value=(opposition+t.target)/(t.games.length+2)
+   next.set(t.code,value)
+   change=Math.max(change,Math.abs(value-ratings.get(t.code)))
+  }
+  ratings=next
+  if(change<1e-10)break
+ }
+ for(const t of teams)t.score=Number((50+50*Math.tanh(ratings.get(t.code))).toFixed(1))
+}
+function buildOpponentBook(archive){
  const book=new Map()
  for(const event of archive.slice().sort((a,b)=>b.date.localeCompare(a.date))){
   const rows=event.teams.map(()=>[])
@@ -494,7 +535,8 @@ function buildOpponentBook(archive,ranks){
   })
  }
  for(const team of book.values())Object.assign(team,summarizeResults(team.events.flatMap(e=>e.games)))
- // Remove all meetings with the subject before estimating each rival's independent record.
+ rateMatches(book)
+ // Show the opponents' other records as context, excluding the subject's own matches.
  for(const team of book.values()){
   const rates=[]
   for(const match of team.games){
@@ -504,34 +546,55 @@ function buildOpponentBook(archive,ranks){
   }
   team.coverage=rates.length
   team.schedule=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:null
-  team.rank=ranks.positions[team.code]||null
-  const percentile=team.rank&&ranks.size>1?(ranks.size-team.rank)/(ranks.size-1):null
-  const metrics=[[team.rate,40],[team.setRate,20],[team.schedule,20],[percentile,20]].filter(([n])=>n!==null)
-  team.score=Number((100*metrics.reduce((n,[v,w])=>n+v*w,0)/metrics.reduce((n,[,w])=>n+w,0)).toFixed(1))
  }
  return book
 }
-const opponentBook=buildOpponentBook(resultArchive,opponentRanks)
+const opponentBook=buildOpponentBook(resultArchive)
 function regionLabel(code){
  const rank=opponentRanks.positions[code]
  return rank?esc(opponentRanks.label)+' #'+rank+' of '+opponentRanks.size:''
 }
-function strengthGuide(){
- return `<details class="ratingGuide"><summary>How we compare opponents</summary>
- <p>Our 0–100 estimate uses verified 2026–27 matches. Match win rate counts for 40%, sets won for 20%, schedule strength for 20% and regional standing for 20%. A tie counts as half a win.</p>
- <p>Schedule strength averages the win rates of opponents with other results, once per meeting, excluding their games against the team being rated. Regional standing scales first place to 100 and last to 0 in the same division. We redistribute missing weights proportionally. Teams need a completed match to get a score.</p>
- <p>Higher scores indicate stronger results so far. A single tournament gives a preliminary comparison. This is a season snapshot, including completed games against Dynasty.</p>
- <p>${link(esc(opponentRanks.label)+' rankings',opponentRanks.url,'ExternalLink','link')} · ${resultDate(opponentRanks.date)} · Filter by age 13 and division Select.</p></details>`
+const strengthHint='Based on previous game wins, not AES rankings. Losses, scoring margins and who beat whom also count.'
+function perceivedLabel(score){
+ const value=score==null?'':' '+score.toFixed(1)
+ return `<button type="button" class="psLabel" aria-description="${strengthHint}"
+  onpointerenter="if(event.pointerType==='mouse')showStrengthTip(this)"
+  onpointerleave="if(event.pointerType==='mouse'&&!this.matches(':focus-visible'))hideStrengthTip()"
+  onfocus="if(this.matches(':focus-visible'))showStrengthTip(this)" onblur="hideStrengthTip()"
+  onclick="showStrengthTip(this)"><span>Perceived Strength${value} <i aria-hidden="true">i</i></span>
+  <span hidden class="psTip" role="tooltip" aria-hidden="true">${strengthHint}</span></button>`
 }
+let activeStrengthTip
+function hideStrengthTip(){
+ if(activeStrengthTip)activeStrengthTip.hidden=true
+ activeStrengthTip=null
+}
+function showStrengthTip(button){
+ hideStrengthTip()
+ const tip=activeStrengthTip=button.querySelector('.psTip')
+ tip.hidden=false
+ const r=button.getBoundingClientRect()
+ const x=Math.max(8,Math.min(r.left+r.width/2-tip.offsetWidth/2,document.documentElement.clientWidth-tip.offsetWidth-8))
+ tip.style.left=x+'px'
+ tip.style.top=(r.bottom+tip.offsetHeight+8<innerHeight?r.bottom:r.top-tip.offsetHeight)+'px'
+}
+function strengthGuide(){
+ return `<details class="ratingGuide"><summary>How Perceived Strength works</summary>
+ <p>We compare all verified 2026–27 matches, including games between other teams. If A beats B and B beats C, that favors A over both teams. Other results can change the order.</p>
+ <p>A win contributes +0.8 and a loss −0.8. A tie starts at zero. Each point of average margin per set adds or subtracts 0.02, up to 10 points per set. Even a narrow win counts more than a tie.</p>
+ <p>We adjust each team’s score for the strength of everyone it played, repeating until the scores settle. Two neutral results temper small samples. The scale runs from 0 to 100, with 50 neutral. Teams need a verified match to receive a score.</p>
+ <p>Official rankings play no part in this estimate. ${link(esc(opponentRanks.label)+' standings',opponentRanks.url,'ExternalLink','link')} · ${resultDate(opponentRanks.date)}</p></details>`
+}
+const pointDelta=n=>(n>0?'+':'')+n.toFixed(1).replace('-','−')
 function pendingRecord(code){
  const checked=checkedOpponents[code]
- return `<p>${checked?'No completed matches found for this team as of '+resultDate(checked)+'.':'No verified match scores on file for this squad yet.'} No strength score yet.</p>`
+ return `<p>${checked?'No completed matches found for this team as of '+resultDate(checked)+'.':'No verified match scores on file for this squad yet.'} Perceived Strength is pending.</p>`
 }
 function opponentBadge(i,j,code){
- const team=opponentBook.get(code),rank=regionLabel(code)
- const label=team?`<b>Season ${team.record} W–L–T</b><span>${team.won}–${team.lost} sets</span><span>Strength ${team.score.toFixed(1)}</span>`:'<b>Awaiting results</b>'
+ const team=opponentBook.get(code)
+ const label=team?`<b>Season ${team.record} W–L–T</b><span>${team.won}–${team.lost} sets</span>${perceivedLabel(team.score)}`:'<b>Awaiting results</b>'
  const last=team?.events.length>1?`<small>Latest · ${esc(team.events[0].event.name)} · ${team.events[0].record}</small>`:''
- return `<div class="rSummary${team?'':' pending'}">${label}${rank?'<span>'+rank+'</span>':''}</div>${last}
+ return `<div class="rSummary${team?'':' pending'}">${label}</div>${last}
  <div class="reportActions"><button class="scoutJump" onclick="scoutReport(${i},${j},true)">Scouting report</button>
  <button class="scoutJump" onclick="scoutReport(${i},${j},true,false,true)">Results &amp; scores</button></div>`
 }
@@ -550,11 +613,11 @@ function strengthList(list){
  const ordered=list.map(t=>({...t,team:opponentBook.get(t.code)})).sort((a,b)=>(b.team?.score??-1)-(a.team?.score??-1))
  const rated=ordered.filter(t=>t.team).length
  let position=0
- return `<p class="compareIntro">${rated} of ${ordered.length} rated · 2026–27 · Match record in wins, losses and ties</p>`+
+ return `<p class="compareIntro">${rated} of ${ordered.length} rated · 2026–27 · Wins, losses, ties and average point margin per set</p>`+
  (rated?'':'<p class="compareEmpty">No verified results for these opponents yet. Choose <b>All season</b> to compare opponents we’ve already played.</p>')+
  ordered.map(({code,name,team,k,j,match},idx)=>{
   if(team&&team.score!==ordered[idx-1]?.team?.score)position=idx+1
-  const info=team?[team.record+' W–L–T',team.won+'–'+team.lost+' sets',regionLabel(code)]:['Awaiting results',regionLabel(code)]
+  const info=team?[team.record+' W–L–T',team.won+'–'+team.lost+' sets',pointDelta(team.pointMargin)+' pts/set']:['Awaiting results']
   const mark=team?`<span class="ratingMeter"><span class="meterTrack"><span style="width:${team.score}%"></span></span><b>${team.score.toFixed(1)}</b></span>`:''
   return `<button class="rLine" onclick="scoutReport(${k},${j},${match},false,true)">
    <span class="rPosition${team?'':' pending'}">${team?position:'–'}</span>
@@ -573,7 +636,7 @@ function opponentComparison(i){
  if(!groups.event.length)return ''
  const titles={event:'Scheduled',pool:'Our pool',season:'All season'}
  const tabs=Object.keys(groups).map(key=>`<button data-comparison="${key}" aria-pressed="${key==='event'}" onclick="chooseComparison(${i},'${key}')">${titles[key]}</button>`).join('')
- return `<section class="card strengthCard"><div class="court flex between"><h3>Opponent strength</h3>${icon('ChartNoAxesColumn')}</div>
+ return `<section class="card strengthCard"><div class="court flex between"><h3>${perceivedLabel()}</h3>${icon('ChartNoAxesColumn')}</div>
  <div class="compareNav" role="group" aria-label="Compare opponents">${tabs}</div>
  <div id="strengthList" aria-live="polite">${strengthList(groups.event)}</div>${strengthGuide()}</section>`
 }
@@ -591,15 +654,18 @@ function resultOverview(code){
  const team=opponentBook.get(code),rank=regionLabel(code)
  if(!team)return '<h3>Awaiting results</h3>'+pendingRecord(code)+(rank?'<p>'+rank+'</p>':'')
  return `<h3>2026–27 results</h3>
- <div class="rTotals"><div><b>${team.record}</b>W–L–T</div><div><b>${team.won}–${team.lost}</b>Sets</div><div><b>${team.score.toFixed(1)}</b>Strength / 100</div></div>
+ <div class="rTotals"><div><b>${team.record}</b>W–L–T</div><div><b>${team.won}–${team.lost}</b>Sets</div><div><b>${team.score.toFixed(1)}</b>${perceivedLabel()}</div></div>
  <p>${rank?'<strong>'+rank+'</strong> · ':''}${team.events.length===1?'1 tournament · Preliminary':team.events.length+' tournaments'}</p>`
 }
 function strengthContext(team){
  const close=team.games.flatMap(g=>g.sets).filter(([x,y])=>Math.abs(x-y)<=3).length
  const field=team.schedule===null?'Schedule strength pending':`Opponent win rate ${asPct(team.schedule)} · ${team.coverage} of ${team.games.length} matches covered`
- const win=team.games.filter(g=>g.outcome==='W'&&g.outside).sort((a,b)=>b.outside.rate-a.outside.rate)[0]
- return `<h3>Strength of schedule</h3><p>${field}. ${close} of ${team.won+team.lost} sets finished within three points.</p>
- ${win?`<p>Best win by opponent record · <b>${esc(opponentBook.get(win.other).name)}</b> (${win.outside.record} in other matches).</p>`:''}`
+ const wins=t=>t.games.filter(g=>g.outcome==='W').map(g=>opponentBook.get(g.other)).sort((a,b)=>b.score-a.score)
+ const best=wins(team)[0]
+ const next=best&&wins(best).find(t=>t!==team)
+ const example=best?`<p>${esc(team.name)} beat <b>${esc(best.name)}</b>${next?', who beat <b>'+esc(next.name)+'</b>':''}.</p>`:''
+ return `<h3>Behind the score</h3><p>Average margin <strong>${pointDelta(team.pointMargin)} points per set</strong>. ${close} of ${team.won+team.lost} sets finished within three points.</p>
+ ${example}<p>${field}.</p>`
 }
 function tournamentTrail({event,place,record,won,lost,games},name){
  const scores=games.flatMap(g=>g.sets)
@@ -609,7 +675,7 @@ function tournamentTrail({event,place,record,won,lost,games},name){
  const matches=games.map(g=>{
   const other=opponentBook.get(g.other)
   return `<div class="pastMatch"><span class="verdict ${g.outcome}">${g.outcome}</span>
-   <div><b>${esc(other.name)}</b><small>${esc(g.stage)} · ${g.outside?g.outside.record+' vs others':'No other results'}</small></div>
+   <div><b>${esc(other.name)}</b><small>${esc(g.stage)} · ${pointDelta(g.points/g.sets.length)} pts/set · ${g.outside?g.outside.record+' vs others':'No other results'}</small></div>
    <div class="setChips">${g.sets.map(([x,y])=>`<span class="${x>y?'taken':''}">${x}–${y}</span>`).join('')}</div></div>`
  }).join('')
  return `<article class="sCard sArticle trail"><p>${resultDate(event.date)} · ${esc(event.division)}</p><h3>${esc(event.name)}</h3>
@@ -968,6 +1034,14 @@ function refreshStatistics(){
 }
 window.addEventListener('focus',refreshStatistics)
 document.addEventListener('visibilitychange',refreshStatistics)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&activeStrengthTip){e.preventDefault();hideStrengthTip()}
+})
+document.addEventListener('pointerdown',e=>{
+ if(activeStrengthTip&&!activeStrengthTip.parentElement.contains(e.target))hideStrengthTip()
+})
+document.addEventListener('scroll',hideStrengthTip,true)
+window.addEventListener('resize',hideStrengthTip)
 window.addEventListener('pageshow',refreshStatistics)
 setInterval(()=>{if($('rows')||$('statsStatus')||$('statsTab')?.hidden)refreshStatistics()},60000)
 window.addEventListener('message',e=>{
