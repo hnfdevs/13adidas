@@ -208,19 +208,47 @@ body:has(#modal[open] .scout){overflow:hidden}
 .compareNav{gap:6px;padding:15px 0 0}
 .compareNav button{border-radius:28px;color:#284769;background:#edf3fa;font-weight:700;font-size:14px;padding:10px 17px}
 .compareNav button[aria-pressed=true]{background:#ffcf47;color:#10223e}
-.compareIntro,.ratingGuide p,.compareEmpty{color:#4d627e;font-size:14px;line-height:1.55;margin:12px 0}
-.compareEmpty{padding:12px 15px;background:#f0f5fc;border-radius:10px;color:#264976}
-.rLine{display:grid;align-items:center;grid-template-columns:30px minmax(0,1fr) minmax(112px,26%) 12px;gap:14px;width:100%;text-align:left;padding:14px 2px;color:#112644;border-block-start:1px solid #e2e8f0;font-size:16px;font-variant-numeric:tabular-nums}
-.rLine:hover,.compareNav button:hover{background:#e5eefb;color:#133963}
-.rName{grid-column:2;overflow-wrap:anywhere}
-.rName:nth-last-child(2){grid-column:2/4}
-.rName small,.pastMatch small{display:block;margin-top:4px;font-size:13px;color:#4e617d}
+.ratingGuide p{color:#4d627e;font-size:14px;line-height:1.55;margin:12px 0}
+.poolHeading{gap:5px 12px;flex-wrap:wrap}
+.poolHeading h3{margin:0}
+.poolHeading .psLabel{color:white;font-size:14px;font-weight:650}
+.poolHeading .psLabel i{color:#ffcf47}
+.poolHeading .psLabel:focus-visible{outline-color:#ffcf47}
+.fieldList .compareIntro{font-size:13px;color:#4d627e;margin:13px 0}
+.poolRows{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.poolRows .ours{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:12px 14px;background:#fff7dc;border-left:4px solid #f9c735}
+.poolRows .ours small{display:block;color:#6d5100;margin-top:2px;font-size:13px}
+.poolRows code{grid-area:code;font-size:12px;color:#4e617d;letter-spacing:.3px}
+.rLine{display:grid;grid-template-columns:29px minmax(0,1fr) minmax(90px,20%) auto;grid-template-areas:"rank name score report" "rank stats score report" "rank code score report";gap:4px 12px;align-items:center;padding:15px 4px;border-top:1px solid #e2e8f0;color:#112644}
+.rLine.pending{grid-template-areas:"rank name name report" "rank stats stats report" "rank code code report"}
+.rName{grid-area:name;font-size:16px;overflow-wrap:anywhere}
+.rLine small{grid-area:stats;color:#445e7b;font-size:13px;line-height:1.35}
+.rPosition{grid-area:rank}
+.poolRows .scoutBtn{grid-area:report;padding:8px 12px;font-size:13px;border-radius:20px;background:#193961;color:white}
+.poolRows .scoutBtn:hover{background:#255389}
+.poolRows .ratingMeter{grid-area:score;min-height:40px;cursor:pointer;border-radius:7px;font-size:16px}
+.poolRows .ratingMeter:hover,.compareNav button:not([aria-pressed=true]):hover{background:#e5eefb;color:#133963}
+.pastMatch small{display:block;margin-top:4px;font-size:13px;color:#4e617d}
+@media(max-width:680px){
+ .rLine,.rLine.pending{grid-template-columns:25px minmax(0,1fr) auto;grid-template-areas:"rank name score" "rank stats stats" ". code report";gap:6px 8px;padding:13px 0}
+ .rLine.pending{grid-template-areas:"rank name name" "rank stats stats" ". code report"}
+ .rName{font-size:15px}
+ .poolRows .ratingMeter{flex-direction:column-reverse;gap:4px;align-items:end;min-height:32px}
+ .poolRows .meterTrack{flex:none;height:5px;width:52px}
+ .poolRows .scoutBtn{min-height:34px;padding:7px 11px;font-size:12px}
+ .poolRows .ours{padding:10px 12px}
+ .poolRows code{font-size:12px}
+}
+@media(max-width:350px){
+ .rLine,.rLine.pending{grid-template-areas:"rank name score" "rank stats stats" "code code report"}
+ .rLine.pending{grid-template-areas:"rank name name" "rank stats stats" "code code report"}
+}
+
 .rPosition,.verdict{display:inline-grid;place-items:center;height:29px;width:29px;background:#1b3e68;color:white;border-radius:9px;font-size:14px;font-weight:750}
 .ratingMeter{flex-wrap:nowrap;gap:9px;color:#19497d;justify-content:end}
 .ratingMeter b{min-width:36px;text-align:right}
 .meterTrack{flex:1;height:8px;background:#e6ecf4;border-radius:8px}
 .meterTrack span{display:block;height:100%;border-radius:8px;background:#2269af}
-.rGo{color:#386492;font-size:23px}
 .ratingGuide{border-top:1px solid #dfe5ef;padding-top:6px;margin-top:6px}
 .ratingGuide summary{color:#1d5187;font-size:14px;font-weight:700;cursor:pointer;padding:10px 0}
 .rTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;margin:13px 0;border-radius:12px;text-align:center;font-size:13px;background:#edf3fb;color:#435b7b}
@@ -229,7 +257,6 @@ body:has(#modal[open] .scout){overflow:hidden}
 .psLabel{font:inherit;color:inherit;letter-spacing:inherit;line-height:1.25;padding:3px 0;cursor:help}
 .psLabel i{font:700 11px/1 Georgia,serif;display:inline-grid;place-items:center;width:16px;height:16px;border:1.4px solid currentColor;border-radius:50%;vertical-align:middle}
 .psLabel:focus-visible{outline:2px solid #2682dd;outline-offset:3px;border-radius:5px}
-.strengthCard .psLabel i{color:#ffcf47}
 .rSummary .psLabel{font-weight:700;color:#164c83}
 .rTotals .psLabel{padding:0 3px;overflow-wrap:normal}
 .psLabel .psTip{position:fixed;z-index:1002;inset:auto;max-width:calc(100vw - 20px);width:264px;box-shadow:0 5px 16px #0b213134;border:1px solid #486689;border-radius:10px;padding:10px 13px;color:white;background:#102640;text-align:left;white-space:normal;font:500 14px/1.45 system-ui,sans-serif;letter-spacing:normal}
@@ -269,10 +296,7 @@ body:has(#modal[open] .scout){overflow:hidden}
  .scout .sNav a{display:none}
  .compareNav{gap:4px;justify-content:space-between}
  .compareNav button{padding:10px 9px;font-size:13px;flex:auto}
- .rLine{grid-template-columns:25px minmax(0,1fr) auto 9px;gap:8px;font-size:15px}
  .rPosition{width:25px;height:25px}
- .ratingMeter{flex-direction:column-reverse;gap:6px;align-items:end}
- .meterTrack{flex:none;height:5px;width:52px}
  .rTotals{font-size:12px}
  .rTotals b{font-size:19px}
  .pastMatch{grid-template-columns:26px minmax(0,1fr);gap:9px}
@@ -599,47 +623,6 @@ function opponentBadge(i,j,code){
  <button class="scoutJump" onclick="scoutReport(${i},${j},true,false,true)">Results &amp; scores</button></div>`
 }
 
-function comparisonGroups(i){
- const scheduled=k=>k===13?[]:allGames(k).map((g,j)=>({code:g.code,name:g.name,k,j,match:true}))
- const unique=list=>[...new Map(list.filter(t=>t.code&&t.code!==homeCode).map(t=>[t.code,t])).values()]
- const groups={event:unique(scheduled(i))}
- const pool=draws[i].pool?.members||[]
- const poolTeams=unique((draws[i].entries||[]).map(([code,name],j)=>({code,name,k:i,j,match:false})).filter(t=>pool.includes(t.code)))
- if(poolTeams.some(t=>!groups.event.some(g=>t.code===g.code)))groups.pool=poolTeams
- groups.season=unique(draws.flatMap((d,k)=>scheduled(k)))
- return groups
-}
-function strengthList(list){
- const ordered=list.map(t=>({...t,team:opponentBook.get(t.code)})).sort((a,b)=>(b.team?.score??-1)-(a.team?.score??-1))
- const rated=ordered.filter(t=>t.team).length
- let position=0
- return `<p class="compareIntro">${rated} of ${ordered.length} rated · 2026–27 · Wins, losses, ties and average point margin per set</p>`+
- (rated?'':'<p class="compareEmpty">No verified results for these opponents yet. Choose <b>All season</b> to compare opponents we’ve already played.</p>')+
- ordered.map(({code,name,team,k,j,match},idx)=>{
-  if(team&&team.score!==ordered[idx-1]?.team?.score)position=idx+1
-  const info=team?[team.record+' W–L–T',team.won+'–'+team.lost+' sets',pointDelta(team.pointMargin)+' pts/set']:['No Wins/Losses Found']
-  const mark=team?`<span class="ratingMeter"><span class="meterTrack"><span style="width:${team.score}%"></span></span><b>${team.score.toFixed(1)}</b></span>`:''
-  return `<button class="rLine" onclick="scoutReport(${k},${j},${match},false,true)">
-   <span class="rPosition${team?'':' pending'}">${team?position:'–'}</span>
-   <span class="rName"><b>${esc(name)}</b><small>${info.filter(Boolean).join(' · ')}</small></span>${mark}
-   <span class="rGo" aria-hidden="true">›</span></button>`
- }).join('')
-}
-function chooseComparison(i,mode){
- const list=comparisonGroups(i)[mode]
- for(const b of document.querySelectorAll('[data-comparison]'))b.setAttribute('aria-pressed',b.dataset.comparison===mode)
- $('strengthList').innerHTML=strengthList(list)
-}
-function opponentComparison(i){
- if(i===13||view!=='Tournaments')return ''
- const groups=comparisonGroups(i)
- if(!groups.event.length)return ''
- const titles={event:'Scheduled',pool:'Our pool',season:'All season'}
- const tabs=Object.keys(groups).map(key=>`<button data-comparison="${key}" aria-pressed="${key==='event'}" onclick="chooseComparison(${i},'${key}')">${titles[key]}</button>`).join('')
- return `<section class="card strengthCard"><div class="court flex between"><h3>${perceivedLabel()}</h3>${icon('ChartNoAxesColumn')}</div>
- <div class="compareNav" role="group" aria-label="Compare opponents">${tabs}</div>
- <div id="strengthList" aria-live="polite">${strengthList(groups.event)}</div>${strengthGuide()}</section>`
-}
 function commonResults(team){
  const us=opponentBook.get(homeCode)
  if(!us)return ''
@@ -993,21 +976,82 @@ function openScoutingLink(){
  const g=allGames(eid).findIndex(x=>same([x.code,x.name]))
  if(g>=0)scoutReport(eid,g,true,true,pane==='results')
 }
+function verifiedPool(i){
+ const {entries=[],pool}=draws[i],keys=pool?.members||[]
+ const members=entries.filter(([code,name])=>keys.includes(code||name))
+ const found=new Set(members.map(([code,name])=>code||name))
+ return keys.length>1&&members.length===keys.length&&found.size===keys.length&&found.has(homeCode)?members:[]
+}
+function comparisonGroups(i,members=verifiedPool(i)){
+ const scheduled=k=>k===13?[]:allGames(k).map((g,j)=>({code:g.code,name:g.name,k,j,match:true}))
+ const unique=list=>[...new Map(list.filter(t=>t.code&&t.code!==homeCode).map(t=>[t.code,t])).values()]
+ const groups={}
+ if(members.length)groups.pool=members.filter(([code])=>code!==homeCode).map(entry=>{
+  const [code,name]=entry
+  return {code,name,k:i,j:draws[i].entries.indexOf(entry),match:false}
+ })
+ const opponents=unique(scheduled(i))
+ if(opponents.length)groups.event=opponents
+ if(groups.pool||groups.event){
+  const season=unique(draws.flatMap((d,k)=>scheduled(k)))
+  if(season.length)groups.season=season
+ }
+ return groups
+}
+function comparisonHeading(i,mode,list){
+ if(mode==='pool')return 'Teams in '+draws[i].pool.name+' · '+(list.length+1)
+ return (mode==='season'?'Season opponents':'Scheduled opponents')+' · '+list.length
+}
+function strengthList(list,home){
+ const ordered=list.map(t=>({...t,team:opponentBook.get(t.code)})).sort((a,b)=>
+  (b.team?.score??-1)-(a.team?.score??-1)||a.name.localeCompare(b.name,'en',{numeric:true}))
+ const rated=ordered.filter(t=>t.team).length
+ const ours=home?`<li class="ours"><div><b>${esc(home[1])}</b><small>Our team · 13 Adidas Tom</small></div><code>${esc(home[0])}</code></li>`:''
+ let position=0
+ const rows=ordered.map(({code,name,team,k,j,match},idx)=>{
+  if(team&&team.score!==ordered[idx-1]?.team?.score)position=idx+1
+  const info=team?`${team.record} W–L–T · ${team.won}–${team.lost} sets · ${pointDelta(team.pointMargin)} pts/set`:'No Wins/Losses Found'
+  const meter=team?`<button class="ratingMeter" aria-label="${esc(name)}, Perceived Strength ${team.score.toFixed(1)}. View results" onclick="scoutReport(${k},${j},${match},false,true)">
+   <span class="meterTrack"><span style="width:${team.score}%"></span></span><b>${team.score.toFixed(1)}</b></button>`:''
+  return `<li class="rLine${team?'':' pending'}">
+   <span class="rPosition${team?'':' pending'}">${team?position:'–'}</span>
+   <b class="rName">${esc(name)}</b><small>${info}</small>
+   <code>${esc(code||'Code pending')}</code>${meter}
+   <button class="btn scoutBtn" aria-label="Scouting report for ${esc(name)}" onclick="scoutReport(${k},${j},${match})">Scouting report</button></li>`
+ }).join('')
+ return `<p class="compareIntro">${rated} of ${ordered.length} opponents rated · 2026–27</p><ul class="poolRows">${ours}${rows}</ul>`
+}
+function chooseComparison(i,mode){
+ const members=verifiedPool(i),list=comparisonGroups(i,members)[mode]
+ if(!list)return
+ for(const b of document.querySelectorAll('[data-comparison]'))b.setAttribute('aria-pressed',b.dataset.comparison===mode)
+ $('teamHeading').textContent=comparisonHeading(i,mode,list)
+ $('strengthList').innerHTML=strengthList(list,mode==='pool'&&members.find(([code])=>code===homeCode))
+ $('eventEntries').hidden=members.length>0&&mode!=='pool'
+}
 function teamList(i){
  if(i===13)return ''
- const d=draws[i], teams=d.entries||[], ours='G13TMDYN4HA'
- const pool=d.pool, members=pool?teams.filter(([code,name])=>pool.members.includes(code||name)):[]
- const ready=members.length>1&&members.length===pool?.members.length&&members.some(([code])=>code===ours)
+ const d=draws[i],teams=d.entries||[],members=verifiedPool(i)
+ const groups=comparisonGroups(i,members),modes=Object.keys(groups),mode=modes[0]
+ const heading=mode?comparisonHeading(i,mode,groups[mode]):'Teams in our pool'
+ const titles={pool:'Our pool',event:'Scheduled',season:'All season'}
+ const nav=modes.length>1?`<div class="compareNav" role="group" aria-label="Compare opponents">${modes.map(key=>
+  `<button data-comparison="${key}" aria-controls="strengthList" aria-pressed="${key===mode}" onclick="chooseComparison(${i},'${key}')">${titles[key]}</button>`).join('')}</div>`:''
+ const home=members.find(([code])=>code===homeCode)
+ const comparison=mode?`${nav}<div id="strengthList" aria-live="polite">${strengthList(groups[mode],home)}</div>${strengthGuide()}`:''
+ const rest=teams.filter(entry=>!members.includes(entry)).sort(([a,x],[b,y])=>(b===homeCode)-(a===homeCode)||x.localeCompare(y,'en',{numeric:true}))
+ const rows=rest.map(entry=>{
+  const [code,name]=entry,ours=code===homeCode
+  return `<li${ours?' class="ours"':''}><div><b>${esc(name)}</b>${ours?'<small>Our team · 13 Adidas Tom</small>':''}</div>${code?'<code>'+esc(code)+'</code>':''}${ours?'':btn('Scouting report','scoutReport('+i+','+teams.indexOf(entry)+')','','scoutBtn')}</li>`
+ }).join('')
+ const division=rest.length?`<details${!home&&rest.length<=12?' open':''}><summary>${home?'Other division entries':'All division entries'} · ${rest.length} teams</summary><ul class="entries">${rows}</ul></details>`:''
  const source=link('Official event page',d.entrySource||events[i][6],'ExternalLink','link')
- const checked=d.entriesChecked?new Date(d.entriesChecked+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''
- function rows(list){
-  const sorted=list.slice().sort(([a,x],[b,y])=>(b===ours)-(a===ours)||x.localeCompare(y,'en',{numeric:true}))
-  return '<ul class="entries">'+sorted.map(entry=>{const [code,name]=entry;return '<li'+(code===ours?' class="ours"':'')+'><div><b>'+esc(name)+'</b>'+(code===ours?'<small>Our team · 13 Adidas Tom</small>':'')+'</div>'+(code?'<code>'+esc(code)+'</code>':'')+(code===ours?'':btn('Scouting report','scoutReport('+i+','+teams.indexOf(entry)+')','','scoutBtn'))+'</li>'}).join('')+'</ul>'
- }
- const heading=ready?'Teams in '+esc(pool.name)+' · '+members.length:'Teams in our pool'
- const division=teams.length?'<details'+(!ready&&teams.length<=12?' open':'')+'><summary>All division entries · '+teams.length+' teams</summary>'+rows(teams)+'</details>':''
- return '<section class="card fieldList"><div class="court flex between"><h3>'+heading+'</h3>'+icon('Volleyball')+'</div>'+(ready?rows(members):'<p>Pool assignments pending.</p>')+division+'<p class="muted">'+(checked?'Entries verified '+checked+' · ':'')+source+'</p></section>'
+ const checked=d.entriesChecked?'Entries verified '+resultDate(d.entriesChecked)+' · ':''
+ return `<section class="card fieldList"><div class="court flex between poolHeading"><h3 id="teamHeading">${esc(heading)}</h3>${mode?perceivedLabel():icon('Volleyball')}</div>
+ ${home?'':'<p>Pool assignments pending.</p>'}${comparison}
+ <div id="eventEntries">${division}<p class="muted">${checked}${source}</p></div></section>`
 }
+
 // The public hub knows only which tournament IDs have a saved report.
 // Credentials and report data stay in the private, read-only viewer.
 const reportsOrigin='https://dynasty-13-reviews.bretthuser.workers.dev'
@@ -1157,7 +1201,7 @@ function detailTabs(i){
 function detail(){
  let i=eid,e=events[i]
  main.innerHTML='<button class="back" onclick="go(\'Tournaments\')">'+icon('ArrowLeft')+' All tournaments</button><div class="head">'+award(i)+'<div class="eyebrow">'+date(i)+' / 13 '+e[3]+'</div><h1>'+esc(e[2])+'</h1>'+icon('MapPin')+' '+esc(e[4]+', '+(e[7]||e[5]))+'<div class="flex">'+directions(i,'btn gold')+btn('Calendar','calendar('+i+')','CalendarPlus','ghost')+btn('Score sheet','sheet('+i+')','FileDown','ghost')+btn('Stats sheet','statsMenu('+i+')','ChartNoAxesColumn','ghost')+reviewLink(i,'btn ghost')+updates('btn ghost')+'</div></div>'+(notice(i)?'<div class="notice">'+esc(notice(i))+'</div>':'')+detailTabs(i)+(tab==='AES'?'<section id="panel" aria-label="AES Format File"></section>':tab==='Statistics'?'<section id="panel" aria-label="Tournament statistics"></section>':'<div class="layout"><section id="panel"></section><aside>'+rotation(i)+summary()+'</aside></div>')
- $('panel').innerHTML=tab==='Matches'?matchList(i)+opponentComparison(i)+teamList(i):tab==='Statistics'?statisticsPanel(i):tab==='AES'?aesPanel(i):tab==='Files'?documents(i):adminPanel(i)
+ $('panel').innerHTML=tab==='Matches'?matchList(i)+teamList(i):tab==='Statistics'?statisticsPanel(i):tab==='AES'?aesPanel(i):tab==='Files'?documents(i):adminPanel(i)
  refreshStatistics()
 }
 function matchList(i){
