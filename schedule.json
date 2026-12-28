@@ -208,10 +208,43 @@
       "Select",
       "New Century Fieldhouse",
       "Gardner, KS",
-      "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740",
+      "https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=740",
       "551 New Century Pkwy, New Century, KS 66031"
     ],
-    "matches": [],
+    "matches": [
+      {
+        "day": "2027-01-03",
+        "name": "Midwest Jrs. G13-3",
+        "code": "G13MWJRS3HA",
+        "label": "Match 1 / 8:00 AM",
+        "court": "Court 1",
+        "max": 3
+      },
+      {
+        "day": "2027-01-03",
+        "name": "KS Networks G13-4",
+        "code": "G13KNVBC4HA",
+        "label": "Match 2 / 8:50 AM",
+        "court": "Court 1",
+        "max": 3
+      },
+      {
+        "day": "2027-01-03",
+        "name": "Kansas Krush G13-2",
+        "code": "G13KRUSH2HA",
+        "label": "Match 4",
+        "court": "Court 2",
+        "max": 3
+      },
+      {
+        "day": "2027-01-03",
+        "name": "Midwest Jrs. G13-1",
+        "code": "G13MWJRS1HA",
+        "label": "Match 6",
+        "court": "Court 2",
+        "max": 3
+      }
+    ],
     "entries": [
       [
         "G13MWJRS1HA",
@@ -242,9 +275,60 @@
         "MAVS KC Select G13-1"
       ]
     ],
-    "entriesChecked": "2026-12-27",
+    "entriesChecked": "2026-12-28",
     "entrySource": "https://hoaonline.org/TRN/TR3_TRNcnf.C.php?dtlno=740",
-    "sequence": 2
+    "sequence": 3,
+    "pool": {
+      "name": "Pool A",
+      "members": [
+        "G13TMDYN4HA",
+        "G13EMPVB1HA",
+        "G13MWJRS1HA",
+        "G13MWJRS3HA",
+        "G13KRUSH2HA",
+        "G13KNVBC4HA",
+        "G13MAVSC1HA"
+      ]
+    },
+    "court": "Pool A / Courts 1 and 2",
+    "rotation": [
+      [
+        "Match 1 / 8:00 AM",
+        "Play",
+        "Midwest Jrs. G13-3 / Court 1"
+      ],
+      [
+        "Match 2 / 8:50 AM",
+        "Play",
+        "KS Networks G13-4 / Court 1"
+      ],
+      [
+        "Match 3",
+        "Ref",
+        "Empire VBC G13-1 vs Midwest Jrs. G13-3 / Court 1"
+      ],
+      [
+        "Match 4",
+        "Play",
+        "Kansas Krush G13-2 / Court 2"
+      ],
+      [
+        "Match 5",
+        "Ref",
+        "Kansas Krush G13-2 vs Empire VBC G13-1 / Court 2"
+      ],
+      [
+        "Match 6",
+        "Play",
+        "Midwest Jrs. G13-1 / Court 2"
+      ],
+      [
+        "Match 7",
+        "Off",
+        "No play or officiating assignment"
+      ]
+    ],
+    "notice": "Doors open at 7:15 AM. Match times are approximate. Pool play is two sets to 25, starting at 4–4. Check HOA Friday afternoon for revisions. Playoff assignments are pending."
   },
   {
     "event": [
