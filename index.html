@@ -319,6 +319,12 @@ body:has(#modal[open] .scout){overflow:hidden}
 .rankings .rankStatus{display:inline;padding:0;min-height:0;font:inherit;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rankStatus:focus-visible{outline:2px solid #ffcf49}
 .aesBadge{display:inline-block;white-space:nowrap;border-radius:6px;padding:3px 6px;font:700 12px/1.3 Arial;background:#e4f0fe;color:#184a7c;vertical-align:middle}
+.hoaBadge{display:block;width:fit-content;max-width:100%;margin:5px 0 3px;padding:5px 8px;border:0;border-radius:6px;background:#e3f4ee;color:#095941;font:600 12px/1.4 Arial,sans-serif;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.hoaBadge.mutedRank{background:#edf2f8;color:#465974}
+button.hoaBadge:hover{background:#d1e7fb;color:#153f72;text-decoration:underline}
+button.hoaBadge:focus-visible{outline:2px solid #245d9f;outline-offset:2px}
+.sInfo .hoaBadge{margin:0}
+@media(max-width:510px){button.hoaBadge{padding:7px 8px}}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -399,21 +405,43 @@ function rankText(r){
  if(r?.status==='not_listed')return 'Not listed'
  return 'Unverified'
 }
-function hoaEntry(){
- const r=scouting.teams?.[homeCode]?.rankings?.HOA
- if(r?.scope==='HOA Girls 13 Select'&&r.status==='verified'&&Number.isInteger(r.rank)&&r.rank>0&&
-    Number.isInteger(r.teamCount)&&r.rank<=r.teamCount&&/^\d{4}-\d{2}-\d{2}$/.test(r.asOf))return r
- if(!scouting.teams&&opponentRanks.positions[homeCode])return {
-  status:'verified',rank:opponentRanks.positions[homeCode],teamCount:opponentRanks.size,asOf:opponentRanks.date
+function hoaEntry(code=homeCode){
+ if(!/^G\d{2}[A-Z0-9]{6}HA$/.test(code))return null
+ const r=scouting.teams?.[code]?.rankings?.HOA
+ const group='HOA Girls '+code.slice(1,3)
+ if(r&&/^\d{4}-\d{2}-\d{2}$/.test(r.asOf)){
+  if(r.status==='not_listed'&&r.scope===group)return r
+  const valid=code===homeCode?r.scope==='HOA Girls 13 Select':
+    [group+' Select',group+' Premier','HOA Coed '+code.slice(1,3)+' Select'].includes(r.scope)
+  if(valid&&r.status==='verified'&&Number.isInteger(r.rank)&&r.rank>0&&Number.isInteger(r.teamCount)&&r.rank<=r.teamCount)return r
+ }
+ if(!scouting.teams&&opponentRanks.positions[code])return {
+  status:'verified',scope:'HOA Girls 13 Select',rank:opponentRanks.positions[code],teamCount:opponentRanks.size,asOf:opponentRanks.date
  }
  return null
 }
-function showHOARank(){
- const r=hoaEntry()
- const details=r?'<h3>Girls 13 Select · #'+r.rank+' of '+r.teamCount+'</h3><p>Regional standings as of '+resultDate(r.asOf)+'</p>'+
-  (Number.isFinite(r.rating)?'<p>Rating '+r.rating.toFixed(2)+'</p>':'')+
-  (Number.isInteger(r.setsWon)&&Number.isInteger(r.setsLost)?'<p>Sets won–lost · '+r.setsWon+'–'+r.setsLost+'</p>':''):'<p>Girls 13 Select ranking unverified.</p>'
- dialog('HOA Regional ranking','<p>Dynasty 13 Adidas Tom · '+homeCode+'</p>'+details+link('View HOA standings',opponentRanks.url)+'<p>Select level 13 and division Select.</p>')
+function hoaText(code){
+ if(!code)return 'Code pending'
+ if(/^[A-Z0-9]{11}$/.test(code)&&!code.endsWith('HA'))return 'Outside HOA'
+ const r=hoaEntry(code)
+ if(r?.status!=='verified')return rankText(r)
+ return '#'+r.rank+' of '+r.teamCount+' · '+r.scope.replace(/^HOA (Girls )?/,'')
+}
+function hoaBadge(code,name,interactive=true){
+ const r=hoaEntry(code),text='HOA Regional ranking · '+hoaText(code)
+ const attr='class="hoaBadge'+(r?.status==='verified'?'':' mutedRank')+'"'+(r?' title="HOA standings · '+resultDate(r.asOf)+'"':'')
+ if(!r||!interactive)return '<span '+attr+'>'+text+'</span>'
+ return '<button type="button" '+attr+' data-code="'+esc(code)+'" data-name="'+esc(name)+'" onclick="showHOARank(this.dataset.code,this.dataset.name)">'+text+'</button>'
+}
+function showHOARank(code=homeCode,name='Dynasty 13 Adidas Tom'){
+ const r=hoaEntry(code)
+ const level=code.slice(1,3)
+ const division=r?.status==='verified'?r.scope.split(' ').at(-1):'Select and Premier separately'
+ const summary=r?.status==='verified'?r.scope.slice(4)+' · #'+r.rank+' of '+r.teamCount:'Girls '+level+' · '+hoaText(code)
+ const details='<h3>'+esc(summary)+'</h3>'+(r?'<p>Regional standings as of '+resultDate(r.asOf)+'</p>':'')+
+  (Number.isFinite(r?.rating)?'<p>Rating '+r.rating.toFixed(2)+'</p>':'')+
+  (Number.isInteger(r?.setsWon)&&Number.isInteger(r.setsLost)?'<p>Sets won–lost · '+r.setsWon+'–'+r.setsLost+'</p>':'')
+ dialog('HOA Regional ranking','<p>'+esc(name)+' · '+esc(code)+'</p>'+details+link('View HOA standings',opponentRanks.url)+'<p>Check level '+esc(level)+' and division '+division+'.</p>')
 }
 function rankingStrip(){
  const hoa=rankText(hoaEntry())
@@ -640,8 +668,8 @@ function buildOpponentBook(archive){
 }
 const opponentBook=buildOpponentBook(resultArchive)
 function regionLabel(code){
- const rank=opponentRanks.positions[code]
- return rank?'HOA Regional ranking · 13 Select · #'+rank+' of '+opponentRanks.size:''
+ const r=hoaEntry(code)
+ return r?link('HOA Regional ranking · '+hoaText(code),opponentRanks.url,'ExternalLink','link')+' · '+resultDate(r.asOf):''
 }
 const strengthHint='Based on previous game wins, not AES rankings. Losses, scoring margins and who beat whom also count.'
 function perceivedLabel(score){
@@ -672,7 +700,7 @@ function strengthGuide(){
  <p>We compare all verified 2026–27 matches, including games between other teams. If A beats B and B beats C, that favors A over both teams. Other results can change the order.</p>
  <p>A win contributes +0.8 and a loss −0.8. A tie starts at zero. Each point of average margin per set adds or subtracts 0.02, up to 10 points per set. Even a narrow win counts more than a tie.</p>
  <p>We adjust each team’s score for the strength of everyone it played, repeating until the scores settle. Two neutral results temper small samples. The scale runs from 0 to 100, with 50 neutral. Teams need a verified match to receive a score.</p>
- <p>Official rankings play no part in this estimate. ${link(esc(opponentRanks.label)+' standings',opponentRanks.url,'ExternalLink','link')} · ${resultDate(opponentRanks.date)}</p></details>`
+ <p>Official rankings play no part in this estimate. ${link('HOA regional standings',opponentRanks.url,'ExternalLink','link')}</p></details>`
 }
 const pointDelta=n=>(n>0?'+':'')+n.toFixed(1).replace('-','−')
 function pendingRecord(code){
@@ -723,7 +751,7 @@ function tournamentTrail({event,place,record,won,lost,games},name){
  const matches=games.map(g=>{
   const other=opponentBook.get(g.other)
   return `<div class="pastMatch"><span class="verdict ${g.outcome}">${g.outcome}</span>
-   <div><b>${esc(other.name)}</b><small>${esc(g.stage)} · ${pointDelta(g.points/g.sets.length)} pts/set · ${g.outside?g.outside.record+' vs others':'No other results'}</small></div>
+   <div><b>${esc(other.name)}</b>${hoaBadge(g.other,other.name,false)}<small>${esc(g.stage)} · ${pointDelta(g.points/g.sets.length)} pts/set · ${g.outside?g.outside.record+' vs others':'No other results'}</small></div>
    <div class="setChips">${g.sets.map(([x,y])=>`<span class="${x>y?'taken':''}">${x}–${y}</span>`).join('')}</div></div>`
  }).join('')
  return `<article class="sCard sArticle trail"><p>${resultDate(event.date)} · ${esc(event.division)}</p><h3>${esc(event.name)}</h3>
@@ -970,7 +998,7 @@ function scoutReport(i,j,match=false,standalone=false,resultsFirst=false){
  const header='<div class="sTop"><svg class="sBall" aria-hidden="true" viewBox="0 0 160 160"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="70"/>'+
  [0,120,240].map(a=>'<path transform="rotate('+a+' 80 80)" d="M80 80 Q50 58 58 14 M71 101 Q26 69 38 24 M60 118 Q10 87 18 47"/>').join('')+'</svg>'+
  '<div class="sTools">'+(standalone?'':'<a href="'+esc(deep)+'" target="_blank" rel="noopener" title="Open report in a new tab" aria-label="Open report in a new tab">'+icon('ExternalLink')+'</a>')+'<button aria-label="Close" title="Close report" id="sClose">×</button></div>'+
- '<div class="eyebrow">Scouting report / '+esc(d.event[2])+'</div><h2 id="sTitle">'+esc(name)+'</h2><div class="sInfo"><b>'+status+'</b>'+(code?'<code>'+esc(code)+'</code>':'')+(block?'<span>Head coach · '+esc(block[0])+'</span>':'')+'</div></div>'
+ '<div class="eyebrow">Scouting report / '+esc(d.event[2])+'</div><h2 id="sTitle">'+esc(name)+'</h2><div class="sInfo"><b>'+status+'</b>'+(code?'<code>'+esc(code)+'</code>':'')+hoaBadge(code,name,false)+(block?'<span>Head coach · '+esc(block[0])+'</span>':'')+'</div></div>'
  modal.innerHTML='<div class="scout'+(standalone?' standalone':'')+'">'+header+
  '<div class="sNav" role="group" aria-label="Scouting sections"><button data-show="sRoster">Roster <span>'+names.length+'</span></button><button data-show="sResults">Results</button><button data-show="sMatch">Matchup</button><button data-show="sNotes">My notes</button>'+
  '<a href="'+esc(sourceURL)+'" target="_blank" rel="noopener noreferrer" aria-label="Open roster source"><span>'+(src.roster?'Roster source':'Find roster')+' </span>'+icon('ExternalLink')+'</a></div>'+
@@ -1071,7 +1099,7 @@ function strengthList(list,home){
  const ordered=list.map(t=>({...t,team:opponentBook.get(t.code)})).sort((a,b)=>
   (b.team?.score??-1)-(a.team?.score??-1)||a.name.localeCompare(b.name,'en',{numeric:true}))
  const rated=ordered.filter(t=>t.team).length
- const ours=home?`<li class="ours"><div><b>${esc(home[1])}${aesBadge(home[0])}</b><small>Our team · 13 Adidas Tom</small></div><code>${esc(home[0])}</code></li>`:''
+ const ours=home?`<li class="ours"><div><b>${esc(home[1])}${aesBadge(home[0])}</b>${hoaBadge(home[0],home[1])}<small>Our team · 13 Adidas Tom</small></div><code>${esc(home[0])}</code></li>`:''
  let position=0
  const rows=ordered.map(({code,name,team,k,j,match},idx)=>{
   if(team&&team.score!==ordered[idx-1]?.team?.score)position=idx+1
@@ -1080,7 +1108,7 @@ function strengthList(list,home){
    <span class="meterTrack"><span style="width:${team.score}%"></span></span><b>${team.score.toFixed(1)}</b></button>`:''
   return `<li class="rLine${team?'':' pending'}">
    <span class="rPosition${team?'':' pending'}">${team?position:'–'}</span>
-   <b class="rName">${esc(name)}${aesBadge(code)}</b><small>${info}</small>
+   <div class="rName"><b>${esc(name)}${aesBadge(code)}</b>${hoaBadge(code,name)}</div><small>${info}</small>
    <code>${esc(code||'Code pending')}</code>${meter}
    <button class="btn scoutBtn" aria-label="Scouting report for ${esc(name)}" onclick="scoutReport(${k},${j},${match})">Scouting report</button></li>`
  }).join('')
@@ -1107,7 +1135,7 @@ function teamList(i){
  const rest=teams.filter(entry=>!members.includes(entry)).sort(([a,x],[b,y])=>(b===homeCode)-(a===homeCode)||x.localeCompare(y,'en',{numeric:true}))
  const rows=rest.map(entry=>{
   const [code,name]=entry,ours=code===homeCode
-  return `<li${ours?' class="ours"':''}><div><b>${esc(name)}${aesBadge(code)}</b>${ours?'<small>Our team · 13 Adidas Tom</small>':''}</div>${code?'<code>'+esc(code)+'</code>':''}${ours?'':btn('Scouting report','scoutReport('+i+','+teams.indexOf(entry)+')','','scoutBtn')}</li>`
+  return `<li${ours?' class="ours"':''}><div><b>${esc(name)}${aesBadge(code)}</b>${hoaBadge(code,name)}${ours?'<small>Our team · 13 Adidas Tom</small>':''}</div>${code?'<code>'+esc(code)+'</code>':''}${ours?'':btn('Scouting report','scoutReport('+i+','+teams.indexOf(entry)+')','','scoutBtn')}</li>`
  }).join('')
  const ranked=rest.filter(([code])=>aesBadge(code)).length
  const division=rest.length?`<details${!home&&rest.length<=12?' open':''}><summary>${home?'Other division entries':'All division entries'} · ${rest.length} teams${ranked?' · '+ranked+' AES ranked':''}</summary><ul class="entries">${rows}</ul></details>`:''
@@ -1272,7 +1300,7 @@ function detail(){
 }
 function matchList(i){
  const tournament=view==='Tournaments'
- return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+aesBadge(g.code)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small>'+(i!==13&&g.code?tournament?opponentBadge(i,j,g.code):'<button class="scoutJump" onclick="scoutReport('+i+','+j+',true)">Scouting report</button>':'')+'</div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
+ return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+aesBadge(g.code)+'</h3>'+(i===13?'':hoaBadge(g.code,g.name))+'<small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small>'+(i!==13&&g.code?tournament?opponentBadge(i,j,g.code):'<button class="scoutJump" onclick="scoutReport('+i+','+j+',true)">Scouting report</button>':'')+'</div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
 }
 function results(){main.innerHTML='<div class="page layout"><section><h2>Season results</h2>'+byDate((e,i)=>games(i).some(g=>g.result)?'<h3 class="sp">'+esc(e[2])+'</h3>'+matchList(i):'').join('')+(!games(-1).some(g=>g.result)?'<div class="card sp"><p>Results will appear here after the first match is recorded.</p></div>':'')+'</section><aside>'+summary()+medalTally(true)+'</aside></div>'}
 function forms(){main.innerHTML='<div class="page"><div class="flex between wrapIt"><h2>Forms & documents</h2>'+(admin?btn('Add PDF','upload(-1,\'pdf\')','Upload'):'')+'</div><div class="sp">'+byDate((e,i)=>documents(i)).join('')+'</div></div>'}
