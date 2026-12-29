@@ -1,6 +1,16 @@
 {
   "season": "2026-27",
   "checked": "2026-12-28",
+  "sources": {
+    "AES": {
+      "scope": "Girls 13U national",
+      "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+      "rankingsUrl": "https://www.advancedeventsystems.com/api/ranking/130002/100213/2026/national/aes?$count=true",
+      "metadataUrl": "https://www.advancedeventsystems.com/api/ranking/metadata/aes",
+      "asOf": "2026-12-22",
+      "teamCount": 582
+    }
+  },
   "teams": {
     "G12TMDYN1HA": {
       "rankings": {
