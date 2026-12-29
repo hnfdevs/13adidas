@@ -210,7 +210,7 @@ body:has(#modal[open] .scout){overflow:hidden}
 .compareNav button[aria-pressed=true]{background:#ffcf47;color:#10223e}
 .ratingGuide p{color:#4d627e;font-size:14px;line-height:1.55;margin:12px 0}
 .poolHeading{gap:5px 12px;flex-wrap:wrap}
-.poolHeading h3{margin:0}
+.poolHeading h3{margin:0;text-wrap:balance}
 .poolHeading .psLabel{color:white;font-size:14px;font-weight:650}
 .poolHeading .psLabel i{color:#ffcf47}
 .poolHeading .psLabel:focus-visible{outline-color:#ffcf47}
@@ -999,7 +999,7 @@ function comparisonGroups(i,members=verifiedPool(i)){
  return groups
 }
 function comparisonHeading(i,mode,list){
- if(mode==='pool')return 'Teams in '+draws[i].pool.name+' · '+(list.length+1)
+ if(mode==='pool')return 'All teams in our pool ('+draws[i].pool.name+' / '+(list.length+1)+' teams registered)'
  return (mode==='season'?'Season opponents':'Scheduled opponents')+' · '+list.length
 }
 function strengthList(list,home){
