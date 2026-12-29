@@ -999,7 +999,7 @@ function comparisonGroups(i,members=verifiedPool(i)){
  return groups
 }
 function comparisonHeading(i,mode,list){
- if(mode==='pool')return 'All teams in our pool ('+draws[i].pool.name+' / '+(list.length+1)+' teams registered)'
+ if(mode==='pool')return '('+draws[i].pool.name+' | '+(list.length+1)+' teams registered)'
  return (mode==='season'?'Season opponents':'Scheduled opponents')+' · '+list.length
 }
 function strengthList(list,home){
