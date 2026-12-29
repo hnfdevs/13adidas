@@ -1816,6 +1816,17 @@
           "scope": "Girls 13U national",
           "asOf": "2026-12-27",
           "url": "https://www.vbnerd.com/clubtracker/teams/165149"
+        },
+        "HOA": {
+          "status": "verified",
+          "scope": "HOA Girls 13 Select",
+          "asOf": "2026-12-28",
+          "rank": 4,
+          "teamCount": 39,
+          "rating": 120.08,
+          "setsWon": 8,
+          "setsLost": 4,
+          "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
     },
