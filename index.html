@@ -311,6 +311,9 @@ body:has(#modal[open] .scout){overflow:hidden}
  .line:has(.reportActions) .grow{grid-column:1/-1}
 }
 
+.rankings .aesStatus{display:inline;padding:0;min-height:0;font:inherit;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.aesStatus:focus-visible{outline:2px solid #ffcf49}
+.aesBadge{display:inline-block;white-space:nowrap;border-radius:6px;padding:3px 6px;font:700 12px/1.3 Arial;background:#e4f0fe;color:#184a7c;vertical-align:middle}
 </style></head><body><header><div class="wrap" id="bar"></div></header><main class="wrap" id="main"></main><footer class="wrap flex between wrapIt" id="foot"></footer><div id="halo" hidden></div><dialog id="guide" aria-labelledby="tourTitle" aria-describedby="tourBody"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const familyCopy=true, familyData=[];
@@ -371,9 +374,48 @@ function route(){let [v,i,t]=location.hash.slice(1).split('/');view=['Home','Tou
 }
 const logo='<img class="logo" width="44" height="44" style="object-fit:contain;flex-shrink:0;border-radius:20%" alt="Viper Volleyball" src="./viper-192.png">'
 // Overall girls 13U national positions, verified by USAV code for 2026–27.
-const nationalRanks={AES:null,TM2Sign:null,VBNerd:null}
+const aesNationalURL='https://www.advancedeventsystems.com/rankings/Female/U13/aes'
+let scouting={}
+async function loadRankings(){
+ try{
+  const res=await fetch('./scouting.json',{cache:'no-store',signal:AbortSignal.timeout(3500)})
+  if(!res.ok)return
+  const data=await res.json()
+  if(data.season==='2026-27'&&data.teams)scouting=data
+ }catch{/* Keep schedules usable offline. No data means unverified. */}
+}
+function nationalEntry(code,source='AES'){
+ const r=scouting.teams?.[code]?.rankings?.[source]
+ return r?.scope==='Girls 13U national'&&/^\d{4}-\d{2}-\d{2}$/.test(r.asOf)?r:null
+}
+function rankText(r){
+ if(r?.status==='verified'&&Number.isInteger(r.rank)&&r.rank>0)return '#'+r.rank.toLocaleString('en-US')
+ if(r?.status==='unranked')return 'Unranked'
+ if(r?.status==='not_listed')return 'Not listed'
+ return 'Unverified'
+}
 function rankingStrip(){
- return '<div class="rankings" role="group" aria-label="Girls 13U national rankings">'+Object.entries(nationalRanks).map(([source,rank])=>'<span>'+source+'<b>'+(Number.isInteger(rank)&&rank>0?'#'+rank.toLocaleString('en-US'):'Unranked')+'</b></span>').join('')+'</div>'
+ return '<div class="rankings" role="group" aria-label="Girls 13U national rankings">'+['AES','TM2Sign','VBNerd'].map(source=>{
+  const r=nationalEntry(homeCode,source),label=rankText(r)
+  const value=source==='AES'?'<button type="button" class="aesStatus" onclick="showAESRank()" aria-label="AES national ranking, '+label+'. View details">'+label+'</button>':label
+  return '<span>'+source+'<b>'+value+'</b></span>'
+ }).join('')+'</div>'
+}
+function showAESRank(){
+ const r=nationalEntry(homeCode)
+ const date=r?' · '+resultDate(r.asOf):''
+ const detail=r?.status==='not_listed'?'This team code was absent from the published national list.':!r?'National ranking data is currently unavailable.':''
+ dialog('AES Power Rankings','<p>Dynasty 13 Adidas Tom · '+homeCode+'</p><h3>Girls 13U national · '+rankText(r)+'</h3><p>2026–27'+date+'</p><p>'+detail+'</p>'+link('View AES rankings',aesNationalURL))
+}
+function aesBadge(code){
+ const r=nationalEntry(code)
+ if(r?.status!=='verified'||!rankText(r).startsWith('#'))return ''
+ return ' <span class="aesBadge" title="Girls 13U national · '+resultDate(r.asOf)+'">AES '+rankText(r)+'</span>'
+}
+function aesOverview(code){
+ const r=nationalEntry(code)
+ if(!r)return ''
+ return '<p>'+link('AES national · '+rankText(r),aesNationalURL,'ExternalLink','link')+' · '+resultDate(r.asOf)+'</p>'
 }
 const podium=['Gold','Silver','Bronze']
 function medalPlace(i){
@@ -635,8 +677,8 @@ function commonResults(team){
 }
 function resultOverview(code){
  const team=opponentBook.get(code),rank=regionLabel(code)
- if(!team)return '<h3>No Wins/Losses Found</h3>'+pendingRecord(code)+(rank?'<p>'+rank+'</p>':'')
- return `<h3>2026–27 results</h3>
+ if(!team)return aesOverview(code)+'<h3>No Wins/Losses Found</h3>'+pendingRecord(code)+(rank?'<p>'+rank+'</p>':'')
+ return aesOverview(code)+`<h3>2026–27 results</h3>
  <div class="rTotals"><div><b>${team.record}</b>W–L–T</div><div><b>${team.won}–${team.lost}</b>Sets</div><div><b>${team.score.toFixed(1)}</b>${perceivedLabel()}</div></div>
  <p>${rank?'<strong>'+rank+'</strong> · ':''}${team.events.length===1?'1 tournament · Preliminary':team.events.length+' tournaments'}</p>`
 }
@@ -1006,7 +1048,7 @@ function strengthList(list,home){
  const ordered=list.map(t=>({...t,team:opponentBook.get(t.code)})).sort((a,b)=>
   (b.team?.score??-1)-(a.team?.score??-1)||a.name.localeCompare(b.name,'en',{numeric:true}))
  const rated=ordered.filter(t=>t.team).length
- const ours=home?`<li class="ours"><div><b>${esc(home[1])}</b><small>Our team · 13 Adidas Tom</small></div><code>${esc(home[0])}</code></li>`:''
+ const ours=home?`<li class="ours"><div><b>${esc(home[1])}${aesBadge(home[0])}</b><small>Our team · 13 Adidas Tom</small></div><code>${esc(home[0])}</code></li>`:''
  let position=0
  const rows=ordered.map(({code,name,team,k,j,match},idx)=>{
   if(team&&team.score!==ordered[idx-1]?.team?.score)position=idx+1
@@ -1015,7 +1057,7 @@ function strengthList(list,home){
    <span class="meterTrack"><span style="width:${team.score}%"></span></span><b>${team.score.toFixed(1)}</b></button>`:''
   return `<li class="rLine${team?'':' pending'}">
    <span class="rPosition${team?'':' pending'}">${team?position:'–'}</span>
-   <b class="rName">${esc(name)}</b><small>${info}</small>
+   <b class="rName">${esc(name)}${aesBadge(code)}</b><small>${info}</small>
    <code>${esc(code||'Code pending')}</code>${meter}
    <button class="btn scoutBtn" aria-label="Scouting report for ${esc(name)}" onclick="scoutReport(${k},${j},${match})">Scouting report</button></li>`
  }).join('')
@@ -1042,9 +1084,10 @@ function teamList(i){
  const rest=teams.filter(entry=>!members.includes(entry)).sort(([a,x],[b,y])=>(b===homeCode)-(a===homeCode)||x.localeCompare(y,'en',{numeric:true}))
  const rows=rest.map(entry=>{
   const [code,name]=entry,ours=code===homeCode
-  return `<li${ours?' class="ours"':''}><div><b>${esc(name)}</b>${ours?'<small>Our team · 13 Adidas Tom</small>':''}</div>${code?'<code>'+esc(code)+'</code>':''}${ours?'':btn('Scouting report','scoutReport('+i+','+teams.indexOf(entry)+')','','scoutBtn')}</li>`
+  return `<li${ours?' class="ours"':''}><div><b>${esc(name)}${aesBadge(code)}</b>${ours?'<small>Our team · 13 Adidas Tom</small>':''}</div>${code?'<code>'+esc(code)+'</code>':''}${ours?'':btn('Scouting report','scoutReport('+i+','+teams.indexOf(entry)+')','','scoutBtn')}</li>`
  }).join('')
- const division=rest.length?`<details${!home&&rest.length<=12?' open':''}><summary>${home?'Other division entries':'All division entries'} · ${rest.length} teams</summary><ul class="entries">${rows}</ul></details>`:''
+ const ranked=rest.filter(([code])=>aesBadge(code)).length
+ const division=rest.length?`<details${!home&&rest.length<=12?' open':''}><summary>${home?'Other division entries':'All division entries'} · ${rest.length} teams${ranked?' · '+ranked+' AES ranked':''}</summary><ul class="entries">${rows}</ul></details>`:''
  const source=link('Official event page',d.entrySource||events[i][6],'ExternalLink','link')
  const checked=d.entriesChecked?'Entries verified '+resultDate(d.entriesChecked)+' · ':''
  return `<section class="card fieldList"><div class="court flex between poolHeading"><h3 id="teamHeading">${esc(heading)}</h3>${mode?perceivedLabel():icon('Volleyball')}</div>
@@ -1206,7 +1249,7 @@ function detail(){
 }
 function matchList(i){
  const tournament=view==='Tournaments'
- return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small>'+(i!==13&&g.code?tournament?opponentBadge(i,j,g.code):'<button class="scoutJump" onclick="scoutReport('+i+','+j+',true)">Scouting report</button>':'')+'</div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
+ return '<div class="card"><div class="flex between wrapIt'+(tournament?' court':'')+'"><h3>'+(tournament?'Scheduled Matches':'Match results')+'</h3>'+(admin?btn('Add match','matchForm('+i+',-1)','Plus'):tournament?icon('CalendarDays'):'')+'</div>'+allGames(i).map((g,j)=>'<div class="line"><div class="grow"><small>'+esc(g.day+' · '+[g.label||'Match '+(j+1),g.court].filter(Boolean).join(' / '))+'</small><h3>'+esc(g.name)+aesBadge(g.code)+'</h3><small>'+esc(g.code||(i===13?'Intra-club':'Code pending'))+'</small>'+(i!==13&&g.code?tournament?opponentBadge(i,j,g.code):'<button class="scoutJump" onclick="scoutReport('+i+','+j+',true)">Scouting report</button>':'')+'</div><div><b>'+esc(g.result||'Scheduled')+'</b><small>'+esc(g.sets?.join(' / ')||'')+'</small></div>'+(admin?btn(g.result?'Edit':'Score','matchForm('+i+','+j+')'):'')+'</div>').join('')+(!allGames(i).length?'<div class="empty">No confirmed opponents entered yet.</div>':'')+'</div>'
 }
 function results(){main.innerHTML='<div class="page layout"><section><h2>Season results</h2>'+byDate((e,i)=>games(i).some(g=>g.result)?'<h3 class="sp">'+esc(e[2])+'</h3>'+matchList(i):'').join('')+(!games(-1).some(g=>g.result)?'<div class="card sp"><p>Results will appear here after the first match is recorded.</p></div>':'')+'</section><aside>'+summary()+medalTally(true)+'</aside></div>'}
 function forms(){main.innerHTML='<div class="page"><div class="flex between wrapIt"><h2>Forms & documents</h2>'+(admin?btn('Add PDF','upload(-1,\'pdf\')','Upload'):'')+'</div><div class="sp">'+byDate((e,i)=>documents(i)).join('')+'</div></div>'}
@@ -1296,6 +1339,7 @@ function settings(){
  if(familyCopy)return dialog('13 Adidas','<div class="line"><div class="grow"><small>Team Rep</small><h3>Laura McGuire</h3></div></div><p>Independent family schedule · 13 Adidas Tom. This read-only copy contains no private files. Check the official event pages for changes.</p>'+link('Team page',teamURL))
 }
 async function start(){
+ const rankingLoad=loadRankings()
  try{
  let r=await fetch('./schedule.json',{cache:'no-store',signal:AbortSignal.timeout(4500)})
  let fresh=await r.json()
@@ -1304,6 +1348,7 @@ async function start(){
  draws.forEach((d,i)=>events[i]=d.event)
  }catch{toast('Using the saved schedule. Check the official draw for changes.')}
  rec=draws.flatMap((d,i)=>d.matches.map((m,j)=>({...m,event:i,kind:'match',created:j})))
+ await rankingLoad
  window.onhashchange=route;route()
 }
 // Print ready US Letter sheets. The two parent roles use different player orders.
