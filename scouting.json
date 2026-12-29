@@ -1,0 +1,2023 @@
+{
+  "season": "2026-27",
+  "checked": "2026-12-28",
+  "teams": {
+    "G12TMDYN1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ACESV1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ADRVA1IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ADVER1GL": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ADVER2GL": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13AIAVB1IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ALPHA1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13APXVB1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13APXVB2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ARVAL1DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ARVAL2DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ATTCK1IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13BLSTL2GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 64
+        }
+      }
+    },
+    "G13CASSC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CCOMO2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CHARG3OK": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CLBIJ1IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CLMVP1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CMVBC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CNVBC1DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CNVBC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CNVBC2DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CNVKC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CNVKC2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CNVKC3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CNVKC4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13COELT1RM": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13COELT2RM": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13COLEE1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13COLEE2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13CORE32GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 283
+        }
+      }
+    },
+    "G13CORE33GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 416
+        }
+      }
+    },
+    "G13CUVBC1NT": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 43
+        }
+      }
+    },
+    "G13DEVTD1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ECHAO1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ECLPS1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ECLPS2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13ELITE2GP": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13EMPVB1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13EVAVB1DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13EVBCS1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13EXCEL3NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13FMVBC1DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13FMVBC2DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13FNESS1GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 417
+        }
+      }
+    },
+    "G13FRCOU1GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 107
+        }
+      }
+    },
+    "G13FREED1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13FREED2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13FREED3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13FSJVB1DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13GALAX1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13GALAX2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13GZOOM1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13HIGHV1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13HORIZ1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13HTNXA2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13IAJRS2IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13IMPCT1IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13INVAS1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13INVAS2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13INVAS3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13INVAS4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13JAXJR1FL": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 431
+        }
+      }
+    },
+    "G13KAIRO3NO": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KCDOM1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KCFOR1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KEVBC1GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 325
+        }
+      }
+    },
+    "G13KFIRE1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KIVBC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KNVBC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KNVBC4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KNVBC6HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KNVBC7HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KNVBC8HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KRISE1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KRISE2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KRISE3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KRUSH2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13KSPVB1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13LANDS1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13LANDS2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13LAWJR1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13LAWJR2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13LEGVC3LK": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13LIGHT1FL": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13LIGHT2FL": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13M1VBC1NO": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAMBA1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVBC3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVBC4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVSC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVSC2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVSC3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVSC4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVSE2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MAVSE3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MENTL1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13METRO1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13METRO2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MGOVB1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MGOVB2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MIDEL1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MJVBA2DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MOJOV1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MOJOV2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MOJOV3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MOMET1FL": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MOPRO1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MPACT1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MPBCM1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MSVBC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MWBLZ1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MWIGV1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MWJRS1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MWJRS3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13MWVBC2FL": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NCATH1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NCATH2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NEACE1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NEKJR1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NEONE3GP": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NETRE1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NETRE4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NORCO2RM": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NORCO3RM": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NRGVC2NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NRGVC3NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NSTRM1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13NTDST4GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 9
+        }
+      }
+    },
+    "G13NXTGN2GW": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13OHANA1IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13OHANA2IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13OJVBC1DE": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13OVCMO1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13OVCMO2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PAOST1GW": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PARVB2CH": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PFMVB1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PIVBC1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PLTFM2IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PLVBC1GW": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13POHAK2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13POWER1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13POWER2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13POWER2OK": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13POWER3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13POWER4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PREMR2NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PREMR4GP": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PRSUT1GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 37
+        }
+      }
+    },
+    "G13PRSUT2GW": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PVAKC2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PVAKC3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PVAKC4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PVASL1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PVASL2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PVASL3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PWRPX1IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13PWRPX2IA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13RCJRS1GP": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13RWDTH4GW": {
+      "rankings": {
+        "AES": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 320
+        }
+      }
+    },
+    "G13SKCJR1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13STLTH2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SUMMT1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SUMMT2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SURGE1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SURGE2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SURGE3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SWARM1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SWARM2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SWARM3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SWPVB1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13SWVBC4OV": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TEJAS1NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TFURY1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TMDYN1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TMDYN2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TMDYN3HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TMDYN4HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        },
+        "VBNerd": {
+          "status": "unranked",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-27",
+          "url": "https://www.vbnerd.com/clubtracker/teams/165149"
+        }
+      }
+    },
+    "G13TMDYN5HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TMMOM2GW": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TNVBA1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TONGE1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TOSVB1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TSNTS1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TSNTS2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TSUNA1SO": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13TWIST1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VAUNL1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VAUNL2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VCNEB3GP": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VCNEB4GP": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VCNEB5GP": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VCTRY3NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VITAL2NO": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VIVBC2NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VIVBC3NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VOODO1HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13VOODO2HA": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    },
+    "G13WELVA1FL": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-22",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        }
+      }
+    }
+  }
+}
