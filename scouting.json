@@ -1,14 +1,14 @@
 {
   "season": "2026-27",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "sources": {
     "AES": {
       "scope": "Girls 13U national",
       "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
       "rankingsUrl": "https://www.advancedeventsystems.com/api/ranking/130002/100213/2026/national/aes?$count=true",
       "metadataUrl": "https://www.advancedeventsystems.com/api/ranking/metadata/aes",
-      "asOf": "2026-12-22",
-      "teamCount": 582
+      "asOf": "2026-12-29",
+      "teamCount": 723
     }
   },
   "teams": {
@@ -17,13 +17,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 12 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 1,
           "teamCount": 21,
           "rating": 130.71,
@@ -38,13 +38,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -54,7 +54,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -64,7 +64,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -74,7 +74,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -84,7 +84,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -94,13 +94,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -110,13 +110,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 7,
           "teamCount": 40,
           "rating": 122.63,
@@ -131,13 +131,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -147,7 +147,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -157,7 +157,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -167,7 +167,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -177,9 +177,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 64
+          "rank": 77
         }
       }
     },
@@ -188,13 +188,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -204,13 +204,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -220,7 +220,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -230,7 +230,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -240,13 +240,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -256,13 +256,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -272,7 +272,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -282,13 +282,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -298,7 +298,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -308,13 +308,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -324,13 +324,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 29,
           "teamCount": 39,
           "rating": 84.96,
@@ -345,13 +345,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -361,13 +361,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 19,
           "teamCount": 39,
           "rating": 97.33,
@@ -382,7 +382,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -392,7 +392,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -402,13 +402,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 18,
           "teamCount": 40,
           "rating": 100.0,
@@ -423,13 +423,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -439,9 +439,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 283
+          "rank": 354
         }
       }
     },
@@ -450,9 +450,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 416
+          "rank": 517
         }
       }
     },
@@ -461,9 +461,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 43
+          "rank": 99
         }
       }
     },
@@ -472,13 +472,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -488,13 +488,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -504,13 +504,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -520,13 +520,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -536,7 +536,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -546,13 +546,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 13,
           "teamCount": 39,
           "rating": 107.88,
@@ -567,7 +567,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -577,13 +577,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -593,7 +593,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -603,7 +603,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -613,7 +613,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -623,9 +623,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 417
+          "rank": 521
         }
       }
     },
@@ -634,24 +634,25 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 107
+          "rank": 128
         }
       }
     },
     "G13FREED1HA": {
       "rankings": {
         "AES": {
-          "status": "not_listed",
+          "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
-          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 613
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 24,
           "teamCount": 40,
           "rating": 92.32,
@@ -666,13 +667,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 40,
           "teamCount": 40,
           "rating": 70.41,
@@ -687,13 +688,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -703,7 +704,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -713,13 +714,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -727,15 +728,16 @@
     "G13GALAX2HA": {
       "rankings": {
         "AES": {
-          "status": "not_listed",
+          "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
-          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 156
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 1,
           "teamCount": 39,
           "rating": 130.09,
@@ -750,13 +752,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 24,
           "teamCount": 39,
           "rating": 91.14,
@@ -771,13 +773,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -787,13 +789,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -803,13 +805,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -819,7 +821,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -829,7 +831,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -839,13 +841,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -855,13 +857,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 25,
           "teamCount": 40,
           "rating": 92.27,
@@ -876,13 +878,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 29,
           "teamCount": 40,
           "rating": 89.43,
@@ -897,13 +899,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -913,9 +915,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 431
+          "rank": 541
         }
       }
     },
@@ -924,7 +926,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -934,13 +936,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -950,13 +952,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 33,
           "teamCount": 39,
           "rating": 81.07,
@@ -971,9 +973,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 325
+          "rank": 415
         }
       }
     },
@@ -982,13 +984,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -998,13 +1000,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 21,
           "teamCount": 40,
           "rating": 96.8,
@@ -1019,13 +1021,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 11,
           "teamCount": 40,
           "rating": 115.07,
@@ -1040,13 +1042,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1056,13 +1058,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 8,
           "teamCount": 39,
           "rating": 110.29,
@@ -1077,13 +1079,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 2,
           "teamCount": 39,
           "rating": 130.03,
@@ -1098,13 +1100,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 34,
           "teamCount": 39,
           "rating": 77.64,
@@ -1119,13 +1121,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 14,
           "teamCount": 40,
           "rating": 108.39,
@@ -1140,13 +1142,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 7,
           "teamCount": 39,
           "rating": 112.2,
@@ -1161,13 +1163,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1177,13 +1179,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1193,13 +1195,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 26,
           "teamCount": 39,
           "rating": 86.99,
@@ -1214,13 +1216,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 2,
           "teamCount": 40,
           "rating": 148.78,
@@ -1235,13 +1237,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1251,13 +1253,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1267,13 +1269,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1283,7 +1285,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1293,7 +1295,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1303,7 +1305,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1313,7 +1315,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1323,13 +1325,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 27,
           "teamCount": 40,
           "rating": 91.05,
@@ -1344,13 +1346,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1360,13 +1362,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 16,
           "teamCount": 40,
           "rating": 103.35,
@@ -1381,13 +1383,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1397,13 +1399,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1413,13 +1415,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1429,13 +1431,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1445,13 +1447,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1461,13 +1463,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1477,13 +1479,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1493,13 +1495,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1509,13 +1511,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1525,13 +1527,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1541,13 +1543,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1557,13 +1559,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1573,7 +1575,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1583,13 +1585,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1599,13 +1601,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1615,13 +1617,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 32,
           "teamCount": 39,
           "rating": 82.05,
@@ -1636,7 +1638,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1646,13 +1648,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 6,
           "teamCount": 39,
           "rating": 112.51,
@@ -1667,13 +1669,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 36,
           "teamCount": 40,
           "rating": 80.55,
@@ -1688,13 +1690,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 18,
           "teamCount": 39,
           "rating": 97.63,
@@ -1709,13 +1711,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 15,
           "teamCount": 39,
           "rating": 103.09,
@@ -1730,13 +1732,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 31,
           "teamCount": 40,
           "rating": 88.58,
@@ -1751,13 +1753,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 31,
           "teamCount": 39,
           "rating": 83.29,
@@ -1772,14 +1774,20 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
+        },
+        "VBNerd": {
+          "status": "unranked",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/101964"
         }
       }
     },
@@ -1788,14 +1796,20 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
+        },
+        "VBNerd": {
+          "status": "unranked",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/204715"
         }
       }
     },
@@ -1804,7 +1818,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1814,13 +1828,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1830,13 +1844,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1846,19 +1860,25 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 11,
           "teamCount": 39,
           "rating": 110.08,
           "setsWon": 5,
           "setsLost": 5,
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
+        },
+        "VBNerd": {
+          "status": "unranked",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/244316"
         }
       }
     },
@@ -1867,13 +1887,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 10,
           "teamCount": 39,
           "rating": 110.25,
@@ -1888,7 +1908,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1898,13 +1918,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 12,
           "teamCount": 40,
           "rating": 112.0,
@@ -1919,13 +1939,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1935,7 +1955,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1945,7 +1965,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1955,7 +1975,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1965,7 +1985,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -1975,13 +1995,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -1991,9 +2011,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 9
+          "rank": 12
         }
       }
     },
@@ -2002,8 +2022,15 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        },
+        "VBNerd": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/218370",
+          "tier": "Top 200"
         }
       }
     },
@@ -2012,7 +2039,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2022,7 +2049,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2032,7 +2059,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2042,13 +2069,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2058,13 +2085,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2074,8 +2101,15 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        },
+        "VBNerd": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/59051",
+          "tier": "Top 200"
         }
       }
     },
@@ -2084,7 +2118,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2094,13 +2128,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2110,13 +2144,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2126,7 +2160,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2136,7 +2170,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2146,13 +2180,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 34,
           "teamCount": 40,
           "rating": 87.38,
@@ -2167,13 +2201,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 1,
           "teamCount": 40,
           "rating": 148.78,
@@ -2188,13 +2222,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2204,7 +2238,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2212,15 +2246,16 @@
     "G13POWER3HA": {
       "rankings": {
         "AES": {
-          "status": "not_listed",
+          "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
-          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 244
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 17,
           "teamCount": 40,
           "rating": 100.56,
@@ -2233,15 +2268,16 @@
     "G13POWER4HA": {
       "rankings": {
         "AES": {
-          "status": "not_listed",
+          "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
-          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 432
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 19,
           "teamCount": 40,
           "rating": 99.38,
@@ -2254,10 +2290,11 @@
     "G13PREMR2NT": {
       "rankings": {
         "AES": {
-          "status": "not_listed",
+          "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
-          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 481
         }
       }
     },
@@ -2266,7 +2303,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2276,9 +2313,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 37
+          "rank": 42
         }
       }
     },
@@ -2287,7 +2324,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2297,13 +2334,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 20,
           "teamCount": 40,
           "rating": 98.92,
@@ -2318,13 +2355,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 22,
           "teamCount": 40,
           "rating": 95.93,
@@ -2339,13 +2376,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2355,13 +2392,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2371,13 +2408,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2387,13 +2424,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2403,7 +2440,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2413,7 +2450,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2423,7 +2460,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2433,9 +2470,9 @@
         "AES": {
           "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
-          "rank": 320
+          "rank": 405
         }
       }
     },
@@ -2444,13 +2481,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2460,13 +2497,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2476,13 +2513,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2492,13 +2529,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2508,13 +2545,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2524,13 +2561,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 38,
           "teamCount": 39,
           "rating": 65.14,
@@ -2545,13 +2582,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2561,13 +2598,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 30,
           "teamCount": 40,
           "rating": 89.35,
@@ -2582,13 +2619,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2598,13 +2635,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2614,13 +2651,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2630,7 +2667,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2640,7 +2677,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2650,13 +2687,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2666,13 +2703,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 3,
           "teamCount": 40,
           "rating": 130.15,
@@ -2687,13 +2724,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 4,
           "teamCount": 40,
           "rating": 126.16,
@@ -2708,13 +2745,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 15,
           "teamCount": 40,
           "rating": 103.55,
@@ -2727,10 +2764,11 @@
     "G13TMDYN4HA": {
       "rankings": {
         "AES": {
-          "status": "not_listed",
+          "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
-          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 368
         },
         "VBNerd": {
           "status": "unranked",
@@ -2741,7 +2779,7 @@
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 4,
           "teamCount": 39,
           "rating": 120.08,
@@ -2754,21 +2792,28 @@
     "G13TMDYN5HA": {
       "rankings": {
         "AES": {
-          "status": "not_listed",
+          "status": "verified",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
-          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes",
+          "rank": 570
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 17,
           "teamCount": 39,
           "rating": 99.05,
           "setsWon": 6,
           "setsLost": 2,
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
+        },
+        "VBNerd": {
+          "status": "unranked",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/182530"
         }
       }
     },
@@ -2777,8 +2822,15 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        },
+        "VBNerd": {
+          "status": "verified",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/5056",
+          "tier": "Top 100"
         }
       }
     },
@@ -2787,13 +2839,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2803,13 +2855,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2819,13 +2871,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 20,
           "teamCount": 39,
           "rating": 95.88,
@@ -2840,13 +2892,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 28,
           "teamCount": 40,
           "rating": 89.43,
@@ -2861,13 +2913,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Premier",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 26,
           "teamCount": 40,
           "rating": 91.52,
@@ -2882,7 +2934,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2892,13 +2944,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2908,13 +2960,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 3,
           "teamCount": 39,
           "rating": 121.54,
@@ -2929,13 +2981,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -2945,7 +2997,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2955,7 +3007,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2965,7 +3017,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2975,7 +3027,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2985,7 +3037,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -2995,7 +3047,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -3005,7 +3057,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
@@ -3015,13 +3067,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "not_listed",
           "scope": "HOA Girls 13",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "url": "https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php"
         }
       }
@@ -3031,13 +3083,13 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         },
         "HOA": {
           "status": "verified",
           "scope": "HOA Girls 13 Select",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "rank": 36,
           "teamCount": 39,
           "rating": 70.78,
@@ -3052,7 +3104,7 @@
         "AES": {
           "status": "not_listed",
           "scope": "Girls 13U national",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-29",
           "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
         }
       }
