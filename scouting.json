@@ -2196,6 +2196,22 @@
         }
       }
     },
+    "G13PONOV1NT": {
+      "rankings": {
+        "AES": {
+          "status": "not_listed",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.advancedeventsystems.com/rankings/Female/U13/aes"
+        },
+        "VBNerd": {
+          "status": "unranked",
+          "scope": "Girls 13U national",
+          "asOf": "2026-12-29",
+          "url": "https://www.vbnerd.com/clubtracker/teams/221673"
+        }
+      }
+    },
     "G13POWER1HA": {
       "rankings": {
         "AES": {
