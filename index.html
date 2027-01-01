@@ -535,14 +535,14 @@ function updates(cls='btn'){return link('Team page',teamURL,'ExternalLink',cls)+
 function reviewLink(i,cls='btn'){return link('Upload &amp; analyze','https://hnfdevs.github.io/13adidas/review.html?v=tally-9.1-direct#'+i,'ChartNoAxesColumn',cls)}
 // Team results • 2026–27. Archive each match only once, with scores from the first team's side.
 const homeCode='G13TMDYN4HA'
-const checkedOpponents={"G13MWJRS3HA":"2026-12-30","G13KNVBC4HA":"2026-12-30","G13KRUSH2HA":"2026-12-30","G13MWJRS1HA":"2026-12-30","G13MAVSC1HA":"2026-12-30"}
+const checkedOpponents={"G13MWJRS1HA":"2027-01-01","G13MWJRS3HA":"2027-01-01","G13KRUSH2HA":"2027-01-01","G13KNVBC4HA":"2027-01-01","G13MAVSC1HA":"2027-01-01","G13PVAKC4HA":"2027-01-01","G13SUMMT1HA":"2027-01-01","G13MOJOV1HA":"2027-01-01","G13CNVKC1HA":"2027-01-01"}
 const opponentRanks={
- date:'2026-12-28',label:'HOA 13 Select',url:'https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php',size:39,
- positions:{"G13GALAX2HA":1,"G13TMDYN4HA":4,"G13TMDYN5HA":17,"G13NEACE1HA":11,"G13MOJOV3HA":32,"G13MSVBC1HA":15,"G13KNVBC6HA":8,"G13GZOOM1HA":24,"G13MWIGV1HA":31,"G13EMPVB1HA":13,"G13KCFOR1HA":33,"G13VOODO2HA":36}
+ date:'2027-01-01',label:'HOA 13 Select',url:'https://hoaonline.org/TRN/TR6_TRNrankRptG.C.php',size:47,
+ positions:{"G13GALAX2HA":1,"G13VAUNL1HA":2,"G13TMDYN4HA":3,"G13KNVBC7HA":6,"G13PIVBC1HA":7,"G13KRISE2HA":8,"G13KNVBC6HA":9,"G13NEACE1HA":11,"G13EMPVB1HA":13,"G13LANDS2HA":14,"G13MSVBC1HA":16,"G13TMDYN5HA":21,"G13MPBCM1HA":22,"G13CNVKC4HA":23,"G13TOSVB1HA":24,"G13NEKJR1HA":25,"G13GZOOM1HA":28,"G13CNVKC2HA":32,"G13MWIGV1HA":34,"G13MOJOV3HA":35,"G13KCFOR1HA":38,"G13KSPVB1HA":40,"G13VOODO2HA":41,"G13KNVBC8HA":43,"G13SURGE2HA":45,"G13MOPRO1HA":46}
 }
 const resultArchive=[{
  name:'HF Showcase KCK December Classic',date:'2026-12-20',division:'Girls 13 Select',
- url:'https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=695',checked:'2026-12-28',
+ url:'https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=695',checked:'2027-01-01',
  // USAV code, display name, final place
  teams:[
   ["G13GALAX2HA","Galaxy G13-2",1],
@@ -590,7 +590,7 @@ const resultArchive=[{
  ]
 },{
  name:'Sunflower Slam',date:'2026-12-19',division:'Girls 13 Premier',
- url:'https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=720',checked:'2026-12-30',
+ url:'https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=720',checked:'2027-01-01',
  teams:[
   ["G13TSNTS2HA","Topeka Saints G13-2",null],
   ["G13TMDYN2HA","Dynasty G13-2",1],
@@ -623,7 +623,7 @@ const resultArchive=[{
  ]
 },{
  name:'Holiday Invite',date:'2026-12-12',division:'Girls 13 Premier',
- url:'https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=664',checked:'2026-12-30',
+ url:'https://hoaonline.org/TRN/TR3_TRNresults.C.php?dtlno=664',checked:'2027-01-01',
  teams:[
   ["G12TMDYN1HA","Dynasty G12-1",1],
   ["G13POHAK1HA","Pohaku G13-1",2],
@@ -971,7 +971,14 @@ const hoaRosters={
   ""
  ]
 }
-const scoutSources={G13MAVSC1HA:{directory:'https://mavskc.com/club-teams/select/'},G13KNVBC4HA:{club:'https://knvbc.org/Home/'}}
+const rosterChecks={"G13MWJRS1HA":"2027-01-01","G13MWJRS3HA":"2027-01-01","G13EMPVB1HA":"2027-01-01","G13KRUSH2HA":"2027-01-01","G13KNVBC4HA":"2027-01-01","G13MAVSC1HA":"2027-01-01","G13PVAKC4HA":"2027-01-01","G13MWBLZ1HA":"2027-01-01","G13SUMMT1HA":"2027-01-01","G13MOJOV1HA":"2027-01-01","G13CNVKC1HA":"2027-01-01","G13PVAKC3HA":"2027-01-01"}
+const scoutSources={
+ G13MWBLZ1HA:{film:{
+  match:'Sunflower Slam · Dec 19, 2026 · vs Topeka Saints G13-2',
+  sets:['https://www.youtube.com/watch?v=vvvQxcHJCo8','https://www.youtube.com/watch?v=VYYOSK4422U'],
+  note:'At 15:16 in set 1, the video shows 25–13. HOA lists 25–12 for both teams, so the report uses 25–12. In set 2, Blitz leads 24–14 at 15:15.'
+ }},
+ G13MAVSC1HA:{directory:'https://mavskc.com/club-teams/select/'},G13KNVBC4HA:{club:'https://knvbc.org/Home/'}}
 const blockTeams={
  G13EMPVB1HA:['Brett Wobker','empirevbc','https://empirevbc.com/about/','In both splits Empire won the opener and lost the second. Compare first-ball side-outs in the same six rotations across sets before changing serve targets.'],
  G13GZOOM1HA:['Kyla Chaffee','p/Zoom-Volleyball-100058768881135/','','In all four matches Zoom’s point margin fell in set two. Track which rotations allow consecutive points in each set. Scores alone cannot explain the change.'],
@@ -1021,7 +1028,9 @@ function scoutReport(i,j,match=false,standalone=false,resultsFirst=false){
  (published?link('Jersey source','https://www.vbnerd.com/clubtracker/teams/'+published.team):'')+
  (src.directory?link('Club directory',src.directory):src.club?link('Club site',src.club):'')+
  (block?link('Club Facebook','https://www.facebook.com/'+block[1]):'')+
- (src.video?link('Match video',src.video):'')+'</div>'
+ (src.video?link('Match video',src.video):'')+'</div>'+
+ (src.film?'<h3>Match video</h3><p>'+esc(src.film.match)+'</p><div class="scoutLinks">'+
+ src.film.sets.map((url,i)=>link('Watch set '+(i+1),url)).join('')+'</div><p class="sCaption">'+esc(src.film.note)+'</p>':'')
  const focus=block?.[3]||{
  G13GALAX2HA:'Galaxy won all ten sets, including 25–18 and 25–21 against Dynasty. Chart side-outs by rotation and identify which serve locations take their setter off the net.',
  G13NEACE1HA:'Three of five matches ended in splits. Against Dynasty they lost the opener and won the second. Watch for serve and blocking adjustments between sets.'
@@ -1049,7 +1058,7 @@ function scoutReport(i,j,match=false,standalone=false,resultsFirst=false){
  const numbered=players.filter(p=>p.number!=null).length
  const sorts=[['number','Jersey #'],['name','Name'],['position','Position']].filter(([k])=>players.some(p=>p[k]!=null))
  const sortMenu=sorts.length>1?'<select id="sSort" aria-label="Sort players">'+sorts.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>':''
- const pane='<div class="sRosterTop"><div><h3>'+names.length+' players</h3><p>HOA roster · '+(block?'Dec 28':rosterCode==='G13STJOM1HA'?'Dec 25':'Dec 22')+', 2026'+(numbered?' · '+numbered+' jerseys verified':'')+'</p></div>'+sortMenu+'</div>'+
+ const pane='<div class="sRosterTop"><div><h3>'+names.length+' players</h3><p>HOA roster · '+resultDate(rosterChecks[rosterCode]||(block?'2026-12-28':rosterCode==='G13STJOM1HA'?'2026-12-25':'2026-12-22'))+(numbered?' · '+numbered+' jerseys verified':'')+'</p></div>'+sortMenu+'</div>'+
  '<ul class="sCard sPlayers" id="sPlayers" aria-label="Player roster"></ul>'+
  '<p class="sCaption">Roster membership does not confirm match availability.'+(published?' Player details from VBNerd.':'')+
  (rosterCode!==code?' HOA lists G13STJOM1HA and AES lists G13STJOM10HA. The match reporting code still needs confirmation.':'')+'</p>'+sources
