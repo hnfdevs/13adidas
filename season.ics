@@ -28,25 +28,28 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dynasty-13tom-27-1@dynasty.local
-DTSTAMP:20261228T131048Z
-LAST-MODIFIED:20261228T131048Z
-SEQUENCE:3
+DTSTAMP:20270102T114853Z
+LAST-MODIFIED:20270102T114853Z
+SEQUENCE:4
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:13 Adidas • Block Party
 LOCATION:New Century Fieldhouse · 551 New Century Pkwy\, New Century\, KS
   66031
-DESCRIPTION:13 Adidas Tom | 13 Select\nPool A / Courts 1 and 2\nDoors open
-  at 7:15 AM. Match times are approximate. Pool play is two sets to 25\, st
- arting at 4–4. Check HOA Friday afternoon for revisions. Playoff assignm
- ents are pending.\nMatch 1 / 8:00 AM · Play · Midwest Jrs. G13-3 / Court
-  1\nMatch 2 / 8:50 AM · Play · KS Networks G13-4 / Court 1\nMatch 3 · R
- ef · Empire VBC G13-1 vs Midwest Jrs. G13-3 / Court 1\nMatch 4 · Play ·
-  Kansas Krush G13-2 / Court 2\nMatch 5 · Ref · Kansas Krush G13-2 vs Emp
- ire VBC G13-1 / Court 2\nMatch 6 · Play · Midwest Jrs. G13-1 / Court 2\n
- Match 7 · Off · No play or officiating assignment\nOfficial event page:
-  https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=740\nTeam folder
- : https://hnfdevs.github.io/13adidas/#Tournaments/1/Matches
+DESCRIPTION:13 Adidas Tom | 13 Select\nPool A / Courts 1 and 2\nDoors open 
+ at 7:15 AM. Captains at 7:45 AM\, then warm-ups. First serve at 8:00 AM. L
+ ater times are approximate. Pool play is two sets to 25\, starting at 4–
+ 4. HOA will post any weather delay or cancellation on the official schedul
+ e by 9:30 PM on Jan 2. Confirm playoff assignments at the venue. The losin
+ g team officiates the next playoff match.\nMatch 1 / 8:00 AM · Play · Mi
+ dwest Jrs. G13-3 / Court 1\nMatch 2 / 8:50 AM · Play · KS Networks G13-4
+  / Court 1\nMatch 3 · Ref · Empire VBC G13-1 vs Midwest Jrs. G13-3 / Cou
+ rt 1\nMatch 4 · Play · Kansas Krush G13-2 / Court 2\nMatch 5 · Ref · K
+ ansas Krush G13-2 vs Empire VBC G13-1 / Court 2\nMatch 6 · Play · Midwes
+ t Jrs. G13-1 / Court 2\nMatch 7 · Off · No play or officiating assignmen
+ t\nOfficial event page: https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php
+ ?dtlno=740\nTeam folder: https://hnfdevs.github.io/13adidas/#Tournaments/1
+ /Matches
 URL:https://hoaonline.org/TRN/sch/TR3_TRNschView.C.php?dtlno=740
 TRANSP:TRANSPARENT
 END:VEVENT
